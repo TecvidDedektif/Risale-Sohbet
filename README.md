@@ -132,6 +132,10 @@ kilit: { kod: 'bq8p2lyj8k', not: 'Mecit kardeş bu ders üzerinde çalışıyor.
 
 ## Sesli dinleme eklemek (isteğe bağlı)
 
+**ElevenLabs ile (Celil sesi):** `claude/ses-eleven` dalında `araclar/eleven-istek.json` içindeki `dersler` listesine ders kimliğini yazıp it; GitHub Actions (`.github/workflows/ses-eleven.yml`) sesi üretir ve aynı dala yazar, sonra dal `main`'e birleştirilir. Anahtar depo sırrında durur: `ELEVENLABS_API_KEY` (izinler: Text to Speech, Models, Voices, User). Bir ders yaklaşık 15–25 bin kredi tutar; kredi yetmezse iş başlamaz.
+
+**Piper ile (internetsiz):**
+
 Sesi olmayan derste "Dinle" düğmesi görünmez; ders eskisi gibi çalışır. Ses, ders metninden **yapay Türkçe sesle** (Piper, `fahrettin`) üretilir ve `ses/` klasörüne mp3 olarak konur. Her ders için iki kayıt çıkar:
 
 - **Tam**: bölüm başlığı, metin, açıklama, günlük örnek (yaklaşık 15 dakika)

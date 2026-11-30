@@ -1,0 +1,56 @@
+# Derslerin sesini ElevenLabs ile üretir (araclar/ses_eleven.py).
+# claude/ses-eleven dalında araclar/eleven-istek.json değişince çalışır; sonucu aynı dala yazar.
+# Anahtar: Settings > Secrets and variables > Actions > ELEVENLABS_API_KEY
+name: Ses üret (ElevenLabs)
+on:
+  push:
+    branches: ['claude/ses-eleven']
+    paths:
+      - 'araclar/eleven-istek.json'
+      - '.github/workflows/ses-eleven.yml'
+permissions:
+  contents: write
+concurrency:
+  group: ses-eleven
+  cancel-in-progress: false
+jobs:
+  uret:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+      - name: Önbelleği geri al
+        uses: actions/cache/restore@v4
+        with:
+          path: .onbellek
+          key: eleven-${{ github.run_id }}
+          restore-keys: eleven-
+      - name: Üret
+        shell: bash
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          PYTHONUNBUFFERED: '1'
+        run: |
+          mkdir -p .onbellek
+          python araclar/ses_eleven.py 2>&1 | tee eleven-kayit.txt
+      - name: Önbelleği sakla
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: .onbellek
+          key: eleven-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Sonucu dala yaz
+        if: always()
+        shell: bash
+        run: |
+          echo "${{ job.status }} $(date -u +%FT%TZ) run=${{ github.run_id }}" >> eleven-kayit.txt
+          git config user.name "github-actions[bot]"
+          git config user.email "41898210+github-actions[bot]@users.noreply.github.com"
+          git add -f eleven-kayit.txt ses
+          git commit -q -m "Ses üretimi (ElevenLabs): ${{ job.status }}" || exit 0
+          git push -q
