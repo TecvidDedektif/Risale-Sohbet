@@ -72,9 +72,10 @@ def kunyesiz(anlam):
     return m.group(1) if m else anlam
 
 
-def konus(t):
+def konus(t, sapka=False):
     """Bir paragrafı okunacak düz metne çevirir. Parantez içleri okunmaz;
-    sadece Arapçanın hemen ardındaki Türkçe meal okunur (Arapçanın kendisi okunmadığı için), künyesi atılarak."""
+    sadece Arapçanın hemen ardındaki Türkçe meal okunur (Arapçanın kendisi okunmadığı için), künyesi atılarak.
+    sapka=True: â, î, û olduğu gibi kalır (ElevenLabs gibi bunları doğru okuyan sesler için)."""
     cikti, son = '', 0
     for m in re.finditer(r'\(\((.*?)\)\)', t):
         onceki = t[son:m.start()]
@@ -90,6 +91,8 @@ def konus(t):
     cikti = re.sub('[' + AR + '][\\s' + AR + ']*', ' ', cikti)          # Arapça bloklar
     cikti = cikti.replace('Hz.', 'Hazreti')
     for a, b in DEGISTIR:
+        if sapka and a in 'âÂîÎûÛàÀ':
+            continue
         cikti = cikti.replace(a, b)
     cikti = re.sub(r'\s+', ' ', cikti)
     cikti = re.sub(r'\s+([,.:;?!])', r'\1', cikti)
@@ -112,21 +115,21 @@ def norm(w):
     return re.sub(r'[^a-z0-9]', '', ''.join(c for c in w if unicodedata.category(c) != 'Mn'))
 
 
-def senaryo(d, kip):
+def senaryo(d, kip, sapka=False):
     """[(bolum, tur, [(paragraf sırası, okunacak metin)])] sırasıyla. İlk eleman dersin adıdır (bolum=-1).
     Paragraf sırası, ders dosyasındaki sıradır (sayfadaki paragrafı bulmak için); başlık ve etiket satırlarında None."""
     turler = ['metin', 'aciklama', 'ornek'] if kip == 'tam' else ['aciklama', 'ornek']
-    liste = [(-1, 'baslik', [(None, konus(d['baslik']))])]
+    liste = [(-1, 'baslik', [(None, konus(d['baslik'], sapka))])]
     for bi, b in enumerate(d['bolumler']):
         ilk = True
         for tur in turler:
-            paras = [(i, konus(p)) for i, p in enumerate(b.get(tur) or [])]
+            paras = [(i, konus(p, sapka)) for i, p in enumerate(b.get(tur) or [])]
             paras = [x for x in paras if x[1]]
             if not paras:
                 continue
             on = []
             if ilk:
-                on.append((None, konus(b['baslik'])))
+                on.append((None, konus(b['baslik'], sapka)))
                 ilk = False
             on.append((None, ETIKET[tur]))
             liste.append((bi, tur, on + paras))
