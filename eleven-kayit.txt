@@ -1,0 +1,5 @@
+Model listesi alınamadı: HTTP 401 /models: {"detail":{"type":"authentication_error","code":"unauthorized","message":"The API key you used is missing the permission models_read to execute this operation.","status":"missing_permissions","request_id":"4966280a0de666abe9e60d4713776f0e"}}
+  eleven_multilingual_v2 / dil=True olmadı: HTTP 401 /text-to-speech/BrKeRgI6Ivb2zWjD6qte/with-timestamps: {"detail":{"type":"authentication_error","code":"unauthorized","message":"The API key you used is missing the permission text_to_speech to execute this operation.","status":"missing_permissions","request_id":"58bb3c77bfae7e4bfbf612112fa30c9c"}}
+  eleven_multilingual_v2 / dil=False olmadı: HTTP 401 /text-to-speech/BrKeRgI6Ivb2zWjD6qte/with-timestamps: {"detail":{"type":"authentication_error","code":"unauthorized","message":"The API key you used is missing the permission text_to_speech to execute this operation.","status":"missing_permissions","request_id":"73205de75f5e5ad729e87da880f04591"}}
+Hiçbir model kelime zamanlı ses üretemedi.
+failure 2026-11-30T21:00:20Z run=46511985671
