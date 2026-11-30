@@ -454,12 +454,13 @@ body.sohbet .oyn, body.kartlar .oyn, body.oyun .oyn { display:none }
 :root[data-theme="dark"] { --okunan-zemin:#8a6a00; --okunan-yazi:#fff; --okunan-par:rgba(255,216,77,.10) }
 ::highlight(okunan) { background-color:var(--okunan-zemin); color:var(--okunan-yazi) }
 p.okunan-par { background:var(--okunan-par); box-shadow:0 0 0 6px var(--okunan-par); border-radius:4px; transition:background-color .2s }
+figure.sekil.okunan-par { box-shadow:0 0 0 3px var(--okunan-zemin); border-radius:12px; transition:box-shadow .2s }
 .oyn-ust .kucuk { flex:0 0 auto; padding:8px 12px }
 .oyn .oyn-takip { border-color:var(--cizgi) }
 .oyn .oyn-takip.acik { border-color:var(--pk); color:var(--pk); background:var(--pk-zemin) }
 .oyn .oyn-takip.bekle { border-color:var(--pk); background:var(--pk); color:var(--pk-yazi) }
 .oyn .oyn-takip[hidden] { display:none }
-@media (prefers-reduced-motion: reduce) { p.okunan-par { transition:none } }
+@media (prefers-reduced-motion: reduce) { p.okunan-par, figure.sekil.okunan-par { transition:none } }
 
 /* =========================================================
    OYUNLAR: Günün kelimesi ve Çengel bulmaca (js/oyunlar.js)

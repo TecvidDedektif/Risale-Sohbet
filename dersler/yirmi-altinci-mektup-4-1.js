@@ -101,7 +101,7 @@ RISALE.dersEkle({
         'Bir baba sofrada “bu nimetin kıymetini bilin” der. Beş yaşındaki çocuk “yemeği dökmeyeyim” diye anlar. On beş yaşındaki “ekmeği çöpe atmayayım” diye anlar. Annesi ise “babası bu ekmeği nasıl alnının teriyle kazandı” diye anlar. Söz bir, anlayan herkes doğru anlamıştır.',
         '“Bilmiyorum” demeye gelince: çarşıda bir esnafa bir şey sorarsınız, “bunu bilmiyorum, yanlış söylemeyeyim, şuna sorun” der. O esnafa bir daha gittiğinizde söylediği her şeye güvenirsiniz. Üstad’ın “bilmiyorum” demesi de sözünün geri kalanını sağlamlaştırıyor.',
       ],
-      sekil: { tur: 'merkez', baslik: 'Bir âyet, her tabakaya bir mana', merkez: 'Bir âyet (küllî kaide)', dallar: ['Keşfe dayanan mana', 'Delile dayanan mana', 'Meşrebe dayanan mana'], alt: 'Her biri doğru, hiçbiri tamamı değil.' },
+      sekil: { anlatim: 'Şekle bakalım. Ortada bir âyet duruyor; Üstad buna küllî kaide diyor, yani herkesi içine alan geniş bir hüküm. Ondan üç dal çıkıyor: keşfe dayanan mana, delile dayanan mana ve meşrebe dayanan mana. Bir pınardan herkes kendi kabı kadar su alır ya; âyet de her tabakaya kendi anlayışı kadar mana verir. Şeklin altında yazdığı gibi: her biri doğru, ama hiçbiri âyetin tamamı değil.', tur: 'merkez', baslik: 'Bir âyet, her tabakaya bir mana', merkez: 'Bir âyet (küllî kaide)', dallar: ['Keşfe dayanan mana', 'Delile dayanan mana', 'Meşrebe dayanan mana'], alt: 'Her biri doğru, hiçbiri tamamı değil.' },
       pekistir: {
         mesaj: 'Üstad önce “bilmiyorum” der; sonra kuralı verir: Kur’an’ın cümlesi tek manaya kapalı değil, her tabakaya bir mana taşır. Âlimler o geniş kuraldan birer parça söyler.',
         anahtar: ['“bilmiyorum”', 'her tabakaya bir mana', 'küllî kaide', 'birer parça'],
@@ -131,7 +131,7 @@ RISALE.dersEkle({
         'Bir de insanın içine bakalım: bir yanda dünya işleri, ekmek parası, ev kirası; öbür yanda namaz, dua, âhiret düşüncesi. İkisi aynı gün içinde, aynı kalpte buluşur. Akıllı insan ikisini de yaşar ama birini ötekine taşırmaz: dükkânı namazı unutturmaz, namazı da dükkânı ihmal ettirmez.',
         'Ya da bir anneyi düşünün: aynı gün hem çocuğuna kızar hem de onu bağrına basar. Öfke ile şefkat buluşur ama şefkat öfkenin taşmasına izin vermez. Âyetteki “berzah”, yani o görünmez perde, her yerde karşımıza çıkar.',
       ],
-      sekil: { tur: 'ikiyan', baslik: '“İki deniz”: hepsi birden murad olabilir', solBaslik: 'Bir deniz', sagBaslik: 'Öbür deniz', satirlar: [['Rabliğin denizi', 'Kulluğun denizi'], ['Dünya', 'Âhiret'], ['Görünmeyen âlem', 'Görünen âlem'], ['Tatlı su', 'Tuzlu su']], perde: 'Berzah: aralarında görünmez bir perde var, birbirine taşmazlar' },
+      sekil: { anlatim: 'Şekle bakalım. İki deniz yan yana duruyor. Bir tarafta Rabliğin denizi, öbür tarafta kulluğun denizi. Bir tarafta dünya, öbür tarafta âhiret. Bir tarafta görünmeyen âlem, öbür tarafta görünen âlem. Bir de tatlı su ile tuzlu su. Aralarında görünmez bir perde var, berzah; yan yana akarlar ama birbirine taşmazlar. Âyet bu manaların hepsine birden bakıyor.', tur: 'ikiyan', baslik: '“İki deniz”: hepsi birden murad olabilir', solBaslik: 'Bir deniz', sagBaslik: 'Öbür deniz', satirlar: [['Rabliğin denizi', 'Kulluğun denizi'], ['Dünya', 'Âhiret'], ['Görünmeyen âlem', 'Görünen âlem'], ['Tatlı su', 'Tuzlu su']], perde: 'Berzah: aralarında görünmez bir perde var, birbirine taşmazlar' },
       pekistir: {
         mesaj: 'Âyetteki “iki deniz” pek çok şey olabilir: Rablik ile kulluk, dünya ile âhiret, görünen ile görünmeyen âlem, tatlı ile tuzlu su. Hepsi birden murad olabilir; aralarında taşmayı önleyen bir perde, yani berzah vardır.',
         anahtar: ['iki deniz', 'berzah (perde)', 'hepsi murad olabilir'],
@@ -161,7 +161,7 @@ RISALE.dersEkle({
         'Kendi bedenimize bakalım: biz uyurken kalp atar, mide yemeği öğütür, yara kendi kendine kapanır. Bunların hiçbirine biz karışmıyoruz. Küçük bir âlem olan bedenimizi bizden başkası idare ediyor.',
         'Bazen insan “kimse benimle ilgilenmiyor, unutuldum” diye düşünür. Bu ders ona şunu söyler: yıldızları idare eden, senin kalbinin atışını da şu an doğrudan idare ediyor. Sen unutulmuş biri değilsin.',
       ],
-      sekil: { tur: 'halka', baslik: 'Âlemler iç içe, hepsinin Rabbi bir', halkalar: ['Göklerdeki âlemler', 'Canlı türleri', 'Her insan'], merkez: 'Hepsinin Rabbi', alt: 'Her biri bir âlem; hiçbiri başıboş değil.' },
+      sekil: { anlatim: 'Şekle bakalım. İç içe halkalar var. En dışta göklerdeki âlemler, onun içinde canlı türleri, en içte de her bir insan. Ortada ise hepsinin Rabbi yazıyor. Büyük ya da küçük, her biri ayrı bir âlem; hiçbiri başıboş değil, her birinin doğrudan Rabbi var.', tur: 'halka', baslik: 'Âlemler iç içe, hepsinin Rabbi bir', halkalar: ['Göklerdeki âlemler', 'Canlı türleri', 'Her insan'], merkez: 'Hepsinin Rabbi', alt: 'Her biri bir âlem; hiçbiri başıboş değil.' },
       pekistir: {
         mesaj: '“Âlemlerin Rabbi” demek: gökteki âlemler, yerdeki her canlı türü, hatta her insan doğrudan Rabbi tarafından idare edilir. Sen de küçük bir âlemsin; unutulmuş değilsin.',
         anahtar: ['binlerce âlem', 'her insan küçük bir âlem', 'doğrudan idare', 'başıboş değil'],
@@ -186,7 +186,7 @@ RISALE.dersEkle({
         'Bahçede domatesine bakan bir adam yaprağın altında küçük bir kurt görür. Hemen temizler, fide kurtulur. Görmeseydi bütün sıra kururdu. Kurdu görmek can sıkar ama asıl nimet odur.',
         'Bir de aynayı düşünün: sabah aynaya bakan, yüzündeki lekeyi görür ve siler. Aynaya hiç bakmayan, lekeyle bütün gün sokakta dolaşır. Allah’ın insana kusurunu göstermesi, ona ayna tutması gibidir.',
       ],
-      sekil: { tur: 'akis', baslik: 'Hadisin zinciri', adimlar: ['Allah bir topluluğa hayır diler', 'Onlara kendi nefislerinin kusurlarını gösterir', 'Kusurunu görürsün', 'Düzeltmeye başlarsın'], alt: 'Kurdu görmek can sıkar ama fideyi kurtarır.' },
+      sekil: { anlatim: 'Şekle bakalım. Hadisi bir zincir gibi adım adım çizdik. Önce Allah bir topluluğa hayır diler. Sonra onlara kendi nefislerinin kusurlarını gösterir. Sen kusurunu görürsün ve düzeltmeye başlarsın. Altındaki not da güzel: kurdu görmek can sıkar ama fideyi kurtarır.', tur: 'akis', baslik: 'Hadisin zinciri', adimlar: ['Allah bir topluluğa hayır diler', 'Onlara kendi nefislerinin kusurlarını gösterir', 'Kusurunu görürsün', 'Düzeltmeye başlarsın'], alt: 'Kurdu görmek can sıkar ama fideyi kurtarır.' },
       pekistir: {
         mesaj: 'Hadise göre Allah bir topluluğa hayır dilediğinde ona kendi nefislerinin kusurlarını gösterir. Kusurunu görmek kötü haber değil, hayır işaretidir.',
         anahtar: ['hayır dilemek', 'kusurunu göstermek', 'ayna'],
@@ -216,7 +216,7 @@ RISALE.dersEkle({
         'Gençliğinde çok sinirli olan, sonra kendini terbiye etmiş bir adam düşünün. Biri ona ters bir söz söylediğinde hâlâ yüzüne bir sıcaklık gelir, kalbi hızlanır. Ama artık bağırmaz, susar ve geçer. O sıcaklık eski nefsin bıraktığı izdir; susması ise nefsini yendiğinin delilidir.',
         'Kendini beğenen ise kasabadaki o kibirli usta gibidir: “Ben hata yapmam” der, kimseye danışmaz. Bir gün yaptığı duvar çöker. Mütevazı çırak ise her işte “bir daha bakayım” der; onun duvarı yıllarca ayakta durur.',
       ],
-      sekil: { tur: 'basamak', baslik: 'Nefsin üç hâli', basamaklar: [{ ad: 'Nefs-i emmâre', not: 'kötülüğü emreden' }, { ad: 'Nefs-i levvâme', not: 'kötülüğünden dolayı kendini kınayan' }, { ad: 'Nefs-i mutmainne', not: 'Allah’a teslim olup huzura kavuşmuş' }], alt: 'Nefis düzelse de silâhlarını sinirlere devreder; eski nefsin izi ömür boyu görünebilir.' },
+      sekil: { anlatim: 'Şekle bakalım. Nefsin üç hâlini basamak basamak çizdik. En altta nefs-i emmâre: kötülüğü emreden nefis. Bir üstte nefs-i levvâme: kötülük yapınca kendini kınayan nefis. En üstte nefs-i mutmainne: Allah’a teslim olup huzura kavuşmuş nefis. Altta küçük bir not var: nefis düzelse bile silahlarını sinirlere devreder, eski nefsin izi ömür boyu görünebilir. Yani iz görünüyor diye ümitsizliğe düşmemek lazım.', tur: 'basamak', baslik: 'Nefsin üç hâli', basamaklar: [{ ad: 'Nefs-i emmâre', not: 'kötülüğü emreden' }, { ad: 'Nefs-i levvâme', not: 'kötülüğünden dolayı kendini kınayan' }, { ad: 'Nefs-i mutmainne', not: 'Allah’a teslim olup huzura kavuşmuş' }], alt: 'Nefis düzelse de silâhlarını sinirlere devreder; eski nefsin izi ömür boyu görünebilir.' },
       pekistir: {
         mesaj: 'Nefsini beğenen ve ona güvenen bahtsızdır; nefsinin ayıbını gören bahtiyardır. Nefis düzelse bile eski izi sinirlerde kalır; bu iz, nefsin hâlâ seni yönettiği anlamına gelmez.',
         anahtar: ['“nefsimi temize çıkarmam”', 'bedbaht / bahtiyar', 'sinirlere devredilen iz'],
@@ -247,7 +247,7 @@ RISALE.dersEkle({
         'Kuyunun başındaki ip de böyledir: her gün kova inip çıktıkça taşı aşındırır. Su çeken el yorulur ama kuyunun suyu tatlı kalır. İnsanın iç mücadelesi de bitmez; bitmediği için kalbin suyu tazelenir.',
         'Bir nine her gece yatmadan “Ya Rabbi, bugün de kimseyi kırdım mı?” diye düşünür, gözü yaşarır. Torunu “nine, sen kimseyi kırmazsın ki” der. Ama nine o kaygıyı taşıdığı için kimseyi kırmaz. Büyük zatların şikâyeti de böyledir: kusursuz oldukları için değil, kusurdan korktukları için temizdirler.',
       ],
-      sekil: { tur: 'ikiyan', baslik: 'Sanılan ile Üstad’ın dediği', solBaslik: 'Sanılan', sagBaslik: 'Üstad’ın dediği', satirlar: [['Nefsim hâlâ beni yönetiyor', 'Nefis değil, sinirlere devredilen iz'], ['Kalbim hasta', 'Hayalî hastalık, kalp hastalığı değil'], ['Mücadele bitmedi, başarısızım', 'Mücadele sürüyor; sürekli ilerlemeye sebep']] },
+      sekil: { anlatim: 'Şekle bakalım. Solda insanın sandığı, sağda Üstad’ın dediği var. İnsan, nefsim hâlâ beni yönetiyor sanır; Üstad der ki, o nefis değil, sinirlere devredilmiş bir iz. İnsan, kalbim hasta sanır; Üstad der ki, bu hayalî bir hastalık, kalp hastalığı değil. İnsan, mücadele bitmedi, başarısızım der; Üstad der ki, mücadelenin sürmesi seni sürekli ilerletir.', tur: 'ikiyan', baslik: 'Sanılan ile Üstad’ın dediği', solBaslik: 'Sanılan', sagBaslik: 'Üstad’ın dediği', satirlar: [['Nefsim hâlâ beni yönetiyor', 'Nefis değil, sinirlere devredilen iz'], ['Kalbim hasta', 'Hayalî hastalık, kalp hastalığı değil'], ['Mücadele bitmedi, başarısızım', 'Mücadele sürüyor; sürekli ilerlemeye sebep']] },
       pekistir: {
         mesaj: 'Nefsi huzura kavuşmuş büyük zatlar bile “nefsim, kalbim” diye şikâyet etmiş. Üstad: bu nefs-i emmâre değil, sinirlere geçen izdir; mücadele sürsün, ilerleme bitmesin diye vardır. Bahane için değil, ümitsizlikten kurtulmak içindir.',
         anahtar: ['sinirlere geçen iz', 'hayalî hastalık', 'mücadelenin devamı', 'sürekli ilerleme'],
