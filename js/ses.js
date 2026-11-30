@@ -264,15 +264,39 @@
   }
 
   // Paragraftaki okunabilir kelimeler (Arapça atlanır) ve metin düğümündeki yerleri
+  // Arapçanın hemen ardındaki anlam (âyet meali) okunur; öteki anlamlar okunmaz
+  function mealMi(el) {
+    var s = el.previousSibling;
+    while (s && s.nodeType === 3 && !/\S/.test(s.nodeValue)) s = s.previousSibling;
+    return !!(s && s.nodeType === 1 && s.classList.contains('ar'));
+  }
+
+  // Sayfadaki okunan kelimeler. Arapça, kelime anlamları ve tek parantez içleri okunmadığı için atlanır.
   function ekranKelimeleri(p) {
-    var w = document.createTreeWalker(p, NodeFilter.SHOW_TEXT, null), n, out = [];
+    var w = document.createTreeWalker(p, NodeFilter.SHOW_TEXT, null), n, out = [], derin = 0;
     while ((n = w.nextNode())) {
-      if (n.parentElement && n.parentElement.closest('.ar')) continue;
-      var t = n.nodeValue, m;
+      var ust = n.parentElement;
+      if (ust && ust.closest('.ar')) continue;
+      var an = ust && ust.closest('.anlam');
+      if (an && !mealMi(an)) continue;
+      var t = n.nodeValue, m, son = 0;
       KELIME.lastIndex = 0;
       while ((m = KELIME.exec(t))) {
+        if (!an) {
+          for (; son < m.index; son++) {
+            if (t.charAt(son) === '(') derin++;
+            else if (t.charAt(son) === ')' && derin > 0) derin--;
+          }
+          if (derin > 0) continue;
+        }
         var k = norm(m[0]);
         if (k) out.push({ n: n, s: m.index, e: m.index + m[0].length, k: k });
+      }
+      if (!an) {
+        for (; son < t.length; son++) {
+          if (t.charAt(son) === '(') derin++;
+          else if (t.charAt(son) === ')' && derin > 0) derin--;
+        }
       }
     }
     return out;
