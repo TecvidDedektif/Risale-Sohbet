@@ -24,7 +24,7 @@
   // tam: Risale metni + açıklama + örnek;  ozet: sadece açıklama + örnek (metin okunmaz)
   var KIP_AD = { tam: 'Risale + açıklama', ozet: 'Sadece açıklama' };
 
-  var kayit = K.oku('risale-ses', { kip: 'tam', hiz: 1, konum: {}, takip: true });
+  var kayit = K.oku('risale-ses', { kip: 'tam', hiz: 1, konum: {}, takip: true, ekran: true });
   // Eski düğme ("Tam"/"Özet") yanlışlıkla Özet'te bırakılmış olabilir: bir kere Risale + açıklama'ya dön
   if (kayit.surum !== 2) { kayit.kip = 'tam'; kayit.surum = 2; K.yaz('risale-ses', kayit); }
   var ses = new Audio();
@@ -87,10 +87,11 @@
       '<div class="oyn-kipler" id="oyn-kipler" role="radiogroup" aria-label="Ne dinlemek istersin?">' +
       '<button type="button" role="radio" data-kip="tam">' + KIP_AD.tam + '</button><button type="button" role="radio" data-kip="ozet">' + KIP_AD.ozet + '</button></div>' +
       '<div class="oyn-alt"><button type="button" class="kucuk" id="oyn-bolumler" aria-expanded="false">Bölümler</button>' +
-      '<button type="button" class="kucuk" id="oyn-hiz"></button><button type="button" class="kucuk" id="oyn-uyku"></button></div></div>';
+      '<button type="button" class="kucuk" id="oyn-hiz"></button><button type="button" class="kucuk" id="oyn-uyku"></button>' +
+      '<button type="button" class="kucuk oyn-ekran" id="oyn-ekran"></button></div></div>';
     document.body.appendChild(kok);
     el.kok = kok;
-    ['liste', 'bolum', 'parca', 'takip', 'kipler', 'bolumler', 'kapat', 't', 's', 'ara', 'onceki', 'geri', 'oynat', 'ileri', 'sonraki', 'hiz', 'uyku'].forEach(function (a) { el[a] = document.getElementById('oyn-' + a); });
+    ['liste', 'bolum', 'parca', 'takip', 'kipler', 'bolumler', 'kapat', 't', 's', 'ara', 'onceki', 'geri', 'oynat', 'ileri', 'sonraki', 'hiz', 'uyku', 'ekran'].forEach(function (a) { el[a] = document.getElementById('oyn-' + a); });
 
     el.oynat.addEventListener('click', function () { if (ses.paused) calis(); else ses.pause(); });
     el.geri.addEventListener('click', function () { git(ses.currentTime - 15); });
@@ -117,6 +118,11 @@
       if (UYKU[uykuIndeks]) uykuZamani = setTimeout(function () { ses.pause(); uykuIndeks = 0; uykuZamani = null; durumYaz(); }, UYKU[uykuIndeks] * 60000);
       durumYaz();
     });
+    el.ekran.addEventListener('click', function () {
+      kayit.ekran = !kayit.ekran; K.yaz('risale-ses', kayit);
+      if (kayit.ekran) ekranIste(); else ekranBirak();
+      durumYaz();
+    });
     el.bolumler.addEventListener('click', function () {
       var acik = el.liste.hidden; el.liste.hidden = !acik; el.bolumler.setAttribute('aria-expanded', String(acik));
       if (acik) listeCiz();
@@ -129,11 +135,11 @@
     el.ara.addEventListener('change', function () { git(el.ara.value / 1000 * sureToplam()); surukleme = false; });
 
     ses.addEventListener('timeupdate', guncelle);
-    ses.addEventListener('play', function () { durumYaz(); kareBaslat(); });
-    ses.addEventListener('pause', function () { durumYaz(); if (!ses.ended) konumKaydet(true); takipGuncelle(); });
-    ses.addEventListener('ended', function () { if (id) { kayit.konum[id + ':' + kip] = 0; K.yaz('risale-ses', kayit); } durumYaz(); });
+    ses.addEventListener('play', function () { durumYaz(); kareBaslat(); ekranIste(); });
+    ses.addEventListener('pause', function () { durumYaz(); if (!ses.ended) konumKaydet(true); takipGuncelle(); ekranBirak(); });
+    ses.addEventListener('ended', function () { if (id) { kayit.konum[id + ':' + kip] = 0; K.yaz('risale-ses', kayit); } durumYaz(); ekranBirak(); });
     ses.addEventListener('seeked', function () { takipGuncelle(); });
-    document.addEventListener('visibilitychange', function () { if (!document.hidden) kareBaslat(); });
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) { kareBaslat(); ekranIste(); } });
     // Sayfayı kendin kaydırırsan takip, son dokunuştan BEKLE ms sonra kendiliğinden geri döner
     // ("Takibe dön" düğmesi hemen döndürür)
     var elle = function (e) {
@@ -190,6 +196,9 @@
     el.takip.textContent = !kayit.takip ? 'Takip kapalı' : (bekliyor() ? 'Takibe dön' : 'Takip');
     el.takip.className = 'kucuk oyn-takip' + (kayit.takip ? (bekliyor() ? ' bekle' : ' acik') : '');
     el.takip.setAttribute('aria-pressed', String(kayit.takip && !bekliyor()));
+    el.ekran.textContent = kayit.ekran ? 'Ekran açık' : 'Ekran kapanır';
+    el.ekran.setAttribute('aria-pressed', String(!!kayit.ekran));
+    el.ekran.setAttribute('aria-label', kayit.ekran ? 'Dinlerken ekran açık kalır. Kapatmak için dokun.' : 'Ekran telefonun ayarına göre kararır. Açık tutmak için dokun.');
     if ('mediaSession' in navigator) navigator.mediaSession.playbackState = ses.paused ? 'paused' : 'playing';
   }
 
@@ -516,9 +525,45 @@
     calis();
   }
 
+  // ---------- Dinlerken ekran kararmasın ----------
+  // Ekran kilidi (Wake Lock): Android Chrome ve iPhone (iOS 16.4 ve sonrası). iPhone'da ana ekrana eklenmiş
+  // uygulamada eski iOS sürümleri bunu yok sayabildiği için ayrıca sessiz, görünmez, kısa bir video döngüsü çalar.
+  // Duraklatınca, kapatınca ya da "Ekran açık" kapatılınca ikisi de bırakılır; ekran telefonun kendi ayarına döner.
+  var ekranKilit = null, uyanik = null;
+  var IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  function ekranIste() {
+    if (!kayit.ekran || !id || ses.paused || document.hidden) return;
+    if ('wakeLock' in navigator && !ekranKilit) {
+      ekranKilit = 'bekle';
+      navigator.wakeLock.request('screen').then(function (k) {
+        ekranKilit = k;
+        k.addEventListener('release', function () { if (ekranKilit === k) ekranKilit = null; });
+        if (ses.paused || !kayit.ekran) ekranBirak();
+      }).catch(function () { ekranKilit = null; videoIleUyanik(); });
+    }
+    if (IOS || !('wakeLock' in navigator)) videoIleUyanik();
+  }
+  function videoIleUyanik() {
+    if (!kayit.ekran || ses.paused) return;
+    if (!uyanik) {
+      uyanik = document.createElement('video');
+      uyanik.setAttribute('playsinline', ''); uyanik.setAttribute('muted', ''); uyanik.setAttribute('aria-hidden', 'true');
+      uyanik.muted = true; uyanik.loop = true; uyanik.preload = 'auto'; uyanik.disableRemotePlayback = true;
+      uyanik.className = 'oyn-uyanik';
+      uyanik.src = 'ses/uyanik.mp4';
+      document.body.appendChild(uyanik);
+    }
+    var s = uyanik.play(); if (s && s.catch) s.catch(function () {});
+  }
+  function ekranBirak() {
+    if (ekranKilit && ekranKilit !== 'bekle') ekranKilit.release().catch(function () {});
+    ekranKilit = null;
+    if (uyanik) uyanik.pause();
+  }
+
   function kapat() {
     if (!el.kok) return;
-    konumKaydet(true); ses.pause();
+    konumKaydet(true); ses.pause(); ekranBirak();
     takipTemizle();
     el.kok.hidden = true;
     document.body.classList.remove('ses-acik');
