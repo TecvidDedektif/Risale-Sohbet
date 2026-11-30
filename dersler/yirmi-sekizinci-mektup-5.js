@@ -18,6 +18,8 @@
 RISALE.dersEkle({
   id: 'yirmi-sekizinci-mektup-5',    // dosya adıyla aynı olmalı
   kitap: 'Mektûbât',
+  // Kilit: kodu bilen açar. Herkese açmak için bu satırı sil. Yeni kod için: node araclar/kilit_kodu.js 1234 yirmi-sekizinci-mektup-5
+  kilit: { kod: 'bq8p2lyj8k', not: 'Mecit kardeş bu ders üzerinde çalışıyor. Çay gibi demleniyor; kıvamına gelince açılacak inşallah.' },
   baslik: 'Yirmi Sekizinci Mektup: Şükür Risalesi',
   ozet: 'Allah’ın kullarından istediği en mühim iş neden şükürdür? Daire daire kurulan kâinat, dildeki teraziler, karınca ile arı, elmas ile kömür.',
 

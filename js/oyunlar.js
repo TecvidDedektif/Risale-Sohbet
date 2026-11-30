@@ -704,6 +704,7 @@
       if (!d) return '';
       var n = bulmacaSayisi(d);
       if (!n) return '';
+      if (K.kilitli && K.kilitli(d)) return '<div class="oy-ders kilitli"><b>' + esc(d.baslik) + '</b><a class="kilit-rozet" href="#/' + esc(d.id) + '">' + K.KILIT_SVG + 'Kilitli · Mecit kardeş üzerinde çalışıyor</a></div>';
       return '<div class="oy-ders"><b>' + esc(d.baslik) + '</b><div class="bm-sec">' + Array.apply(null, Array(n)).map(function (_, i) {
         var x = bmDurumu(d, i + 1);
         return '<a href="#/' + esc(d.id) + '/bulmaca/' + (i + 1) + '" class="' + x.durum + '">' + (n > 1 ? 'Bulmaca ' + (i + 1) : 'Bulmaca') +

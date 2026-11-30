@@ -463,7 +463,7 @@
     document.title = 'Kelime tekrarı · Risale Sohbet';
     K.ustCiz('<a class="geri" href="#/">‹ Dersler</a>');
     var govde = K.govde;
-    var secenek = '<option value="">Bütün dersler</option>' + R.sira.filter(function (id) { return R.dersler[id]; }).map(function (id) {
+    var secenek = '<option value="">Bütün dersler</option>' + R.sira.filter(function (id) { return R.dersler[id] && !(K.kilitli && K.kilitli(R.dersler[id])); }).map(function (id) {
       return '<option value="' + esc(id) + '"' + (id === tekrarDers ? ' selected' : '') + '>' + esc(R.dersler[id].baslik) + '</option>';
     }).join('');
     govde.innerHTML = '<div class="ana"><h1>Kelime tekrarı</h1><p>Kelimeyi gör, anlamını hatırlamaya çalış, sonra kartı çevir. Bildiklerin seyrek, bilmediklerin sık gelir.</p>' +

@@ -572,3 +572,41 @@ body.oyun .cubuk { display:none }
 .oy-ana { background:var(--kart) }
 
 @media (prefers-reduced-motion: reduce) { .gk-k.dolu, .gk-k.cevir, .gk-s.salla { animation:none } .gk-k.cevir { transition-delay:0s } }
+
+/* ---------- Kilitli ders ---------- */
+.kilit-rozet { display:inline-flex; align-items:center; gap:5px; float:right; margin:-2px 0 0 10px; font:700 12px/1 var(--f-ui); letter-spacing:.02em; color:var(--pk); background:var(--pk-zemin); border-radius:999px; padding:6px 10px 6px 8px; text-decoration:none }
+.kilit-rozet.acik { color:var(--dogru); background:var(--dogru-zemin); padding-left:10px }
+.kilit-rozet svg, .kilit-serit svg { width:14px; height:14px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round }
+.kilit-rozet svg circle, .kilit-serit svg circle { fill:currentColor; stroke:none }
+.ders-kart.kilitli { border-style:dashed; background:linear-gradient(135deg, var(--kart) 0%, var(--pk-zemin) 140%) }
+.ders-kart .kilit-not, .kilit-kart .kilit-not { font-style:italic }
+.oy-ders.kilitli .kilit-rozet { float:none; margin:8px 0 0 }
+
+.kilit-sayfa { display:flex; justify-content:center; padding:28px 0 12px }
+.kilit-kart { width:100%; max-width:440px; text-align:center; background:var(--kart); border:1px solid var(--cizgi); border-radius:22px; padding:30px 22px 24px; box-shadow:0 18px 48px -26px rgba(0,0,0,.35) }
+.kilit-ikon { width:64px; height:64px; margin:0 auto 14px; border-radius:50%; display:grid; place-items:center; color:var(--pk); background:var(--pk-zemin) }
+.kilit-ikon svg { width:30px; height:30px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round }
+.kilit-ikon svg circle { fill:currentColor; stroke:none }
+.kilit-kart small { color:var(--soluk); font-size:13.5px; letter-spacing:.04em; text-transform:uppercase; font-weight:600 }
+.kilit-kart h1 { margin:6px 0 10px; font-size:26px; text-wrap:balance }
+.kilit-kart .kilit-not { color:var(--soluk); font-size:16px; margin:0 auto 22px; max-width:32ch }
+.kilit-form label { display:block; font-weight:700; font-size:14px; margin-bottom:10px }
+.kilit-alan { position:relative; width:max-content; margin:0 auto }
+.kilit-kutular { display:flex; gap:10px }
+.kilit-kutular i { width:52px; height:60px; border:1.5px solid var(--cizgi); border-radius:14px; background:var(--zemin); display:grid; place-items:center; transition:border-color .15s, transform .15s }
+.kilit-kutular i::after { content:''; width:12px; height:12px; border-radius:50%; background:var(--metin); transform:scale(0); transition:transform .15s }
+.kilit-kutular i.dolu::after { transform:scale(1) }
+.kilit-kutular i.sirada { border-color:var(--pk); box-shadow:0 0 0 3px var(--pk-zemin) }
+.kilit-alan input { position:absolute; inset:0; width:100%; height:100%; opacity:0; font-size:16px; border:0; cursor:pointer; caret-color:transparent }
+.kilit-durum { min-height:1.5em; margin:10px 0 18px; font-size:14.5px; font-weight:600 }
+.kilit-form.yanlis .kilit-durum { color:var(--yanlis) }
+.kilit-form.yanlis .kilit-kutular { animation:kilit-salla .4s ease }
+.kilit-form.yanlis .kilit-kutular i { border-color:var(--yanlis) }
+.kilit-form.dogru .kilit-durum { color:var(--dogru) }
+.kilit-form.dogru .kilit-kutular i { border-color:var(--dogru) }
+.kilit-kart .dugme { text-decoration:none }
+@keyframes kilit-salla { 0%,100% { transform:translateX(0) } 20%,60% { transform:translateX(-8px) } 40%,80% { transform:translateX(8px) } }
+@media (prefers-reduced-motion: reduce) { .kilit-form.yanlis .kilit-kutular { animation:none } }
+@media (max-width:360px) { .kilit-kutular i { width:46px; height:54px } }
+.kilit-serit { display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin:10px 0 0; padding:10px 12px; border-radius:12px; background:var(--dogru-zemin); color:var(--dogru); font-size:14px; font-weight:600 }
+.kilit-serit span { flex:1; min-width:12em }

@@ -175,6 +175,81 @@ window.RISALE = {
   sohbetCik.addEventListener('click', function () { sohbetModu(false); });
 
   // =========================================================
+  // 4b. Kilitli ders
+  // Ders dosyasında  kilit: { kod: '…', not: '…' }  varsa ders, kodu bilen açana kadar kapalı durur.
+  // Kod bir kez girilince o telefonda açık kalır. Dersi herkese açmak için ders dosyasındaki kilit satırını sil.
+  // Yeni kod: araclar/kilit_kodu.js 1234 yirmi-sekizinci-mektup-5
+  // (Site herkese açık; bu kilit meraklıya bir perdedir, kasa değildir.)
+  // =========================================================
+  function kilitOzeti(id, kod) {   // cyrb53
+    var s = 'risale-kilit|' + id + '|' + kod, h1 = 0xdeadbeef, h2 = 0x41c6ce57;
+    for (var i = 0; i < s.length; i++) { var c = s.charCodeAt(i); h1 = Math.imul(h1 ^ c, 2654435761); h2 = Math.imul(h2 ^ c, 1597334677); }
+    h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+    h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+    return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(36);
+  }
+  var acikKilitler = oku('risale-kilit', {});
+  function kilitVar(d) { return !!(d && d.kilit && d.kilit.kod); }
+  function kilitli(d) { return kilitVar(d) && acikKilitler[d.id] !== d.kilit.kod; }
+  var KILIT_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7"/><circle cx="12" cy="15.3" r="1.3"/></svg>';
+
+  function kilitSayfasi(d) {
+    document.title = d.baslik + ' · Risale Sohbet';
+    ustCiz('<a class="geri" href="#/">‹ Dersler</a>');
+    cubuk.hidden = true;
+    govde.innerHTML = '<div class="ana kilit-sayfa"><div class="kilit-kart">' +
+      '<div class="kilit-ikon">' + KILIT_SVG + '</div>' +
+      '<small>' + esc(d.kitap) + '</small><h1>' + esc(d.baslik) + '</h1>' +
+      '<p class="kilit-not">' + esc(d.kilit.not || 'Bu ders şimdilik kilitli.') + '</p>' +
+      '<form class="kilit-form" id="kilit-form" autocomplete="off" novalidate>' +
+        '<label for="kilit-kod">Kodu biliyorsan gir</label>' +
+        '<div class="kilit-alan"><div class="kilit-kutular" aria-hidden="true"><i></i><i></i><i></i><i></i></div>' +
+        '<input id="kilit-kod" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" spellcheck="false" aria-describedby="kilit-durum"></div>' +
+        '<p class="kilit-durum" id="kilit-durum" role="status"></p>' +
+      '</form>' +
+      '<a class="dugme" href="#/">Öteki derslere dön</a></div></div>';
+    var kutu = document.getElementById('kilit-kod'), durum = document.getElementById('kilit-durum'),
+        kutular = govde.querySelectorAll('.kilit-kutular i'), form = document.getElementById('kilit-form');
+    function ciz() {
+      for (var i = 0; i < 4; i++) {
+        kutular[i].classList.toggle('dolu', i < kutu.value.length);
+        kutular[i].classList.toggle('sirada', i === kutu.value.length && document.activeElement === kutu);
+      }
+    }
+    kutu.addEventListener('input', function () {
+      kutu.value = kutu.value.replace(/\D/g, '').slice(0, 4);
+      durum.textContent = '';
+      form.classList.remove('yanlis');
+      ciz();
+      if (kutu.value.length < 4) return;
+      if (kilitOzeti(d.id, kutu.value) === d.kilit.kod) {
+        acikKilitler[d.id] = d.kilit.kod;
+        yaz('risale-kilit', acikKilitler);
+        form.classList.add('dogru');
+        durum.textContent = 'Kilit açıldı. Hayırlı çalışmalar.';
+        kutu.blur();
+        setTimeout(function () { acikDers = null; yonlendir(); }, 450);
+      } else {
+        void form.offsetWidth;
+        form.classList.add('yanlis');
+        durum.textContent = 'Kod tutmadı. Mecit kardeşe sor, belki söyler.';
+        setTimeout(function () { kutu.value = ''; ciz(); }, 500);
+      }
+    });
+    kutu.addEventListener('focus', ciz);
+    kutu.addEventListener('blur', ciz);
+    form.addEventListener('submit', function (e) { e.preventDefault(); });
+    ciz();
+  }
+
+  function tekrarKilitle(d) {
+    delete acikKilitler[d.id];
+    yaz('risale-kilit', acikKilitler);
+    acikDers = null;
+    location.hash = '#/';
+  }
+
+  // =========================================================
   // 5. Sayfalar
   // =========================================================
   function ustCiz(sol) {
@@ -194,7 +269,13 @@ window.RISALE = {
     var kartlar = R.sira.map(function (id) {
       var d = R.dersler[id];
       if (!d) return '';
+      if (kilitli(d)) {
+        return '<a class="ders-kart kilitli" href="#/' + esc(d.id) + '"><small>' + esc(d.kitap) + '</small>' +
+          '<span class="kilit-rozet">' + KILIT_SVG + 'Kilitli</span>' +
+          '<h2>' + esc(d.baslik) + '</h2><p class="kilit-not">' + esc(d.kilit.not || 'Bu ders şimdilik kilitli.') + '</p></a>';
+      }
       return '<a class="ders-kart" href="#/' + esc(d.id) + '"><small>' + esc(d.kitap) + '</small>' +
+        (kilitVar(d) ? '<span class="kilit-rozet acik">Sadece sende açık</span>' : '') +
         '<h2>' + esc(d.baslik) + '</h2><p>' + esc(d.ozet) + '</p>' + (R.pekistir ? R.pekistir.kartIlerleme(d) : '') + '</a>';
     }).join('');
     var notSayisi = Object.keys(notlar).length;
@@ -292,10 +373,14 @@ window.RISALE = {
       : '';
 
     govde.innerHTML = '<header class="ders-bas"><small>' + esc(d.kitap) + (d.baski ? ' · ' + esc(d.baski) : '') + '</small><h1>' + esc(d.baslik) + '</h1>' +
-      '<ul class="icindekiler">' + icindekiler + '</ul>' + (R.pekistir ? R.pekistir.islemSatiri(d) : '') + '</header>' + hataKutusu() + plan + bolumler + sorular +
+      '<ul class="icindekiler">' + icindekiler + '</ul>' + (R.pekistir ? R.pekistir.islemSatiri(d) : '') + '</header>' +
+      (kilitVar(d) ? '<div class="kilit-serit">' + KILIT_SVG + '<span>Bu ders arkadaşlara kilitli, bu telefonda açık.</span><button type="button" class="kucuk" id="tekrar-kilitle">Tekrar kilitle</button></div>' : '') +
+      hataKutusu() + plan + bolumler + sorular +
       '<p class="alt-not">Kelime anlamları ve açıklamalar sohbet hazırlığı içindir; asıl metin esastır.</p>';
 
     if (R.pekistir) R.pekistir.bagla(govde, d);
+    var tk = document.getElementById('tekrar-kilitle');
+    if (tk) tk.addEventListener('click', function () { tekrarKilitle(d); });
     govde.querySelectorAll('[data-not-yaz]').forEach(function (b) {
       b.addEventListener('click', function () { notDuzenle(d, Number(b.dataset.notYaz)); });
     });
@@ -423,7 +508,7 @@ window.RISALE = {
       var bulunan = [];
       R.sira.forEach(function (id) {
         var d = R.dersler[id];
-        if (!d) return;
+        if (!d || kilitli(d)) return;
         d.bolumler.forEach(function (b, bi) {
           var parcalar = (b.metin || []).map(duzMetin).concat(b.aciklama || [], b.ornek || []);
           parcalar.forEach(function (p) {
@@ -442,7 +527,7 @@ window.RISALE = {
   }
 
   // Yeni modüller (js/pekistir.js, js/sekiller.js) bunları kullanır
-  R.ic = { esc: esc, sade: sade, oku: oku, yaz: yaz, lugatListesi: lugatListesi, ustCiz: ustCiz, govde: govde, cubuk: cubuk };
+  R.ic = { esc: esc, sade: sade, oku: oku, yaz: yaz, lugatListesi: lugatListesi, ustCiz: ustCiz, govde: govde, cubuk: cubuk, kilitli: kilitli, KILIT_SVG: KILIT_SVG };
 
   // =========================================================
   // 6. Gezinme
@@ -472,6 +557,13 @@ window.RISALE = {
     var d = R.dersler[p[1]];
     if (R.pekistir) R.pekistir.birak();
     if (R.oyun) R.oyun.birak();
+    if (kilitli(d)) {
+      acikDers = null;
+      if (document.body.classList.contains('sohbet')) sohbetModu(false);
+      kilitSayfasi(d);
+      window.scrollTo(0, 0);
+      return;
+    }
     if (d && R.oyun && p[2] === 'bulmaca') {
       acikDers = null;
       if (document.body.classList.contains('sohbet')) sohbetModu(false);
