@@ -431,6 +431,9 @@ body.sohbet .oyn, body.kartlar .oyn, body.oyun .oyn { display:none }
 .oyn-kipler button[hidden] { display:none }
 .oyn .kucuk { flex:1; min-width:0; border:1.5px solid var(--cizgi); background:var(--zemin); color:var(--metin); font:600 12.5px/1 var(--f-ui); border-radius:999px; padding:9px 6px; cursor:pointer; white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
 .oyn .kucuk[aria-expanded=true] { border-color:var(--pk); color:var(--pk); background:var(--pk-zemin) }
+.oyn .oyn-ekran[aria-pressed=true] { border-color:var(--pk); color:var(--pk); background:var(--pk-zemin) }
+.oyn-uyanik { position:fixed; left:0; bottom:0; width:1px; height:1px; opacity:0; pointer-events:none }
+@media (max-width:380px) { .oyn-alt .kucuk { padding-left:3px; padding-right:3px; font-size:12px } }
 .oyn button:focus-visible, .oyn input:focus-visible { outline:2px solid var(--pk); outline-offset:2px }
 .oyn-liste { position:absolute; left:max(16px, env(safe-area-inset-left,0px)); right:max(16px, env(safe-area-inset-right,0px)); bottom:100%; margin-bottom:8px; max-height:min(52vh, 360px); overflow:auto; background:var(--kart); border:1.5px solid var(--cizgi); border-radius:14px; box-shadow:0 8px 28px rgba(0,0,0,.2); padding:6px }
 .oyn-liste[hidden] { display:none }
