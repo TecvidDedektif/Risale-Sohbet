@@ -252,14 +252,16 @@
     return l.length > (d.plan && d.plan.acilis ? 1 : 0) + (d.plan && d.plan.kapanis ? 1 : 0) ? l : [];
   }
 
-  function islemSatiri(d) {
+  function islemSatiri(d, ek) {
     var l = dersEtkinlikleri(d), k = kartlar(d).length, dinle = !!(R.ses && R.ses.var(d.id)), oyun = R.oyun ? R.oyun.dersDugmesi(d) : '';
-    if (!l.length && !k && !dinle && !oyun) return '';
+    if (!l.length && !k && !dinle && !oyun && !ek) return '';
     var bit = l.filter(function (e) { return tamam(e.id); }).length;
+    var dk = dinle && R.ses.sure ? Math.max(1, Math.round(R.ses.sure(d.id) / 60)) : 0;
     return '<div class="ders-islem">' +
-      (dinle ? '<button type="button" class="dugme dinle-dugme" data-dinle="' + esc(d.id) + '"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg> Dinle</button>' : '') +
+      (dinle ? '<button type="button" class="dugme dinle-dugme" data-dinle="' + esc(d.id) + '"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg> Dinle' +
+        (dk ? '<small>' + dk + ' dk</small>' : '') + '</button>' : '') +
       (l.length ? '<a class="dugme ana-dugme" href="#/' + esc(d.id) + '/pekistir">Pekiştir <span class="rozet-acik">' + bit + '/' + l.length + '</span></a>' : '') +
-      (k ? '<a class="dugme" href="#/' + esc(d.id) + '/kart">Kart modu</a>' : '') + oyun + '</div>';
+      (k ? '<a class="dugme" href="#/' + esc(d.id) + '/kart">Kart modu</a>' : '') + oyun + (ek || '') + '</div>';
   }
 
   function kartIlerleme(d) {

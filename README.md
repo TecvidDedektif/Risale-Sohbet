@@ -19,7 +19,7 @@ Alttaki çubukla anlamlar, açıklamalar ve örnekler ayrı ayrı açılıp kapa
 
 | Özellik | Nerede |
 | --- | --- |
-| Sohbet modu: sadece metin, büyük yazı, ekran kararmaz | Ders sayfasında üstte "Sohbet modu" |
+| Sohbet modu: sadece metin, büyük yazı, ekran kararmaz | Ders başında "Sohbet modu" |
 | Kendi notların (sadece bu telefonda) | Her bölümün altında "Not yaz"; yedek ana sayfada |
 | Paylaş (WhatsApp vb.) | Her bölümün altında "Paylaş" |
 | Lügat: derslerdeki bütün anlamlar | Üstte "Lügat" |
@@ -36,7 +36,9 @@ Alttaki çubukla anlamlar, açıklamalar ve örnekler ayrı ayrı açılıp kapa
 | Yazıyı takip: dinlerken okunan kelime sayfada işaretlenir, ekran onunla kayar. Elle kaydırırsan takip 5 saniye bekler ve kendiliğinden geri döner ("Takibe dön" düğmesi hemen döndürür); "Takip" düğmesiyle kapatılır | Oynatıcıda "Takip" düğmesi |
 | Günün kelimesi: her gün herkese aynı Risale kelimesi, 6 hakta bulunur; seri ve istatistik; sonuç cevabı ele vermeden renkli karelerle gruba gönderilir | Üstte "Oyun", ana sayfadaki kutu |
 | Çengel bulmaca: her dersin lügatinden kendiliğinden kurulur (derse göre 1–3 bulmaca), ipucu kelimenin anlamı; harf aç, kelimeyi aç, dersteki cümle; süre ve sonuç gruba gönderilir | Ders başında "Bulmaca", üstte "Oyun" |
-| Dinle: dersi sesli dinle; ekran kilitliyken de çalar, kilit ekranından durdurulur. Tam ve Özet kayıt, bölüme atlama, hız, uyku zamanlayıcısı, kaldığın yerden devam | Ders başında "Dinle" (sesi olan derslerde) |
+| Dinle: dersi sesli dinle; ekran kilitliyken de çalar, kilit ekranından durdurulur. "Risale + açıklama" ve "Sadece açıklama" kayıtları, bölüme atlama, hız, uyku zamanlayıcısı, kaldığın yerden devam | Ders başında "Dinle" (sesi olan derslerde) |
+| Kaldığın ders: ana sayfadaki kapakta en son açtığın derse dönüş düğmesi | Ana sayfa |
+| Kilitli ders: hazırlanırken arkadaşlara kapalı, 4 haneli kodla açılır | Aşağıda "Dersi kilitlemek" |
 
 ## Dosyalar
 
@@ -106,6 +108,20 @@ pekistir: {
 İlerleme, kelime kutuları ve günlük seri sadece o telefonda saklanır (tarayıcı verisi silinirse gider).
 
 Kelime anlamları ve açıklamalar sohbet hazırlığı içindir; okumadan önce bilen birine göstermek iyi olur.
+
+## Dersi kilitlemek
+
+Hazırlanan bir dersi arkadaşlara kapalı tutmak için ders dosyasına bir satır yazılır:
+
+```js
+kilit: { kod: 'bq8p2lyj8k', not: 'Mecit kardeş bu ders üzerinde çalışıyor. …' },
+```
+
+- `kod` 4 haneli kodun kendisi değil, özetidir. Yeni kod için: `node araclar/kilit_kodu.js 1234 ders-id`.
+- Kod bir kez girilince ders o telefonda açık kalır. Ders sayfasındaki "Tekrar kilitle" ile kapanır.
+- Kilitli ders aramada, Oyunlar'daki bulmaca listesinde ve kelime tekrarının ders seçiminde görünmez.
+- Herkese açmak için o satırı silmek yeter.
+- Site herkese açık olduğu için bu kilit bir perdedir, kasa değildir; kaynak dosyaya bakan biri metni görebilir.
 
 ## Oyunlar
 
