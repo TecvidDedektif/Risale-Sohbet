@@ -11,4 +11,5 @@ RISALE.liste([
   'yirmi-altinci-mektup-4-1',
   'birinci-mektup-1',
   'birinci-mektup-2',
+  'yirmi-sekizinci-mektup-5',
 ]);
