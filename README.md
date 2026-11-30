@@ -132,9 +132,9 @@ Kullanılan ses `tr_TR-fahrettin-medium` (veri seti CC0, yani serbest). Ses mode
 Bilmen gerekenler:
 
 - Kelime kelime takip için her kelimenin başlangıç zamanı ses modelinden alınır (`onnx` kuruluysa kesin, yoksa tahmin). Zamanlar `ses/<ders>.json` içinde durur; ders açılınca oynatıcı onları okur.
-- Sayfadaki kelimeler seslendirilen kelimelerle sırayla eşleştirilir. Arapça ve okunmayan anlamlar (ders dosyasında boş `(())` olup anlamı lügattan gelenler) işaretlenmez; `((~…))` ile gizlenen anlamlar ne görünür ne okunur, işaret bir sonraki okunan kelimeye geçer. Çok eski telefonlarda (kelime işaretini desteklemeyen tarayıcılar) sadece okunan paragraf işaretlenir.
-- Yapay ses **Arapça okumaz**; âyet ve hadis metni atlanır, hemen ardından gelen Türkçe anlam okunur.
-- Metindeki kelime anlamları "kelime, yani anlamı" diye okunur. Şapkalı harfler sade okunur.
+- Sayfadaki kelimeler seslendirilen kelimelerle sırayla eşleştirilir. Arapça, kelime anlamları ve parantez içleri okunmadığı için işaretlenmez, işaret bir sonraki okunan kelimeye geçer; `((~…))` ile gizlenen anlamlar sayfada da görünmez. Çok eski telefonlarda (kelime işaretini desteklemeyen tarayıcılar) sadece okunan paragraf işaretlenir.
+- Yapay ses **Arapça okumaz**; âyet ve hadis metni atlanır, hemen ardından gelen Türkçe meal okunur.
+- Parantez içleri okunmaz: kelime anlamları ve (Tevbe 31) gibi künyeler. Arapçanın ardındaki Türkçe meal okunur, sûre ve âyet numarası okunmaz. Şapkalı harfler sade okunur.
 - Osmanlıca kelimelerde telaffuz bazen kayar. Ders dosyasında düzeltme yapınca sesi yeniden üretmek gerekir.
 - Ses internetten çalınır (internetsiz indirme yok). Her ders yaklaşık 7 MB tutar; depo büyüklüğünü akılda tut.
 - Ders metni değişirse `ses_uret.py`yi aynı komutla yeniden çalıştır; kayıtlar ve zaman çizelgesi birlikte yenilenir (kayıt adresindeki `?v=` özeti de değişir, eski kayıt önbellekte kalmaz).

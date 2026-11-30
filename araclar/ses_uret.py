@@ -11,8 +11,8 @@ kelime zamanlarını (yazıyı takip için) ders açılınca ses/<ders>.json'dan
 
 Okuma kuralları:
   - Arapça yazılar OKUNMAZ (yapay ses Arapçayı, özellikle âyet ve hadisi, hatalı okur).
-    Arapçanın hemen ardından gelen ((Türkçe anlam)) okunur.
-  - Metindeki kelime anlamları "kelime, yani anlamı," diye okunur. ((~anlam)) diye gizlenenler okunmaz.
+    Arapçanın hemen ardından gelen ((Türkçe meal)) okunur; sonundaki sûre ve âyet numarası okunmaz.
+  - Parantez içleri okunmaz: kelime anlamları ((..)), ((~..)) ve tek parantezli notlar (Tevbe 31) gibi.
   - Şapkalı harfler (â, î, û) sade okunur.
 
 Kurulum (bir kez):
@@ -66,22 +66,27 @@ DEGISTIR = [
 ]
 
 
+def kunyesiz(anlam):
+    """Âyet mealinin sonundaki sûre/âyet künyesini atar: '“Hâlâ şükretmeyecekler mi?” Yâsîn 35, 73' -> '“Hâlâ şükretmeyecekler mi?”'"""
+    m = re.match(r'^(.*[”"])\s*[^“”"]*\d[^“”"]*$', anlam)
+    return m.group(1) if m else anlam
+
+
 def konus(t):
-    """Bir paragrafı okunacak düz metne çevirir."""
+    """Bir paragrafı okunacak düz metne çevirir. Parantez içleri okunmaz;
+    sadece Arapçanın hemen ardındaki Türkçe meal okunur (Arapçanın kendisi okunmadığı için), künyesi atılarak."""
     cikti, son = '', 0
     for m in re.finditer(r'\(\((.*?)\)\)', t):
         onceki = t[son:m.start()]
-        if m.group(1).startswith('~'):                   # ((~anlam)): sayfada gizli, okunmaz
-            cikti = (cikti + onceki).rstrip()
-            son = m.end()
-            continue
-        cikti += onceki
         anlam = m.group(1).strip()
-        if anlam:
-            arapca_sonrasi = re.search('[' + AR + r']\s*$', onceki) is not None
-            cikti += (' ' + anlam + ' ') if arapca_sonrasi else (', yani ' + anlam + ', ')
+        arapca_sonrasi = re.search('[' + AR + r']\s*$', onceki) is not None
+        if anlam and not anlam.startswith('~') and arapca_sonrasi:
+            cikti += onceki + ' ' + kunyesiz(anlam) + ' '
+        else:                                            # kelime anlamı ya da ((~gizli)): okunmaz
+            cikti = (cikti + onceki).rstrip()
         son = m.end()
     cikti += t[son:]
+    cikti = re.sub(r'\s*\([^()]*\)', '', cikti)                          # tek parantez: (Tevbe 31), (asm) ...
     cikti = re.sub('[' + AR + '][\\s' + AR + ']*', ' ', cikti)          # Arapça bloklar
     cikti = cikti.replace('Hz.', 'Hazreti')
     for a, b in DEGISTIR:
