@@ -411,6 +411,10 @@ body.sohbet .oyn, body.kartlar .oyn, body.oyun .oyn { display:none }
 .oyn-d.ana { flex:0 0 60px; width:60px; height:60px; border-radius:50%; background:var(--pk); color:var(--kart) }
 .oyn-d.ana:active { filter:brightness(1.12) }
 .oyn-alt { display:flex; gap:6px }
+.oyn-kipler { display:flex; margin:0 0 8px; border:1.5px solid var(--cizgi); border-radius:999px; padding:2px; background:var(--zemin) }
+.oyn-kipler button { flex:1; min-width:0; border:0; background:transparent; color:var(--soluk); font:650 13px/1.15 var(--f-ui); padding:8px 6px; border-radius:999px; cursor:pointer; white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
+.oyn-kipler button[aria-checked=true] { background:var(--pk); color:var(--kart) }
+.oyn-kipler button[hidden] { display:none }
 .oyn .kucuk { flex:1; min-width:0; border:1.5px solid var(--cizgi); background:var(--zemin); color:var(--metin); font:600 12.5px/1 var(--f-ui); border-radius:999px; padding:9px 6px; cursor:pointer; white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
 .oyn .kucuk[aria-expanded=true] { border-color:var(--pk); color:var(--pk); background:var(--pk-zemin) }
 .oyn button:focus-visible, .oyn input:focus-visible { outline:2px solid var(--pk); outline-offset:2px }

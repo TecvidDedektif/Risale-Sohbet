@@ -20,10 +20,13 @@
 
   var HIZLAR = [0.85, 1, 1.15, 1.3, 1.5, 1.75];
   var UYKU = [0, 10, 20, 30];
-  var ETIKET = { baslik: 'Giriş', metin: 'Metin', aciklama: 'Açıklama', ornek: 'Günlük hayattan örnek' };
-  var KIP_AD = { tam: 'Tam', ozet: 'Özet' };
+  var ETIKET = { baslik: 'Giriş', metin: 'Risale metni', aciklama: 'Açıklama', ornek: 'Günlük hayattan örnek' };
+  // tam: Risale metni + açıklama + örnek;  ozet: sadece açıklama + örnek (metin okunmaz)
+  var KIP_AD = { tam: 'Risale + açıklama', ozet: 'Sadece açıklama' };
 
   var kayit = K.oku('risale-ses', { kip: 'tam', hiz: 1, konum: {}, takip: true });
+  // Eski düğme ("Tam"/"Özet") yanlışlıkla Özet'te bırakılmış olabilir: bir kere Risale + açıklama'ya dön
+  if (kayit.surum !== 2) { kayit.kip = 'tam'; kayit.surum = 2; K.yaz('risale-ses', kayit); }
   var ses = new Audio();
   ses.preload = 'metadata';
   var id = null, kip = 'tam', surukleme = false, sonKayit = 0, uykuIndeks = 0, uykuZamani = null, sonBolum = null, degisiyor = false;
@@ -81,12 +84,13 @@
       '<button type="button" class="oyn-d ana" id="oyn-oynat" aria-label="Oynat">' + IKON.oynat + '</button>' +
       '<button type="button" class="oyn-d" id="oyn-ileri" aria-label="15 saniye ileri">+15</button>' +
       '<button type="button" class="oyn-d" id="oyn-sonraki" aria-label="Sonraki bölüm">' + IKON.sonraki + '</button></div>' +
-      '<div class="oyn-alt"><button type="button" class="kucuk" id="oyn-kip" aria-label="Kayıt türünü değiştir"></button>' +
-      '<button type="button" class="kucuk" id="oyn-bolumler" aria-expanded="false">Bölümler</button>' +
+      '<div class="oyn-kipler" id="oyn-kipler" role="radiogroup" aria-label="Ne dinlemek istersin?">' +
+      '<button type="button" role="radio" data-kip="tam">' + KIP_AD.tam + '</button><button type="button" role="radio" data-kip="ozet">' + KIP_AD.ozet + '</button></div>' +
+      '<div class="oyn-alt"><button type="button" class="kucuk" id="oyn-bolumler" aria-expanded="false">Bölümler</button>' +
       '<button type="button" class="kucuk" id="oyn-hiz"></button><button type="button" class="kucuk" id="oyn-uyku"></button></div></div>';
     document.body.appendChild(kok);
     el.kok = kok;
-    ['liste', 'bolum', 'parca', 'takip', 'kip', 'bolumler', 'kapat', 't', 's', 'ara', 'onceki', 'geri', 'oynat', 'ileri', 'sonraki', 'hiz', 'uyku'].forEach(function (a) { el[a] = document.getElementById('oyn-' + a); });
+    ['liste', 'bolum', 'parca', 'takip', 'kipler', 'bolumler', 'kapat', 't', 's', 'ara', 'onceki', 'geri', 'oynat', 'ileri', 'sonraki', 'hiz', 'uyku'].forEach(function (a) { el[a] = document.getElementById('oyn-' + a); });
 
     el.oynat.addEventListener('click', function () { if (ses.paused) calis(); else ses.pause(); });
     el.geri.addEventListener('click', function () { git(ses.currentTime - 15); });
@@ -94,7 +98,7 @@
     el.onceki.addEventListener('click', function () { oncekiBolum(); });
     el.sonraki.addEventListener('click', function () { sonrakiBolum(); });
     el.kapat.addEventListener('click', kapat);
-    el.kip.addEventListener('click', kipDegistir);
+    el.kipler.addEventListener('click', function (e) { var b = e.target.closest('[data-kip]'); if (b) kipSec(b.dataset.kip); });
     el.takip.addEventListener('click', function () {
       if (kayit.takip && bekliyor()) { takibeDon(); }
       else {
@@ -176,7 +180,11 @@
     el.hiz.textContent = 'Hız ' + String(kayit.hiz).replace('.', ',') + '×';
     el.uyku.textContent = UYKU[uykuIndeks] ? 'Uyku ' + UYKU[uykuIndeks] + ' dk' : 'Uyku';
     el.uyku.setAttribute('aria-label', UYKU[uykuIndeks] ? 'Uyku zamanlayıcısı: ' + UYKU[uykuIndeks] + ' dakika sonra durdur' : 'Uyku zamanlayıcısı kapalı');
-    el.kip.textContent = KIP_AD[kip];
+    el.kipler.querySelectorAll('[data-kip]').forEach(function (b) {
+      var var_ = !!(veri[id] && veri[id].kipler[b.dataset.kip]);
+      b.hidden = !var_;
+      b.setAttribute('aria-checked', String(b.dataset.kip === kip));
+    });
     var kesin = ayrinti[id] !== false;
     el.takip.hidden = !kesin;
     el.takip.textContent = !kayit.takip ? 'Takip kapalı' : (bekliyor() ? 'Takibe dön' : 'Takip');
@@ -191,7 +199,7 @@
     if (!surukleme) { el.ara.value = top ? Math.round(t / top * 1000) : 0; el.t.textContent = sure(t); }
     el.s.textContent = sure(top);
     el.bolum.textContent = bolumAdi(k.b);
-    el.parca.textContent = ETIKET[k.p] + ' · ' + KIP_AD[kip] + ' · ' + sure(t) + ' / ' + sure(top);
+    el.parca.textContent = ETIKET[k.p] + ' · ' + sure(t) + ' / ' + sure(top);
     if (sonBolum !== k.b) { sonBolum = k.b; vurgula(k.b); medyaBilgi(k); if (!el.liste.hidden) listeCiz(); }
     if ('mediaSession' in navigator && navigator.mediaSession.setPositionState && top) {
       try { navigator.mediaSession.setPositionState({ duration: top, playbackRate: ses.playbackRate, position: Math.min(t, top) }); } catch (e) {}
@@ -432,9 +440,8 @@
     durumYaz();
   }
 
-  function kipDegistir() {
-    var kipler = Object.keys(veri[id].kipler), yeni = kipler[(kipler.indexOf(kip) + 1) % kipler.length];
-    if (yeni === kip) return;
+  function kipSec(yeni) {
+    if (!id || yeni === kip || !veri[id].kipler[yeni]) return;
     var b = kisimBul(ses.currentTime || 0).b, caliyor = !ses.paused;
     konumKaydet(true);
     ses.pause();
