@@ -707,10 +707,11 @@
     if (sel && !sel.isCollapsed && String(sel).trim()) return null;
     var bolum = e.target.closest('section.bolum[id^="b"]');
     if (!bolum) return null;
-    var b = Number(bolum.id.slice(1)), p = e.target.closest('figure.sekil, .metin p, .aciklama > p, .ornek > p');
+    var b = Number(bolum.id.slice(1)), p = e.target.closest('figure.sekil, .metin p, .aciklama > p, .ornek > p, .bolum > h2');
     if (!p || !bolum.contains(p)) return null;
     var tur, i = 0;
-    if (p.matches('figure.sekil')) tur = 'sekil';
+    if (p.matches('h2')) tur = 'baslik';                       // bölüm başlığı: bölümün başından, Risale metniyle
+    else if (p.matches('figure.sekil')) tur = 'sekil';
     else if (p.closest('.metin')) { tur = 'metin'; var kap = p.closest('.metin'); i = Array.prototype.indexOf.call(kap.children, p.closest('.metin > *')); }
     else { tur = p.parentElement.classList.contains('ornek') ? 'ornek' : 'aciklama'; i = Array.prototype.indexOf.call(p.parentElement.querySelectorAll(':scope > p'), p); }
     var node = null, off = 0;
@@ -738,14 +739,14 @@
   function buradan(h) {
     var v = veri[h.ders];
     if (!v) return;
-    var istenen = h.tur === 'metin' || !v.kipler[kip] ? 'tam' : (id === h.ders && !(el.kok && el.kok.hidden) ? kip : kayit.kip);
+    var istenen = h.tur === 'metin' || h.tur === 'baslik' || !v.kipler[kip] ? 'tam' : (id === h.ders && !(el.kok && el.kok.hidden) ? kip : kayit.kip);
     if (!v.kipler[istenen]) istenen = v.kipler.tam ? 'tam' : Object.keys(v.kipler)[0];
     ayrintiYukle(h.ders, function () {
       var ay = ayrinti[h.ders], kv = ay && ay.kipler && ay.kipler[istenen], t = null;
       var x = kv && kv.par && kv.par.filter(function (p) { return p.b === h.b && p.p === h.tur && p.i === h.i; })[0];
       if (x && x.t.length) {
         t = x.t[0] / 100;
-        if (h.tur !== 'sekil' && h.node) {
+        if (h.tur !== 'sekil' && h.tur !== 'baslik' && h.node) {
           var D = ekranKelimeleri(h.el), esl = hizala(D.map(function (d) { return d.k; }), x.k), sec = -1;
           for (var d = 0; d < D.length; d++) {
             if (esl[d] < 0) continue;
@@ -775,8 +776,19 @@
   // kullanıcı kaydırınca kaybolur (takibin kendi kaydırması kapatmaz)
   ['touchmove', 'wheel'].forEach(function (ad) { window.addEventListener(ad, function () { if (cip && !cip.hidden) cipGizle(); }, { passive: true }); });
 
+  // İçindekilerden bir bölüme gidilince başlığın yanında "Buradan dinle" çıkar
+  function baslikCipi(dersId, b) {
+    var h2 = document.querySelector('#b' + b + ' > h2');
+    if (!h2 || location.hash.split('/')[1] !== dersId) return;
+    var r = h2.getBoundingClientRect();
+    if (r.bottom < 0 || r.top > innerHeight) return;
+    cipGoster({ ders: dersId, b: b, tur: 'baslik', i: 0, el: h2, node: null, off: 0 }, r.left + Math.min(r.width / 2, 110), r.top + r.height / 2);
+  }
+
   window.addEventListener('hashchange', function () {
     cipGizle();
+    var m = location.hash.match(/^#\/([^/]+)\/(\d+)$/);
+    if (m && veri[m[1]] && R.dersler[m[1]]) setTimeout(function () { baslikCipi(m[1], Number(m[2])); }, 300);
     if (!id) return;
     setTimeout(function () { if (sonBolum !== null) vurgula(sonBolum); takipGuncelle(); }, 0);
   });
