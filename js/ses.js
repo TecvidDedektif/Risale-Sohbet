@@ -340,11 +340,13 @@
   var DURAK = { bir: 1, ile: 1, icin: 1, gibi: 1, olan: 1, daha: 1, cok: 1, her: 1, ama: 1, sonra: 1, once: 1, var: 1, yok: 1, bu: 1, ise: 1, onun: 1, icinde: 1, sekle: 1, bakalim: 1 };
   function parcaOlaylari(fig, x) {
     var parcalar = Array.prototype.map.call(fig.querySelectorAll('.sk-parca'), function (e) {
-      return { el: e, k: (e.getAttribute('data-ad') || '').split(/[\s:,.;]+/).map(norm).filter(function (w) { return w.length >= 3 && !DURAK[w]; }) };
+      var k = (e.getAttribute('data-ad') || '').split(/[\s:,.;]+/).map(norm).filter(Boolean);
+      // tek kelimelik kısa adlar ("Su") de sayılır
+      return { el: e, k: k.length === 1 ? k : k.filter(function (w) { return w.length >= 3 && !DURAK[w]; }) };
     });
     var ol = [];
     x.k.forEach(function (w, j) {
-      if (w.length < 3 || DURAK[w]) return;
+      if (w.length < 2 || DURAK[w]) return;
       for (var i = 0; i < parcalar.length; i++) {
         var uy = parcalar[i].k.some(function (a) { return w === a || (a.length >= 4 && w.indexOf(a) === 0 && w.length - a.length <= 3); });
         if (uy) { ol.push({ t: x.t[j] / 100, el: parcalar[i].el }); return; }
