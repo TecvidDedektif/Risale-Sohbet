@@ -148,6 +148,7 @@ RISALE.dersEkle({
     },
     {
       baslik: 'Canlıların ortasında insan',
+      sekil: { anlatim: 'Şekle bakalım. Ortada sofraya oturan insan var. Etrafında güneş, buğday, inek, arı, tavuk ve zeytin ağacı duruyor. Güneş buğdayı büyütür, inek otu süte çevirir, arı çiçekten bal toplar, tavuk yumurtlar, zeytin ağacı yıllarca meyve verir. Bütün okların ucu ortadaki insana çıkıyor. Bu kadar ikram edilen misafirin ilk vazifesi de teşekkürdür.', tur: 'cevre', baslik: 'Bir sofranın etrafı', merkez: { simge: 'insan', ad: 'İnsan' }, cevre: [{ simge: 'gunes', ad: 'Güneş' }, { simge: 'bugday', ad: 'Buğday' }, { simge: 'inek', ad: 'İnek: süt' }, { simge: 'ari', ad: 'Arı: bal' }, { simge: 'yumurta', ad: 'Tavuk: yumurta' }, { simge: 'agac', ad: 'Zeytin ağacı' }], alt: 'Hepsinin ucu sofraya oturan insana çıkıyor. İlk vazifesi: teşekkür.' },
       metin: [
         'Sonra görüyoruz ki; zîhayat ((canlı)) âlemlerini bir dâire sûretinde icâd edip, insanı nokta-i merkeziyede ((~merkez noktasında)) bırakıyor. Âdeta zîhayatlardan ((~canlılardan)) maksûd olan ((~istenen)) gayeler onda temerküz ediyor ((toplanıyor)); bütün zîhayatı ((~canlıları)) onun etrafına toplayıp ona hizmetkâr ve musahhar ((emrine verilmiş)) ediyor; onu onlara hâkim ediyor. Demek Hâlık-ı Zülcelâl ((~celâl sahibi Yaratıcı)), zîhayatlar ((~canlılar)) içinde insanı intihap ediyor ((~seçiyor)), âlemde onu irâde ve ihtiyar ediyor ((~diliyor ve seçiyor)).',
       ],
@@ -249,6 +250,7 @@ RISALE.dersEkle({
     },
     {
       baslik: 'Geçici lezzet, kalıcı lezzet',
+      sekil: { anlatim: 'Şekle bakalım. Bir lokma ağza girer, dil onu tadar. Sonra yol ikiye ayrılır. Sadece tat için yenirse, lezzet birkaç saniyede geçer. Şükürle yenirse, tadın arkasında onu gönderenin ilgisi görünür ve o ilgi kalır. Tıpkı incir gibi: incir biter, seni düşündüm notu kalır.', tur: 'yol', baslik: 'Bir lokmanın iki yolu', adimlar: [{ simge: 'ekmek', ad: 'Lokma' }, { simge: 'dil', ad: 'Dil tadar' }], dallar: [{ simge: 'saat', ad: 'Sadece tat', not: 'Birkaç saniyede geçer', ton: 'soluk' }, { simge: 'nur', ad: 'Şükürle', not: 'Gönderenin ilgisi kalır', ton: 'parlak' }], alt: 'İncir biter, “seni düşündüm” notu kalır.' },
       metin: [
         'Yani gösterir ki: Şu lezzetli rızık ve nîmet; kısa ve muvakkat ((geçici)) bir lezzet-i zâhiriyesiyle ((~dış lezzetiyle)) beraber dâimî, hakîki, hadsiz bir lezzeti ve zevki taşıyan iltifat-ı Rahmânî’yi ((Rahmân’ın ilgisini, ikramını)) şükür ile kazandırır. Yani rahmet hazinelerinin Mâlik-i Kerîm’inin ((~cömert sahibinin)) hadsiz lezzetli olan iltifatını ((~ilgisini)) düşündürüp, şu dünyada dahi Cennet’in bâkî ((~kalıcı)) bir zevkini mânen tattırır.',
       ],
