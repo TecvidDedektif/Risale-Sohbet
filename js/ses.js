@@ -24,7 +24,7 @@
   // tam: Risale metni + açıklama + örnek;  ozet: sadece açıklama + örnek (metin okunmaz)
   var KIP_AD = { tam: 'Risale + açıklama', ozet: 'Sadece açıklama' };
 
-  var kayit = K.oku('risale-ses', { kip: 'tam', hiz: 1, konum: {}, takip: true, ekran: true });
+  var kayit = K.oku('risale-ses', { kip: 'tam', hiz: 1, konum: {}, takip: true, ekran: true, kucuk: true });
   // Eski düğme ("Tam"/"Özet") yanlışlıkla Özet'te bırakılmış olabilir: bir kere Risale + açıklama'ya dön
   if (kayit.surum !== 2) { kayit.kip = 'tam'; kayit.surum = 2; K.yaz('risale-ses', kayit); }
   var ses = new Audio();
@@ -76,6 +76,7 @@
       '<div class="oyn-liste" id="oyn-liste" hidden></div>' +
       '<div class="oyn-ust"><div class="oyn-bilgi"><b id="oyn-bolum"></b><small id="oyn-parca"></small></div>' +
       '<button type="button" class="kucuk oyn-takip" id="oyn-takip"></button>' +
+      '<button type="button" class="oyn-kapat oyn-kucult" id="oyn-kucult" aria-label="Oynatıcıyı küçült"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>' +
       '<button type="button" class="oyn-kapat" id="oyn-kapat" aria-label="Dinlemeyi kapat">✕</button></div>' +
       '<div class="oyn-zaman"><span id="oyn-t">0:00</span><input type="range" id="oyn-ara" min="0" max="1000" value="0" aria-label="Konum"><span id="oyn-s">0:00</span></div>' +
       '<div class="oyn-dugmeler">' +
@@ -91,7 +92,7 @@
       '<button type="button" class="kucuk oyn-ekran" id="oyn-ekran"></button></div></div>';
     document.body.appendChild(kok);
     el.kok = kok;
-    ['liste', 'bolum', 'parca', 'takip', 'kipler', 'bolumler', 'kapat', 't', 's', 'ara', 'onceki', 'geri', 'oynat', 'ileri', 'sonraki', 'hiz', 'uyku', 'ekran'].forEach(function (a) { el[a] = document.getElementById('oyn-' + a); });
+    ['liste', 'bolum', 'parca', 'takip', 'kipler', 'bolumler', 'kucult', 'kapat', 't', 's', 'ara', 'onceki', 'geri', 'oynat', 'ileri', 'sonraki', 'hiz', 'uyku', 'ekran'].forEach(function (a) { el[a] = document.getElementById('oyn-' + a); });
 
     el.oynat.addEventListener('click', function () { if (ses.paused) calis(); else ses.pause(); });
     el.geri.addEventListener('click', function () { git(ses.currentTime - 15); });
@@ -99,6 +100,7 @@
     el.onceki.addEventListener('click', function () { oncekiBolum(); });
     el.sonraki.addEventListener('click', function () { sonrakiBolum(); });
     el.kapat.addEventListener('click', kapat);
+    el.kucult.addEventListener('click', function () { kucukYap(true); });
     el.kipler.addEventListener('click', function (e) { var b = e.target.closest('[data-kip]'); if (b) kipSec(b.dataset.kip); });
     el.takip.addEventListener('click', function () {
       if (kayit.takip && bekliyor()) { takibeDon(); }
@@ -200,6 +202,7 @@
     el.ekran.setAttribute('aria-pressed', String(!!kayit.ekran));
     el.ekran.setAttribute('aria-label', kayit.ekran ? 'Dinlerken ekran açık kalır. Kapatmak için dokun.' : 'Ekran telefonun ayarına göre kararır. Açık tutmak için dokun.');
     if ('mediaSession' in navigator) navigator.mediaSession.playbackState = ses.paused ? 'paused' : 'playing';
+    miniDurum();
   }
 
   function guncelle() {
@@ -215,6 +218,7 @@
     }
     konumKaydet(false);
     takipGuncelle();
+    miniDurum();
   }
 
   function yukseklik() {
@@ -397,9 +401,9 @@
   }
 
   function takipGuncelle() {
-    if (!id || !el.kok || el.kok.hidden || !kayit.takip) { if (cur.p >= 0 || cur.w !== -2) takipTemizle(); return; }
+    if (!id || !el.kok || el.kok.hidden || !kayit.takip) { sekilModuAyarla(false); if (cur.p >= 0 || cur.w !== -2) takipTemizle(); return; }
     var h = haritaAl();
-    if (!h) { if (cur.p >= 0) takipTemizle(); return; }
+    if (!h) { sekilModuAyarla(false); if (cur.p >= 0) takipTemizle(); return; }
     var t = ses.currentTime || 0, P = h.par;
     var pi = ikili(P, function (x) { return x.bas <= t + 0.06; });
     if (pi >= 0 && t > P[pi].bit + 0.4) pi = -1;
@@ -409,6 +413,8 @@
       if (pi >= 0) P[pi].el.classList.add('okunan-par');
       cur.p = pi; cur.w = -2;
     }
+    // şekil anlatılırken oynatıcı aşağı çekilir (isaretle'den önce: şekil, oynatıcısız ekrana göre yerleşir)
+    sekilModuAyarla(pi >= 0 && !!P[pi].olay && !ses.paused && !document.body.classList.contains('sohbet'));
     if (wi !== cur.w) { cur.w = wi; isaretle(pi >= 0 ? P[pi] : null, wi); }
     // şekil anlatımı: adı geçen parça öne çıkar
     var parca = null;
@@ -430,6 +436,7 @@
     var rect = null, desteli = window.CSS && CSS.highlights && window.Highlight;
     if (desteli) CSS.highlights.delete('okunan');
     if (!par) return;
+    if (par.olay) { sekilKaydir(par.el); return; }
     if (desteli && wi >= 0) {
       var w = par.kel[wi], r = document.createRange();
       if (!w.n.isConnected) { harita = null; return; }
@@ -468,10 +475,69 @@
   // Böylece okunan kelime hep ekranın üstünde ve oynatıcıdan uzakta kalır; kaymalar sık ve küçüktür.
   function takipKaydir(r) {
     if (!r || (!r.width && !r.height) || bekliyor() || Date.now() < kaydirmaKilidi) return;
-    var u = document.getElementById('ust'), ust = Math.max(16, u ? u.getBoundingClientRect().bottom + 8 : 16), alt = window.innerHeight - ((el.kok && el.kok.offsetHeight) || 190) - 16, H = alt - ust;
+    var u = document.getElementById('ust'), ust = Math.max(16, u ? u.getBoundingClientRect().bottom + 8 : 16), alt = window.innerHeight - (kucukMu() ? 92 : ((el.kok && el.kok.offsetHeight) || 190)) - 16, H = alt - ust;
     if (r.top >= ust + H * 0.05 && r.bottom <= ust + H * 0.55) return;
     kaydirmaKilidi = Date.now() + 600;
     kaydirGit(r.top - (ust + H * 0.25));
+  }
+
+  // ---------- Küçük oynatıcı: kenarda yuvarlak bir düğme ----------
+  // Oynatıcı istenince küçülür (seçim hatırlanır); şekil anlatılırken de kendiliğinden küçülür ki şekil tam görünsün.
+  // Yuvarlak düğmede çalıyor/duraklatıldı işareti ve ilerleme halkası var; dokununca oynatıcı açılır.
+  var sekilModu = false, sekilBastir = false, mini = null;
+  function miniKur() {
+    if (mini) return;
+    mini = document.createElement('button');
+    mini.type = 'button'; mini.className = 'oyn-mini'; mini.hidden = true;
+    mini.innerHTML = '<svg class="oyn-mini-halka" viewBox="0 0 64 64" aria-hidden="true"><circle class="iz" cx="32" cy="32" r="29"/><circle class="ilerle" cx="32" cy="32" r="29"/></svg>' +
+      '<span class="oyn-mini-ic" aria-hidden="true"></span>';
+    mini.addEventListener('click', function () { kucukYap(false); });
+    document.body.appendChild(mini);
+  }
+  function kucukMu() { return !!(id && el.kok && !el.kok.hidden && (kayit.kucuk || (sekilModu && !sekilBastir))); }
+  function gorunumUygula() {
+    if (!el.kok) return;
+    miniKur();
+    var k = kucukMu(), sk = !!(id && sekilModu && !sekilBastir);
+    document.body.classList.toggle('oyn-kucuk', k);
+    document.body.classList.toggle('sekil-anlatiliyor', sk);
+    mini.hidden = !k;
+    if (k) {
+      var c = document.querySelector('.cubuk'), ch = c && !c.hidden && !sk ? c.offsetHeight : 0;
+      mini.style.bottom = ch ? (ch + 12) + 'px' : 'calc(16px + env(safe-area-inset-bottom, 0px))';
+      miniDurum();
+    }
+  }
+  function miniDurum() {
+    if (!mini || mini.hidden) return;
+    var calar = !ses.paused, ic = mini.querySelector('.oyn-mini-ic'), yeni = calar ? 'c' : 'd';
+    mini.classList.toggle('caliyor', calar);
+    mini.setAttribute('aria-label', calar ? 'Oynatıcıyı aç (çalıyor)' : 'Oynatıcıyı aç (duraklatıldı)');
+    if (ic.getAttribute('data-d') !== yeni) { ic.setAttribute('data-d', yeni); ic.innerHTML = calar ? '<i></i><i></i><i></i>' : IKON.oynat; }
+    var top = sureToplam(), t = ses.currentTime || 0, cevre = 2 * Math.PI * 29, h = mini.querySelector('.ilerle');
+    h.style.strokeDasharray = cevre.toFixed(1);
+    h.style.strokeDashoffset = (cevre * (1 - (top ? Math.min(1, t / top) : 0))).toFixed(1);
+  }
+  function kucukYap(evet) {
+    kayit.kucuk = evet; K.yaz('risale-ses', kayit);
+    if (!evet && sekilModu) sekilBastir = true;     // şekil sırasında elle açıldıysa bu şekil boyunca açık kalır
+    gorunumUygula(); yukseklik();
+  }
+  function sekilModuAyarla(acik) {
+    if (acik === sekilModu) return;
+    sekilModu = acik;
+    if (!acik) sekilBastir = false;
+    gorunumUygula();
+  }
+  // Şekli üst çubukla ekranın altı arasına ortalar; sığmıyorsa üstüne hizalar
+  function sekilKaydir(e) {
+    if (!e || bekliyor()) return;
+    var r = e.getBoundingClientRect(), u = document.getElementById('ust');
+    var ust = Math.max(8, u ? u.getBoundingClientRect().bottom + 8 : 8), alt = window.innerHeight - 78, H = alt - ust;
+    var hedef = r.height <= H ? ust + (H - r.height) / 2 : ust;
+    if (Math.abs(r.top - hedef) < 12) return;
+    kaydirmaKilidi = Date.now() + 900;
+    kaydirGit(r.top - hedef);
   }
 
   // Çalarken kelime geçişi saniyede 4 kez gelen timeupdate'e bırakılmaz; her karede bakılır
@@ -571,6 +637,7 @@
     document.body.classList.add('ses-acik');
     el.liste.hidden = true; el.bolumler.setAttribute('aria-expanded', 'false');
     yukseklik();
+    gorunumUygula();
     guncelle();
     calis();
   }
@@ -616,7 +683,9 @@
     konumKaydet(true); ses.pause(); ekranBirak();
     takipTemizle();
     el.kok.hidden = true;
-    document.body.classList.remove('ses-acik');
+    sekilModu = false; sekilBastir = false;
+    document.body.classList.remove('ses-acik', 'oyn-kucuk', 'sekil-anlatiliyor');
+    if (mini) mini.hidden = true;
     document.documentElement.style.removeProperty('--oyn-h');
     document.querySelectorAll('.bolum.dinleniyor').forEach(function (x) { x.classList.remove('dinleniyor'); });
     if (uykuZamani) { clearTimeout(uykuZamani); uykuZamani = null; uykuIndeks = 0; }
