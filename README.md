@@ -38,6 +38,7 @@ Alttaki çubukla anlamlar, açıklamalar ve örnekler ayrı ayrı açılıp kapa
 | Çengel bulmaca: her dersin lügatinden kendiliğinden kurulur (derse göre 1–3 bulmaca), ipucu kelimenin anlamı; harf aç, kelimeyi aç, dersteki cümle; süre ve sonuç gruba gönderilir | Ders başında "Bulmaca", üstte "Oyun" |
 | Dinle: dersi sesli dinle; ekran kilitliyken de çalar, kilit ekranından durdurulur. "Risale + açıklama" ve "Sadece açıklama" kayıtları, bölüme atlama, hız, uyku zamanlayıcısı, kaldığın yerden devam | Ders başında "Dinle" (sesi olan derslerde) |
 | Ekran açık: dinlerken ekran kararmaz; duraklatınca telefonun kendi ayarına döner (iPhone için `ses/uyanik.mp4` adlı sessiz, kısa bir video da kullanılır) | Oynatıcıda "Ekran açık" düğmesi |
+| Buradan dinle: metinde ya da şekilde herhangi bir yere dokun, çıkan "Buradan dinle" düğmesiyle kayıt o kelimeden başlar (Risale metnine dokunulursa "Risale + açıklama" kaydına geçer) | Ders sayfası, sesi olan derslerde |
 | Kaldığın ders: ana sayfadaki kapakta en son açtığın derse dönüş düğmesi | Ana sayfa |
 | Kilitli ders: hazırlanırken arkadaşlara kapalı, 4 haneli kodla açılır | Aşağıda "Dersi kilitlemek" |
 
