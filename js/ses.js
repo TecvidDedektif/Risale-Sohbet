@@ -335,6 +335,24 @@
     return sonuc;
   }
 
+  // Şekil anlatımında adı geçen parça (güneş, buğday...) o an öne çıkar.
+  // Parçalar sekiller.js'te .sk-parca[data-ad]; anlatımdaki kelime parçanın adındaki bir kelimeyle eşleşince olay olur.
+  var DURAK = { bir: 1, ile: 1, icin: 1, gibi: 1, olan: 1, daha: 1, cok: 1, her: 1, ama: 1, sonra: 1, once: 1, var: 1, yok: 1, bu: 1, ise: 1, onun: 1, icinde: 1, sekle: 1, bakalim: 1 };
+  function parcaOlaylari(fig, x) {
+    var parcalar = Array.prototype.map.call(fig.querySelectorAll('.sk-parca'), function (e) {
+      return { el: e, k: (e.getAttribute('data-ad') || '').split(/[\s:,.;]+/).map(norm).filter(function (w) { return w.length >= 3 && !DURAK[w]; }) };
+    });
+    var ol = [];
+    x.k.forEach(function (w, j) {
+      if (w.length < 3 || DURAK[w]) return;
+      for (var i = 0; i < parcalar.length; i++) {
+        var uy = parcalar[i].k.some(function (a) { return w === a || (a.length >= 4 && w.indexOf(a) === 0 && w.length - a.length <= 3); });
+        if (uy) { ol.push({ t: x.t[j] / 100, el: parcalar[i].el }); return; }
+      }
+    });
+    return ol;
+  }
+
   function haritaKur() {
     var ay = ayrinti[id], kv = ay && ay.kipler && ay.kipler[kip];
     if (!kv || !kv.par) return null;
@@ -347,7 +365,8 @@
       var D = x.p === 'sekil' ? [] : ekranKelimeleri(p), esl = hizala(D.map(function (d) { return d.k; }), x.k), kel = [];
       for (var d = 0; d < D.length; d++) if (esl[d] >= 0) kel.push({ t: x.t[esl[d]] / 100, n: D[d].n, s: D[d].s, e: D[d].e });
       // seslendirilen kelimelerin en az %40'ı sayfada bulunamadıysa kelime işareti güvenilmez; sadece paragraf işaretlenir
-      par.push({ el: p, bas: x.t[0] / 100, bit: x.e / 100, kel: kel.length >= Math.max(1, Math.ceil(x.k.length * 0.4)) ? kel : [] });
+      par.push({ el: p, bas: x.t[0] / 100, bit: x.e / 100, kel: kel.length >= Math.max(1, Math.ceil(x.k.length * 0.4)) ? kel : [],
+                 olay: x.p === 'sekil' ? parcaOlaylari(p, x) : null });
     });
     return par.length ? { id: id, kip: kip, ilk: ilk, par: par } : null;
   }
@@ -364,6 +383,7 @@
   function takipTemizle() {
     if (harita && cur.p >= 0 && harita.par[cur.p]) harita.par[cur.p].el.classList.remove('okunan-par');
     document.querySelectorAll('.okunan-par').forEach(function (x) { x.classList.remove('okunan-par'); });
+    parcaYak(null);
     if (window.CSS && CSS.highlights) CSS.highlights.delete('okunan');
     cur = { p: -1, w: -2 };
   }
@@ -388,6 +408,20 @@
       cur.p = pi; cur.w = -2;
     }
     if (wi !== cur.w) { cur.w = wi; isaretle(pi >= 0 ? P[pi] : null, wi); }
+    // şekil anlatımı: adı geçen parça öne çıkar
+    var parca = null;
+    if (pi >= 0 && P[pi].olay && P[pi].olay.length) {
+      var oi = ikili(P[pi].olay, function (o) { return o.t <= t + 0.08; });
+      if (oi >= 0) parca = P[pi].olay[oi].el;
+    }
+    parcaYak(parca);
+  }
+  var yanan = null;
+  function parcaYak(e) {
+    if (e === yanan) return;
+    if (yanan) { yanan.classList.remove('sk-parla'); var f0 = yanan.closest('figure'); if (f0) f0.classList.remove('sk-odak'); }
+    yanan = e && e.isConnected ? e : null;
+    if (yanan) { yanan.classList.add('sk-parla'); var f1 = yanan.closest('figure'); if (f1) f1.classList.add('sk-odak'); }
   }
 
   function isaretle(par, wi) {

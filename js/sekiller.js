@@ -53,6 +53,10 @@
     }).join('');
   }
 
+  // Anlatımda adı geçince öne çıkan parça (ses.js "sk-parla" sınıfını koyar)
+  function gParca(ad, ic) { return '<g class="sk-parca" data-ad="' + esc(ad) + '">' + ic + '</g>'; }
+  function hParca(ad) { return ' class="sk-parca" data-ad="' + esc(ad) + '"'; }
+
   function svg(w, h, ic, etiket) {
     return '<svg class="sk-svg" viewBox="0 0 ' + w + ' ' + h + '" role="img" aria-label="' + esc(etiket) + '" focusable="false">' + ic + '</svg>';
   }
@@ -68,10 +72,10 @@
     if (!yerler) return '';
     var cx = 170, cy = 150, r = 46, W = 152, o = '';
     yerler.forEach(function (p) { o += '<line class="sk-cizgi" x1="' + cx + '" y1="' + cy + '" x2="' + p[0] + '" y2="' + p[1] + '"/>'; });
-    o += '<circle class="sk-merkez" cx="' + cx + '" cy="' + cy + '" r="' + r + '"/>' + yazi(satirla(s.merkez || '', 10), cx, cy, 'sk-merkez-yazi', 16);
+    o += gParca(s.merkez, '<circle class="sk-merkez" cx="' + cx + '" cy="' + cy + '" r="' + r + '"/>' + yazi(satirla(s.merkez || '', 10), cx, cy, 'sk-merkez-yazi', 16));
     yerler.forEach(function (p, i) {
       var sat = satirla(d[i], 17), h = sat.length * 17 + 18;
-      o += '<rect class="sk-kutu" x="' + (p[0] - W / 2) + '" y="' + (p[1] - h / 2) + '" width="' + W + '" height="' + h + '" rx="10"/>' + yazi(sat, p[0], p[1], 'sk-yazi', 17);
+      o += gParca(d[i], '<rect class="sk-kutu" x="' + (p[0] - W / 2) + '" y="' + (p[1] - h / 2) + '" width="' + W + '" height="' + h + '" rx="10"/>' + yazi(sat, p[0], p[1], 'sk-yazi', 17));
     });
     return svg(340, 300, o, (s.baslik || '') + ': ' + (s.merkez || '') + ' → ' + d.join(', '));
   }
@@ -83,13 +87,10 @@
     var cx = 170, cy = 156, dis = 150, ic = 46, adim = (dis - ic) / n, o = '', i, r;
     for (i = 0; i < n; i++) {
       r = dis - i * adim;
-      o += '<circle class="sk-halka" cx="' + cx + '" cy="' + cy + '" r="' + r.toFixed(1) + '" style="fill-opacity:' + (0.05 + 0.06 * i).toFixed(2) + '"/>';
+      o += gParca(h[i], '<circle class="sk-halka" cx="' + cx + '" cy="' + cy + '" r="' + r.toFixed(1) + '" style="fill-opacity:' + (0.05 + 0.06 * i).toFixed(2) + '"/>' +
+        yazi([h[i]], cx, cy - r + adim / 2, 'sk-yazi', 15));
     }
-    o += '<circle class="sk-merkez" cx="' + cx + '" cy="' + cy + '" r="' + ic + '"/>' + yazi(satirla(s.merkez || '', 9), cx, cy, 'sk-merkez-yazi', 16);
-    for (i = 0; i < n; i++) {
-      r = dis - i * adim;
-      o += yazi([h[i]], cx, cy - r + adim / 2, 'sk-yazi', 15);
-    }
+    o += gParca(s.merkez, '<circle class="sk-merkez" cx="' + cx + '" cy="' + cy + '" r="' + ic + '"/>' + yazi(satirla(s.merkez || '', 9), cx, cy, 'sk-merkez-yazi', 16));
     return svg(340, 312, o, (s.baslik || '') + ': ' + h.join(' içinde ') + ' içinde ' + (s.merkez || ''));
   }
 
@@ -97,16 +98,16 @@
   function akis(s) {
     var a = s.adimlar || [];
     if (!a.length) return '';
-    return '<ol class="sk-akis">' + a.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol>';
+    return '<ol class="sk-akis">' + a.map(function (x) { return '<li' + hParca(x) + '>' + esc(x) + '</li>'; }).join('') + '</ol>';
   }
 
   // ---------- iki yan ----------
   function ikiyan(s) {
-    var o = '<div class="sk-iy"><div class="sk-iy-bas"><b>' + esc(s.solBaslik || '') + '</b><b>' + esc(s.sagBaslik || '') + '</b></div>';
+    var o = '<div class="sk-iy"><div class="sk-iy-bas"><b' + hParca(s.solBaslik) + '>' + esc(s.solBaslik || '') + '</b><b' + hParca(s.sagBaslik) + '>' + esc(s.sagBaslik || '') + '</b></div>';
     (s.satirlar || []).forEach(function (r) {
-      o += '<div class="sk-iy-satir"><span>' + esc(r[0]) + '</span><span>' + esc(r[1]) + '</span></div>';
+      o += '<div class="sk-iy-satir"><span' + hParca(r[0]) + '>' + esc(r[0]) + '</span><span' + hParca(r[1]) + '>' + esc(r[1]) + '</span></div>';
     });
-    if (s.perde) o += '<div class="sk-iy-perde">' + esc(s.perde) + '</div>';
+    if (s.perde) o += '<div class="sk-iy-perde sk-parca" data-ad="' + esc(s.perde) + '">' + esc(s.perde) + '</div>';
     return o + '</div>';
   }
 
@@ -115,7 +116,7 @@
     var b = s.basamaklar || [];
     if (!b.length) return '';
     return '<ol class="sk-bas">' + b.map(function (x, i) {
-      return '<li style="--h:' + (64 + i * 38) + 'px"><span class="sk-bas-ad">' + esc(x.ad) + '</span>' + (x.not ? '<small>' + esc(x.not) + '</small>' : '') + '</li>';
+      return '<li' + hParca(x.ad + ' ' + (x.not || '')) + ' style="--h:' + (64 + i * 38) + 'px"><span class="sk-bas-ad">' + esc(x.ad) + '</span>' + (x.not ? '<small>' + esc(x.not) + '</small>' : '') + '</li>';
     }).join('') + '</ol>';
   }
 
@@ -157,12 +158,12 @@
       o += '<line class="sk-ok" x1="' + (cx + ca * (R - r - 6)).toFixed(1) + '" y1="' + (cy + sa * (R - r - 6)).toFixed(1) +
         '" x2="' + (cx + ca * (rm + 8)).toFixed(1) + '" y2="' + (cy + sa * (rm + 8)).toFixed(1) + '" marker-end="url(#' + id + ')"/>';
     });
-    o += '<circle class="sk-merkez" cx="' + cx + '" cy="' + cy + '" r="' + rm + '"/>' + simgeSvg(m.simge, cx, cy - 10, 1.6, 'sk-ikon-ic') +
-      yazi([m.ad || ''], cx, cy + 24, 'sk-merkez-yazi', 16);
+    o += gParca(m.ad, '<circle class="sk-merkez" cx="' + cx + '" cy="' + cy + '" r="' + rm + '"/>' + simgeSvg(m.simge, cx, cy - 10, 1.6, 'sk-ikon-ic') +
+      yazi([m.ad || ''], cx, cy + 24, 'sk-merkez-yazi', 16));
     c.forEach(function (x, i) {
       var a = -Math.PI / 2 + i * 2 * Math.PI / n, px = cx + Math.cos(a) * R, py = cy + Math.sin(a) * R;
-      o += '<circle class="sk-dugum" cx="' + px.toFixed(1) + '" cy="' + py.toFixed(1) + '" r="' + r + '"/>' + simgeSvg(x.simge, px, py, 1.45) +
-        yazi([x.ad], px, py + r + 12, 'sk-yazi sk-yazi-kucuk', 15);
+      o += gParca(x.ad, '<circle class="sk-dugum" cx="' + px.toFixed(1) + '" cy="' + py.toFixed(1) + '" r="' + r + '"/>' + simgeSvg(x.simge, px, py, 1.45) +
+        yazi([x.ad], px, py + r + 12, 'sk-yazi sk-yazi-kucuk', 15));
     });
     return svg(340, 344, o, (s.baslik || '') + ': ' + c.map(function (x) { return x.ad; }).join(', ') + ' → ' + (m.ad || ''));
   }
@@ -172,10 +173,10 @@
     var a = s.adimlar || [], d = (s.dallar || []).slice(0, 2);
     if (!a.length || d.length < 2) return '';
     return '<div class="sk-yol">' +
-      '<ol class="sk-yol-adim">' + a.map(function (x) { return '<li>' + simgeHtml(x.simge) + '<b>' + esc(x.ad) + '</b></li>'; }).join('') + '</ol>' +
+      '<ol class="sk-yol-adim">' + a.map(function (x) { return '<li' + hParca(x.ad) + '>' + simgeHtml(x.simge) + '<b>' + esc(x.ad) + '</b></li>'; }).join('') + '</ol>' +
       '<div class="sk-yol-catal" aria-hidden="true"></div>' +
       '<div class="sk-yol-dallar">' + d.map(function (x) {
-        return '<div class="sk-dal ' + (x.ton === 'parlak' ? 'parlak' : 'soluk') + '">' + simgeHtml(x.simge) + '<b>' + esc(x.ad) + '</b>' + (x.not ? '<small>' + esc(x.not) + '</small>' : '') + '</div>';
+        return '<div class="sk-dal sk-parca ' + (x.ton === 'parlak' ? 'parlak' : 'soluk') + '" data-ad="' + esc(x.ad + ' ' + (x.not || '')) + '">' + simgeHtml(x.simge) + '<b>' + esc(x.ad) + '</b>' + (x.not ? '<small>' + esc(x.not) + '</small>' : '') + '</div>';
       }).join('') + '</div></div>';
   }
 
