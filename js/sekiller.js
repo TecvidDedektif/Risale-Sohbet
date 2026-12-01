@@ -22,8 +22,12 @@
               { adimlar: [{ simge: 'ekmek', ad: 'Lokma' }, ...],
                 dallar: [{ simge: 'saat', ad: 'Sadece tat', not: '...', ton: 'soluk' }, { ..., ton: 'parlak' }] }
 
-   Resimli türlerde kullanılabilen simgeler: SIMGE listesine bakın (insan, gunes, bugday, inek, ari,
-   yumurta, agac, su, ekmek, dil, saat, nur, kalp, hediye). Yenisi gerekirse 24x24 çizgi çizimi olarak eklenir.
+   Her türde öğeler yazı yerine { ad, simge } olabilir (merkez, dallar, halkalar, adimlar, satır hücreleri;
+   ikiyan'da solSimge/sagSimge; basamakta simge). Simgeler: SIMGE listesi (insan, gunes, bugday, inek, ari,
+   yumurta, agac, su, ekmek, dil, saat, nur, kalp, hediye, soru, ruzgar, bulut, yagmur, toprak, fidan, kedi,
+   kus, karinca, kiraz, koku, kamyon, dukkan, elma, asagi, yukari, bardak, evren, buyutec, kapi, kirik,
+   seccade, elmas, komur, eller, kase, alev). Yenisi gerekirse 24x24 çizgi çizimi olarak eklenir.
+   Anlatımda (sekil.anlatim) bir öğenin adı geçince o öğe parlar.
 
    Her şekilde isteğe bağlı: baslik (üstte küçük başlık), alt (altta kısa not).
    Renkler stil.css'ten gelir, koyu temada kendiliğinden uyar.
@@ -53,60 +57,78 @@
     }).join('');
   }
 
+  // Anlatımda adı geçince öne çıkan parça (ses.js "sk-parla" sınıfını koyar)
+  function gParca(ad, ic) { return '<g class="sk-parca" data-ad="' + esc(ad) + '">' + ic + '</g>'; }
+  function hParca(ad) { return ' class="sk-parca" data-ad="' + esc(ad) + '"'; }
+
   function svg(w, h, ic, etiket) {
     return '<svg class="sk-svg" viewBox="0 0 ' + w + ' ' + h + '" role="img" aria-label="' + esc(etiket) + '" focusable="false">' + ic + '</svg>';
   }
 
+  // Öğe yazı ya da { ad, simge } olabilir
+  function ad(x) { return x && typeof x === 'object' ? (x.ad || '') : (x || ''); }
+  function sim(x) { return x && typeof x === 'object' ? x.simge : null; }
+
   // ---------- merkez ----------
   function merkez(s) {
-    var d = (s.dallar || []).slice(0, 4), n = d.length;
+    var d = (s.dallar || []).slice(0, 4), n = d.length, m = s.merkez, simgeli = d.some(sim);
     var yerler = {
-      2: [[170, 46], [170, 254]],
-      3: [[170, 46], [88, 254], [252, 254]],
-      4: [[88, 50], [252, 50], [88, 250], [252, 250]],
+      2: [[170, 50], [170, 254]],
+      3: [[170, 50], [88, 254], [252, 254]],
+      4: [[88, 54], [252, 54], [88, 250], [252, 250]],
     }[n];
     if (!yerler) return '';
-    var cx = 170, cy = 150, r = 46, W = 152, o = '';
+    var cx = 170, cy = 152, r = 48, W = 152, o = '';
     yerler.forEach(function (p) { o += '<line class="sk-cizgi" x1="' + cx + '" y1="' + cy + '" x2="' + p[0] + '" y2="' + p[1] + '"/>'; });
-    o += '<circle class="sk-merkez" cx="' + cx + '" cy="' + cy + '" r="' + r + '"/>' + yazi(satirla(s.merkez || '', 10), cx, cy, 'sk-merkez-yazi', 16);
+    o += gParca(ad(m), '<circle class="sk-merkez" cx="' + cx + '" cy="' + cy + '" r="' + r + '"/>' +
+      (sim(m) ? simgeSvg(sim(m), cx, cy - 14, 1.4, 'sk-ikon-ic') + yazi(satirla(ad(m), 10), cx, cy + 18, 'sk-merkez-yazi', 15)
+              : yazi(satirla(ad(m), 10), cx, cy, 'sk-merkez-yazi', 16)));
     yerler.forEach(function (p, i) {
-      var sat = satirla(d[i], 17), h = sat.length * 17 + 18;
-      o += '<rect class="sk-kutu" x="' + (p[0] - W / 2) + '" y="' + (p[1] - h / 2) + '" width="' + W + '" height="' + h + '" rx="10"/>' + yazi(sat, p[0], p[1], 'sk-yazi', 17);
+      var sat = satirla(ad(d[i]), 17), ust = simgeli ? 30 : 0, h = sat.length * 17 + 18 + ust;
+      o += gParca(ad(d[i]), '<rect class="sk-kutu" x="' + (p[0] - W / 2) + '" y="' + (p[1] - h / 2) + '" width="' + W + '" height="' + h + '" rx="10"/>' +
+        (sim(d[i]) ? simgeSvg(sim(d[i]), p[0], p[1] - h / 2 + 22, 1.05) : '') + yazi(sat, p[0], p[1] + ust / 2, 'sk-yazi', 17));
     });
-    return svg(340, 300, o, (s.baslik || '') + ': ' + (s.merkez || '') + ' → ' + d.join(', '));
+    return svg(340, 304, o, (s.baslik || '') + ': ' + ad(m) + ' → ' + d.map(ad).join(', '));
   }
 
   // ---------- halka ----------
   function halka(s) {
-    var h = (s.halkalar || []).slice(0, 4), n = h.length;
+    var h = (s.halkalar || []).slice(0, 4), n = h.length, m = s.merkez;
     if (!n) return '';
     var cx = 170, cy = 156, dis = 150, ic = 46, adim = (dis - ic) / n, o = '', i, r;
     for (i = 0; i < n; i++) {
       r = dis - i * adim;
-      o += '<circle class="sk-halka" cx="' + cx + '" cy="' + cy + '" r="' + r.toFixed(1) + '" style="fill-opacity:' + (0.05 + 0.06 * i).toFixed(2) + '"/>';
+      var yy = cy - r + adim / 2, metin = ad(h[i]), gen = metin.length * 7.3, ik = sim(h[i]);
+      o += gParca(metin, '<circle class="sk-halka" cx="' + cx + '" cy="' + cy + '" r="' + r.toFixed(1) + '" style="fill-opacity:' + (0.05 + 0.06 * i).toFixed(2) + '"/>' +
+        (ik ? simgeSvg(ik, cx - gen / 2 - 4, yy, 0.72) + yazi([metin], cx + 10, yy, 'sk-yazi', 15) : yazi([metin], cx, yy, 'sk-yazi', 15)));
     }
-    o += '<circle class="sk-merkez" cx="' + cx + '" cy="' + cy + '" r="' + ic + '"/>' + yazi(satirla(s.merkez || '', 9), cx, cy, 'sk-merkez-yazi', 16);
-    for (i = 0; i < n; i++) {
-      r = dis - i * adim;
-      o += yazi([h[i]], cx, cy - r + adim / 2, 'sk-yazi', 15);
-    }
-    return svg(340, 312, o, (s.baslik || '') + ': ' + h.join(' içinde ') + ' içinde ' + (s.merkez || ''));
+    o += gParca(ad(m), '<circle class="sk-merkez" cx="' + cx + '" cy="' + cy + '" r="' + ic + '"/>' +
+      (sim(m) ? simgeSvg(sim(m), cx, cy - 12, 1.25, 'sk-ikon-ic') + yazi(satirla(ad(m), 9), cx, cy + 17, 'sk-merkez-yazi', 15)
+              : yazi(satirla(ad(m), 9), cx, cy, 'sk-merkez-yazi', 16)));
+    return svg(340, 312, o, (s.baslik || '') + ': ' + h.map(ad).join(' içinde ') + ' içinde ' + ad(m));
   }
 
   // ---------- akış ----------
   function akis(s) {
     var a = s.adimlar || [];
     if (!a.length) return '';
-    return '<ol class="sk-akis">' + a.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol>';
+    return '<ol class="sk-akis' + (a.some(sim) ? ' simgeli' : '') + '">' + a.map(function (x) {
+      return '<li' + hParca(ad(x)) + '>' + (sim(x) ? simgeHtml(sim(x)) : '') + '<span>' + esc(ad(x)) + '</span></li>';
+    }).join('') + '</ol>';
   }
 
   // ---------- iki yan ----------
+  function hucre(x, etiket) {
+    return '<' + etiket + hParca(ad(x)) + '>' + (sim(x) ? simgeHtml(sim(x)) : '') + '<span>' + esc(ad(x)) + '</span></' + etiket + '>';
+  }
   function ikiyan(s) {
-    var o = '<div class="sk-iy"><div class="sk-iy-bas"><b>' + esc(s.solBaslik || '') + '</b><b>' + esc(s.sagBaslik || '') + '</b></div>';
+    var o = '<div class="sk-iy"><div class="sk-iy-bas">' +
+      hucre(s.solSimge ? { ad: s.solBaslik, simge: s.solSimge } : s.solBaslik, 'b') +
+      hucre(s.sagSimge ? { ad: s.sagBaslik, simge: s.sagSimge } : s.sagBaslik, 'b') + '</div>';
     (s.satirlar || []).forEach(function (r) {
-      o += '<div class="sk-iy-satir"><span>' + esc(r[0]) + '</span><span>' + esc(r[1]) + '</span></div>';
+      o += '<div class="sk-iy-satir">' + hucre(r[0], 'div') + hucre(r[1], 'div') + '</div>';
     });
-    if (s.perde) o += '<div class="sk-iy-perde">' + esc(s.perde) + '</div>';
+    if (s.perde) o += '<div class="sk-iy-perde sk-parca" data-ad="' + esc(s.perde) + '">' + esc(s.perde) + '</div>';
     return o + '</div>';
   }
 
@@ -115,7 +137,8 @@
     var b = s.basamaklar || [];
     if (!b.length) return '';
     return '<ol class="sk-bas">' + b.map(function (x, i) {
-      return '<li style="--h:' + (64 + i * 38) + 'px"><span class="sk-bas-ad">' + esc(x.ad) + '</span>' + (x.not ? '<small>' + esc(x.not) + '</small>' : '') + '</li>';
+      return '<li' + hParca(x.ad + ' ' + (x.not || '')) + ' style="--h:' + (64 + i * 38 + (x.simge ? 34 : 0)) + 'px">' + (x.simge ? simgeHtml(x.simge) : '') +
+        '<span class="sk-bas-ad">' + esc(x.ad) + '</span>' + (x.not ? '<small>' + esc(x.not) + '</small>' : '') + '</li>';
     }).join('') + '</ol>';
   }
 
@@ -134,7 +157,34 @@
     saat: '<circle cx="12" cy="12" r="8.2"/><path d="M12 7.4V12l3 2"/>',
     nur: '<circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3.4M12 17.8v3.4M2.8 12h3.4M17.8 12h3.4M5.6 5.6l2.4 2.4M16 16l2.4 2.4M5.6 18.4 8 16M16 8l2.4-2.4"/>',
     kalp: '<path d="M12 20s-7.2-4.5-7.2-10.1A4.1 4.1 0 0 1 12 7.3a4.1 4.1 0 0 1 7.2 2.6C19.2 15.5 12 20 12 20z"/>',
-    hediye: '<rect x="4" y="10" width="16" height="10" rx="1.2"/><path d="M3 7h18v3H3zM12 7v13M12 7c-1.6-3.1-5.2-3.1-4.7-.6.3 1.3 3.2.6 4.7.6zm0 0c1.6-3.1 5.2-3.1 4.7-.6-.3 1.3-3.2.6-4.7.6z"/>'
+    hediye: '<rect x="4" y="10" width="16" height="10" rx="1.2"/><path d="M3 7h18v3H3zM12 7v13M12 7c-1.6-3.1-5.2-3.1-4.7-.6.3 1.3 3.2.6 4.7.6zm0 0c1.6-3.1 5.2-3.1 4.7-.6-.3 1.3-3.2.6-4.7.6z"/>',
+    soru: '<circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.4a2.5 2.5 0 0 1 4.9.7c0 1.7-2.5 2.1-2.5 3.7M12 16.6v.01"/>',
+    ruzgar: '<path d="M3 9h11a2.5 2.5 0 1 0-2.5-2.5M3 13h15a2.5 2.5 0 1 1-2.5 2.5M3 17h8"/>',
+    bulut: '<path d="M7 16.5h9.6a3.6 3.6 0 0 0 .4-7.2A5.2 5.2 0 0 0 7 10.6a3 3 0 0 0 0 5.9z"/>',
+    yagmur: '<path d="M7 13.5h9.6a3.6 3.6 0 0 0 .4-7.2A5.2 5.2 0 0 0 7 7.6a3 3 0 0 0 0 5.9z"/><path d="M8.5 16.5l-1 2.4M12.5 16.5l-1 2.4M16.5 16.5l-1 2.4"/>',
+    toprak: '<path d="M3 18.5c2.5-5 5.5-7.5 9-7.5s6.5 2.5 9 7.5z"/><path d="M8 16h.01M12 14.3h.01M15.6 16.2h.01M2.5 21h19"/>',
+    fidan: '<path d="M12 21v-8"/><path d="M12 13c-.3-3.2-2.6-5.2-6-5.2.2 3.2 2.6 5.2 6 5.2zm0-2c.3-3.6 2.8-5.8 6.6-5.8-.2 3.6-2.8 5.8-6.6 5.8z"/><path d="M8 21h8"/>',
+    kedi: '<path d="M5 9.5V4.5l4 3.2c1.9-.6 4.1-.6 6 0l4-3.2v5c1 1.3 1.5 2.8 1.5 4.3 0 3.9-3.8 6.7-8.5 6.7s-8.5-2.8-8.5-6.7c0-1.5.5-3 1.5-4.3z"/><path d="M9 12.5h.01M15 12.5h.01M12 14.6v1.1M10.5 16.2c.9.6 2.1.6 3 0"/>',
+    kus: '<path d="M4 14c2.2 0 3.3-1.4 4-3.2C9 8 11 6.5 13.7 6.5c2.1 0 3.6 1 4.3 2.5l2.5.9-2.3 1c-.2 4.5-3.6 7.6-8 7.6-2.4 0-4.6-1.3-6.2-4.5z"/><path d="M15.6 9.2h.01M9.5 18.5l-.8 2.5M12.5 18.4v2.6"/>',
+    karinca: '<circle cx="5.8" cy="12" r="2.2"/><ellipse cx="11" cy="12" rx="2.3" ry="1.7"/><ellipse cx="17.2" cy="12" rx="3.4" ry="2.5"/><path d="M4.6 10.1 3.2 7.2M6.9 10l.9-2.8M9.6 13.4l-1.8 3.6M11 13.7v3.8M12.4 13.4l1.8 3.6M9.6 10.6 7.8 7M12.4 10.6l1.8-3.6"/>',
+    kiraz: '<circle cx="7.8" cy="16.5" r="3.4"/><circle cx="16.2" cy="17" r="3.4"/><path d="M8.6 13.2C9.5 9 11.5 6 15 4M15.6 13.6C15.3 9.5 15.2 7 15 4M15 4c1.8-.6 3.6-.2 5 1-1.8 1-3.6 1.2-5-1z"/>',
+    koku: '<path d="M3.5 12h17a8.5 8.5 0 0 1-17 0z"/><path d="M8 20.4h8M9 3.5c-1 1.2-1 2.4 0 3.6s1 2.4 0 3.4M12.5 3c-1 1.2-1 2.4 0 3.6s1 2.4 0 3.4M16 3.5c-1 1.2-1 2.4 0 3.6s1 2.4 0 3.4"/>',
+    kamyon: '<path d="M2.5 6.5h11v9.5h-11zM13.5 9.5h4l3.5 3.5v3h-7.5z"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/>',
+    dukkan: '<path d="M4 10v10h16V10M3 5.5h18l-1.5 4.5H4.5z"/><path d="M3 10c1.5 1.4 3 1.4 4.5 0 1.5 1.4 3 1.4 4.5 0 1.5 1.4 3 1.4 4.5 0 1.5 1.4 3 1.4 4.5 0M10 20v-5h4v5"/>',
+    elma: '<path d="M12 7.5c-1.4-1-3.8-1.4-5.5 0C4.4 9.2 4.6 13 6 15.8c1.2 2.4 3 4.4 4.6 4.4.7 0 1-.4 1.4-.4s.7.4 1.4.4c1.6 0 3.4-2 4.6-4.4 1.4-2.8 1.6-6.6-.5-8.3-1.7-1.4-4.1-1-5.5 0z"/><path d="M12 7.5c0-1.8.6-3 1.8-4M12.8 5.5c1.4-1.5 3.2-1.6 4.4-.8-1 1.4-2.9 1.6-4.4.8z"/>',
+    asagi: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v8.5M8.3 12.6 12 16.3l3.7-3.7"/>',
+    yukari: '<circle cx="12" cy="12" r="8.5"/><path d="M12 16.5V8M8.3 11.4 12 7.7l3.7 3.7"/>',
+    bardak: '<path d="M6 4h12l-1.6 15.2a1.8 1.8 0 0 1-1.8 1.6H9.4a1.8 1.8 0 0 1-1.8-1.6z"/><path d="M6.7 10.5c1.8-.9 3.6-.9 5.3 0s3.5.9 5.3 0"/>',
+    evren: '<circle cx="12" cy="12" r="5.2"/><ellipse cx="12" cy="12" rx="10" ry="3.4" transform="rotate(-20 12 12)"/><path d="M4 4.5h.01M19.5 5h.01M18 19.5h.01"/>',
+    buyutec: '<circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5M8 10.5a2.5 2.5 0 0 1 2.5-2.5"/>',
+    kapi: '<path d="M6 21V4.5A1.5 1.5 0 0 1 7.5 3h9A1.5 1.5 0 0 1 18 4.5V21M4 21h16"/><path d="M14.5 12.5h.01"/>',
+    kirik: '<path d="M12 20s-7.2-4.5-7.2-10.1A4.1 4.1 0 0 1 12 7.3a4.1 4.1 0 0 1 7.2 2.6C19.2 15.5 12 20 12 20z"/><path d="M12 7.3 10.6 11l2.6 2-1.6 3.4"/>',
+    seccade: '<rect x="5" y="3" width="14" height="18" rx="1.5"/><path d="M8.5 17.5v-7a3.5 3.5 0 0 1 7 0v7zM5 5.5h14"/>',
+    elmas: '<path d="M6.5 4h11L21 9l-9 11L3 9z"/><path d="M3 9h18M9.5 4 8 9l4 11 4-11-1.5-5"/>',
+    komur: '<path d="M5 16.5 7 9.5l5-3.5 5.5 2.5 2 6.5-3.5 4.5H8.5z"/><path d="M7 9.5l5 3 5.5-4.5M12 12.5l-3.5 7.5M12 12.5l7.5 2"/>',
+    eller: '<path d="M4 13.5V8.8a1.3 1.3 0 0 1 2.6 0v3.4M6.6 12.2V7.5a1.3 1.3 0 0 1 2.6 0v4.7M9.2 12V8.5a1.3 1.3 0 0 1 2.6.1V16c0 2.6-2 4.5-4.4 4.5h-.6A4.3 4.3 0 0 1 4 16.4v-2.9"/><path d="M20 13.5V8.8a1.3 1.3 0 0 0-2.6 0v3.4M17.4 12.2V7.5a1.3 1.3 0 0 0-2.6 0v4.7M14.8 12V8.5a1.3 1.3 0 0 0-2.6.1V16c0 2.6 2 4.5 4.4 4.5h.6a4.3 4.3 0 0 0 2.8-4.1v-2.9"/>',
+    kase: '<path d="M3.5 11h17a8.5 8.5 0 0 1-17 0z"/><path d="M8.5 20.5h7"/>',
+    alev: '<path d="M12 21c-3.9 0-6.5-2.6-6.5-6 0-3.8 3.3-5.5 3.8-9.5 2.3 1.4 3.4 3.6 3.2 6 .9-.4 1.6-1.4 1.8-2.8 1.9 1.5 4.2 3.7 4.2 6.5 0 3.3-2.6 5.8-6.5 5.8z"/><path d="M12 21c-1.5 0-2.6-1-2.6-2.5 0-1.6 1.3-2.4 1.8-3.8 1.2.9 3.2 2.1 3.2 3.9 0 1.4-1.1 2.4-2.4 2.4z"/>'
   };
   function simgeSvg(ad, x, y, olcek, sinif) {
     var ic = SIMGE[ad];
@@ -157,12 +207,12 @@
       o += '<line class="sk-ok" x1="' + (cx + ca * (R - r - 6)).toFixed(1) + '" y1="' + (cy + sa * (R - r - 6)).toFixed(1) +
         '" x2="' + (cx + ca * (rm + 8)).toFixed(1) + '" y2="' + (cy + sa * (rm + 8)).toFixed(1) + '" marker-end="url(#' + id + ')"/>';
     });
-    o += '<circle class="sk-merkez" cx="' + cx + '" cy="' + cy + '" r="' + rm + '"/>' + simgeSvg(m.simge, cx, cy - 10, 1.6, 'sk-ikon-ic') +
-      yazi([m.ad || ''], cx, cy + 24, 'sk-merkez-yazi', 16);
+    o += gParca(m.ad, '<circle class="sk-merkez" cx="' + cx + '" cy="' + cy + '" r="' + rm + '"/>' + simgeSvg(m.simge, cx, cy - 10, 1.6, 'sk-ikon-ic') +
+      yazi([m.ad || ''], cx, cy + 24, 'sk-merkez-yazi', 16));
     c.forEach(function (x, i) {
       var a = -Math.PI / 2 + i * 2 * Math.PI / n, px = cx + Math.cos(a) * R, py = cy + Math.sin(a) * R;
-      o += '<circle class="sk-dugum" cx="' + px.toFixed(1) + '" cy="' + py.toFixed(1) + '" r="' + r + '"/>' + simgeSvg(x.simge, px, py, 1.45) +
-        yazi([x.ad], px, py + r + 12, 'sk-yazi sk-yazi-kucuk', 15);
+      o += gParca(x.ad, '<circle class="sk-dugum" cx="' + px.toFixed(1) + '" cy="' + py.toFixed(1) + '" r="' + r + '"/>' + simgeSvg(x.simge, px, py, 1.45) +
+        yazi([x.ad], px, py + r + 12, 'sk-yazi sk-yazi-kucuk', 15));
     });
     return svg(340, 344, o, (s.baslik || '') + ': ' + c.map(function (x) { return x.ad; }).join(', ') + ' → ' + (m.ad || ''));
   }
@@ -172,10 +222,10 @@
     var a = s.adimlar || [], d = (s.dallar || []).slice(0, 2);
     if (!a.length || d.length < 2) return '';
     return '<div class="sk-yol">' +
-      '<ol class="sk-yol-adim">' + a.map(function (x) { return '<li>' + simgeHtml(x.simge) + '<b>' + esc(x.ad) + '</b></li>'; }).join('') + '</ol>' +
+      '<ol class="sk-yol-adim">' + a.map(function (x) { return '<li' + hParca(x.ad) + '>' + simgeHtml(x.simge) + '<b>' + esc(x.ad) + '</b></li>'; }).join('') + '</ol>' +
       '<div class="sk-yol-catal" aria-hidden="true"></div>' +
       '<div class="sk-yol-dallar">' + d.map(function (x) {
-        return '<div class="sk-dal ' + (x.ton === 'parlak' ? 'parlak' : 'soluk') + '">' + simgeHtml(x.simge) + '<b>' + esc(x.ad) + '</b>' + (x.not ? '<small>' + esc(x.not) + '</small>' : '') + '</div>';
+        return '<div class="sk-dal sk-parca ' + (x.ton === 'parlak' ? 'parlak' : 'soluk') + '" data-ad="' + esc(x.ad + ' ' + (x.not || '')) + '">' + simgeHtml(x.simge) + '<b>' + esc(x.ad) + '</b>' + (x.not ? '<small>' + esc(x.not) + '</small>' : '') + '</div>';
       }).join('') + '</div></div>';
   }
 

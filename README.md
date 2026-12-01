@@ -30,7 +30,7 @@ Alttaki çubukla anlamlar, açıklamalar ve örnekler ayrı ayrı açılıp kapa
 | Pekiştir: her bölümün altında boşluk doldurma, soru, eşleştirme, "kapat ve anlat" | Bölümün altında "Pekiştir" kutusu |
 | Pekiştirme oturumu: dersin bütün etkinlikleri arka arkaya, sonunda sonuç ve takıldığın yerler | Ders başında "Pekiştir" düğmesi |
 | Kart modu: bölüm başına tek mesaj, ipucu kelimeleri ve örnek; kaydırarak ilerler, "Prova" ile mesaj gizlenir | Ders başında "Kart modu" |
-| Şekiller: bölümün altında küçük çizimler (yazılı kutular ya da resimli: `cevre`, `yol`, bkz. js/sekiller.js); dinlerken şeklin sesli anlatımı okunur ve şekil işaretlenir (ders dosyasında `sekil.anlatim`) | Bölümün açıklamasından sonra |
+| Şekiller: bölümün altında küçük çizimler (yazılı kutular ya da resimli: her türde öğelere simge konabilir, ayrıca `cevre` ve `yol`; simge listesi js/sekiller.js başında); dinlerken şeklin sesli anlatımı okunur, şekil işaretlenir ve anlatımda adı geçen parça (güneş, buğday...) o an öne çıkar (ders dosyasında `sekil.anlatim`) | Bölümün açıklamasından sonra |
 | Kalıcı kelime tekrarı: bilmediğin kelime sık, bildiğin seyrek gelir (1, 3, 7, 14, 30 gün) | Üstte "Tekrar" |
 | Çalışma ilerlemesi ve günlük seri | Ana sayfa (ders kartlarında çubuk, üstte "Bugün N kelime sırada") |
 | Yazıyı takip: dinlerken okunan kelime sayfada işaretlenir, ekran onunla kayar. Elle kaydırırsan takip 5 saniye bekler ve kendiliğinden geri döner ("Takibe dön" düğmesi hemen döndürür); "Takip" düğmesiyle kapatılır | Oynatıcıda "Takip" düğmesi |
