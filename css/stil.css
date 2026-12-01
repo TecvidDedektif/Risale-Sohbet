@@ -560,7 +560,7 @@ body.oyun .cubuk { display:none }
 .bm-sec a.simdi { border-color:var(--pk); color:var(--pk); background:var(--pk-zemin) }
 .bm-sec a.bitti { border-color:var(--dogru); color:var(--dogru); background:var(--dogru-zemin) }
 .bm-sec a.devam { border-color:var(--pk) }
-.bm-iz { --hk:min(34px, calc((100vw - 34px) / var(--w))); display:grid; grid-template-columns:repeat(var(--w), var(--hk)); grid-auto-rows:var(--hk); justify-content:center; margin:6px auto 12px; -webkit-user-select:none; user-select:none }
+.bm-iz { --hk:min(44px, calc((100vw - 34px) / var(--w))); display:grid; grid-template-columns:repeat(var(--w), var(--hk)); grid-auto-rows:var(--hk); justify-content:center; margin:6px auto 12px; -webkit-user-select:none; user-select:none }
 .bm-h { position:relative; background:var(--kart); outline:1.5px solid var(--bm-cizgi); display:flex; align-items:center; justify-content:center; cursor:pointer; touch-action:manipulation; -webkit-tap-highlight-color:transparent }
 .bm-h small { position:absolute; top:1px; left:2px; font:600 calc(var(--hk) * .27)/1 var(--f-ui); color:var(--soluk) }
 .bm-h span { font:700 calc(var(--hk) * .56)/1 var(--f-ui); margin-top:2px }
@@ -807,3 +807,30 @@ body.sekil-anlatiliyor .cubuk { transform:translateY(115%) }
 .oyn-mini-ic i:nth-child(3) { animation-delay:-.66s }
 @keyframes oyn-dalga { 0%, 100% { height:6px } 50% { height:20px } }
 @media (prefers-reduced-motion: reduce) { .oyn, .cubuk, .oyn-mini { transition:none; animation:none } .oyn-mini-ic i { animation:none; height:14px } }
+
+/* ---------- Oyunlar: sade sayfa, bulmaca tarifi ---------- */
+.oy-kartlar { display:flex; flex-direction:column; gap:10px; margin:6px 0 18px }
+.oy-kartlar .oy-kart { margin:0 }
+.oy-kart .dugme { color:var(--pk-yazi) }
+.oy-hepsi { background:var(--kart); border:1px solid var(--cizgi); border-radius:16px; padding:0 14px }
+.oy-hepsi > summary { cursor:pointer; padding:15px 0; font:650 16px/1.3 var(--f-ui); list-style:none; display:flex; align-items:center; justify-content:space-between; gap:10px }
+.oy-hepsi > summary::-webkit-details-marker { display:none }
+.oy-hepsi > summary::after { content:'›'; font-size:22px; color:var(--soluk); transition:transform .2s }
+.oy-hepsi[open] > summary::after { transform:rotate(90deg) }
+.oy-hepsi > summary small { margin-left:auto; color:var(--soluk); font-weight:550; font-size:13.5px }
+.oy-hepsi .oy-ders { border-color:var(--cizgi) }
+.oy-hepsi[open] { padding-bottom:6px }
+.bm-bas-sag { display:flex; align-items:center; gap:10px }
+.bm-nasil { width:34px; height:34px; border-radius:50%; border:1.5px solid var(--cizgi-2); background:var(--kart); color:var(--metin); font:700 16px/1 var(--f-ui); cursor:pointer }
+.bm-tarif { background:var(--pk-zemin); border:1px solid color-mix(in srgb, var(--pk) 30%, var(--cizgi)); border-radius:16px; padding:14px 16px; margin:0 0 12px }
+.bm-tarif[hidden] { display:none }
+.bm-tarif > b { display:block; font:700 16px/1.3 var(--f-ui); margin-bottom:8px }
+.bm-tarif ol { list-style:none; margin:0 0 12px; padding:0; display:flex; flex-direction:column; gap:8px }
+.bm-tarif li { display:flex; gap:10px; align-items:flex-start; font-size:15px; line-height:1.45 }
+.bm-tarif li > div { flex:1; min-width:0 }
+.bm-tarif li span { flex:0 0 24px; height:24px; border-radius:50%; background:var(--pk); color:var(--pk-yazi); display:grid; place-items:center; font:700 13px/1 var(--f-ui) }
+.bm-tarif .dugme { width:100% }
+.bm-liste-bas { font:700 17px var(--f-ui) !important; color:var(--metin) !important; margin:22px 0 2px !important }
+.bm-liste-acik { color:var(--soluk); font-size:14px; margin:0 0 4px }
+.bm-bas h1 { white-space:nowrap }
+@media (max-width:359px) { .bm-bas h1 { font-size:20px } .bm-bas-sag { gap:6px } }
