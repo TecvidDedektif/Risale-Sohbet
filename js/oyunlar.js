@@ -328,7 +328,8 @@
   // =========================================================
   // 2. ÇENGEL BULMACA
   // =========================================================
-  var EN_GENIS = 12, EN_UZUN = 13, EN_COK = 14, GRUP = 12;
+  // Telefonda rahat oynansın: en çok 9x9 ızgara, 8 kelime; kelimeler en çok 9 harf
+  var EN_GENIS = 9, EN_UZUN = 9, EN_COK = 8, GRUP = 8;
   var onbellek = {};
 
   function dersKelimeleri(d) {
@@ -338,7 +339,7 @@
       var yer = x.yerler.filter(function (y) { return y.ders === d.id; })[0];
       if (!yer || !x.anlam) return;
       var h = harfler(x.terim);
-      if (!h || h.length < 3 || h.length > 11) return;
+      if (!h || h.length < 3 || h.length > 9) return;
       var c = h.join('');
       if (gor[c]) return;
       gor[c] = 1;
@@ -477,10 +478,19 @@
     return bulunan;
   }
 
+  // Bulmacaya nereden gelindi (Oyunlar mı, ders mi): geri düğmesi oraya döner
+  // Gezilen sayfaların kısa geçmişi; yönlendiriciyle hangi sırada çalışırsa çalışsın doğru kaynağı verir
+  var gecmis = [location.hash];
+  window.addEventListener('hashchange', function () { gecmis.push(location.hash); if (gecmis.length > 20) gecmis.shift(); });
+  function bmKaynagi() {
+    for (var i = gecmis.length - 1; i >= 0; i--) if (!/\/bulmaca/.test(gecmis[i])) return gecmis[i];
+    return null;
+  }
   function bulmacaSayfasi(d, no) {
     no = no || 1;
     var b = bulmacaKur(d, no);
-    sayfaAc('Bulmaca · ' + d.baslik, '<a class="geri" href="#/' + esc(d.id) + '">‹ Derse dön</a>');
+    var oyundan = bmKaynagi() === '#/oyun';
+    sayfaAc('Bulmaca · ' + d.baslik, oyundan ? '<a class="geri" href="#/oyun">‹ Oyunlar</a>' : '<a class="geri" href="#/' + esc(d.id) + '">‹ Derse dön</a>');
     var govde = K.govde;
     if (!b) { govde.innerHTML = '<div class="ana"><h1>Çengel bulmaca</h1><p>Bu dersin lügatinde bulmaca kurmaya yetecek kelime yok.</p></div>'; return; }
     var k = bmKayit(b), sec = null, yon = 0, sonKelime = null;
@@ -499,13 +509,18 @@
         return '<li data-w="' + w.i + '"><b>' + w.no + '</b> ' + esc(w.anlam) + ' <small>(' + w.cevap.length + ')</small></li>';
       }).join('');
     }
+    var tarif = '<div class="bm-tarif" id="bm-tarif"' + (kayit.bmTarif ? ' hidden' : '') + '><b>Nasıl oynanır?</b><ol>' +
+      '<li><span>1</span><div>Bir kareye dokun. Alttaki şeritte o kelimenin anlamı yazar.</div></li>' +
+      '<li><span>2</span><div>Klavyeyle kelimeyi yaz. Doğruysa kareler yeşil olur, sıradaki soruya geçer.</div></li>' +
+      '<li><span>3</span><div>Takılırsan <i>Dersteki cümle</i>, <i>Harf aç</i> ya da <i>Kelimeyi aç</i> düğmesine bas. Bütün sorular aşağıda liste hâlinde.</div></li></ol>' +
+      '<button type="button" class="dugme ana-dugme" id="bm-tarif-tamam">Anladım, başlayalım</button></div>';
     govde.innerHTML = '<div class="bm"><div class="bm-bas"><div><small>' + esc(d.baslik) + '</small><h1>Çengel bulmaca ' + (b.sayi > 1 ? no : '') + '</h1></div>' +
-      '<span class="bm-saat" id="bm-saat" aria-label="Süre">00:00</span></div>' + secim +
+      '<div class="bm-bas-sag"><button type="button" class="bm-nasil" id="bm-nasil" aria-label="Nasıl oynanır?">?</button><span class="bm-saat" id="bm-saat" aria-label="Süre">00:00</span></div></div>' + tarif + secim +
       '<div class="bm-iz" id="bm-iz" style="--w:' + b.W + ';--h:' + b.H + '" role="grid" aria-label="Bulmaca">' + izgara + '</div>' +
       '<div class="bm-ipuclari" id="bm-yardim"><button type="button" class="dugme kucuk-dugme" id="bm-cumle">Dersteki cümle</button>' +
       '<button type="button" class="dugme kucuk-dugme" id="bm-harf">Harf aç</button><button type="button" class="dugme kucuk-dugme" id="bm-kelime">Kelimeyi aç</button></div>' +
       '<div id="bm-sonuc"></div>' +
-      '<div class="bm-liste"><h2>Soldan sağa</h2><ol id="bm-l0">' + listeCiz(0) + '</ol><h2>Yukarıdan aşağı</h2><ol id="bm-l1">' + listeCiz(1) + '</ol>' +
+      '<div class="bm-liste"><h2 class="bm-liste-bas">Bütün sorular</h2><p class="bm-liste-acik">Birine dokun, o kelimeye gidersin.</p><h2>Soldan sağa</h2><ol id="bm-l0">' + listeCiz(0) + '</ol><h2>Yukarıdan aşağı</h2><ol id="bm-l1">' + listeCiz(1) + '</ol>' +
       '<p class="bm-not">Kelimeler bu dersin lügatinden, ipuçları anlamları. Şapkalar yazılmaz (â = A, î = İ). Harf aç ve Kelimeyi aç ipucu sayılır; Dersteki cümle sayılmaz.</p></div></div>' +
       '<div class="oy-alt" id="bm-alt"><p class="bm-cumle" id="bm-cumle-kutu" hidden></p><div class="bm-ip" id="bm-ip"><button type="button" class="bm-ok" id="bm-onceki" aria-label="Önceki soru">‹</button>' +
       '<div class="bm-ip-yazi" id="bm-ip-yazi" role="status" aria-live="polite"></div><button type="button" class="bm-ok" id="bm-sonraki" aria-label="Sonraki soru">›</button></div>' + klavye('Sonraki') + '</div>';
@@ -615,6 +630,9 @@
       var li = e.target.closest('li[data-w]');
       if (li && !k.bitti) { kelimeyeGit(b.kelimeler[+li.dataset.w]); window.scrollTo({ top: 0, behavior: 'smooth' }); }
     });
+    var tarifEl = document.getElementById('bm-tarif');
+    document.getElementById('bm-tarif-tamam').addEventListener('click', function () { tarifEl.hidden = true; kayit.bmTarif = 1; sakla(); });
+    document.getElementById('bm-nasil').addEventListener('click', function () { tarifEl.hidden = !tarifEl.hidden; if (!tarifEl.hidden) window.scrollTo({ top: 0, behavior: 'smooth' }); });
     document.getElementById('bm-onceki').addEventListener('click', function () { sonrakiKelime(-1); });
     document.getElementById('bm-sonraki').addEventListener('click', function () { sonrakiKelime(1); });
     document.getElementById('bm-ip-yazi').addEventListener('click', function () {
@@ -692,13 +710,39 @@
     return { g: g, durum: !dur || !dur.t.length ? 'yeni' : (dur.d === 1 ? 'buldu' : dur.d === 2 ? 'bulamadi' : 'devam'), dur: dur, n: dur ? dur.t.length : 0 };
   }
 
+  // Sıradaki bulmaca: en son açılan dersin çözülmemiş ilk bulmacası; yoksa sıradaki derslerin
+  function siradakiBulmaca() {
+    var son = K.oku('risale-son', {}), ids = R.sira.filter(function (id) {
+      var d = R.dersler[id]; return d && bulmacaSayisi(d) && !(K.kilitli && K.kilitli(d));
+    });
+    if (!ids.length) return null;
+    var bas = Math.max(0, ids.indexOf(son.id)), ilkYarim = null;
+    for (var j = 0; j < ids.length; j++) {
+      var d = R.dersler[ids[(bas + j) % ids.length]], n = bulmacaSayisi(d);
+      for (var i = 1; i <= n; i++) {
+        var x = bmDurumu(d, i);
+        if (x.durum === 'devam') return { d: d, no: i, n: n, x: x };
+        if (x.durum === 'yeni' && !ilkYarim) ilkYarim = { d: d, no: i, n: n, x: x };
+      }
+      if (ilkYarim) return ilkYarim;
+    }
+    var d0 = R.dersler[ids[bas]];
+    return { d: d0, no: 1, n: bulmacaSayisi(d0), x: bmDurumu(d0, 1), hepsi: true };
+  }
+
   function oyunSayfasi() {
     sayfaAc('Oyunlar', '<a class="geri" href="#/">‹ Dersler</a>');
     document.body.classList.remove('oyun');
     var o = gkOzet(), ist = gkIstatistik();
-    var gk = o ? '<a class="oy-kart gk-kart" href="#/kelime"><div><small>Günün kelimesi #' + o.g.no + '</small><b>' +
-      ({ yeni: o.g.cevap.length + ' harfli bugünkü kelime seni bekliyor', devam: 'Yarım kaldı: ' + o.n + '/' + HAK + ' deneme', buldu: 'Bugün buldun: ' + o.n + '/' + HAK, bulamadi: 'Bugün olmadı, yarın yeni kelime' })[o.durum] +
+    var gk = o ? '<a class="oy-kart gk-kart" href="#/kelime"><div><small>Günün kelimesi #' + o.g.no + ' · 2 dakika</small><b>' +
+      ({ yeni: o.g.cevap.length + ' harfli bugünkü kelimeyi bul', devam: 'Yarım kaldı: ' + o.n + '/' + HAK + ' deneme', buldu: 'Bugün buldun: ' + o.n + '/' + HAK, bulamadi: 'Bugün olmadı, yarın yeni kelime' })[o.durum] +
       '</b>' + (ist.seri ? '<span>Seri: ' + ist.seri + ' gün</span>' : '') + '</div><span class="dugme ana-dugme">' + (o.durum === 'yeni' ? 'Oyna' : o.durum === 'devam' ? 'Devam' : 'Sonuç') + '</span></a>' : '';
+    var s = siradakiBulmaca();
+    var bmKart = s ? '<a class="oy-kart bm-kart" href="#/' + esc(s.d.id) + '/bulmaca/' + s.no + '"><div><small>Çengel bulmaca' + (s.n > 1 ? ' ' + s.no + '/' + s.n : '') + ' · 8 kelime</small><b>' + esc(s.d.baslik) + '</b>' +
+      '<span>' + (s.hepsi ? 'Hepsini çözdün, baştan çözebilirsin' : s.x.durum === 'devam' ? 'Yarım kaldı' : 'Sıradaki bulmacan') + '</span></div>' +
+      '<span class="dugme ana-dugme">' + (s.x.durum === 'devam' ? 'Devam' : 'Çöz') + '</span></a>' : '';
+    var tk = R.pekistir ? '<a class="oy-kart tk-kart" href="#/tekrar"><div><small>Kelime tekrarı</small><b>Derslerin zor kelimeleri, kart kart</b><span>Bildiğini geç, bilmediğini tekrar gör</span></div><span class="dugme ana-dugme">Başla</span></a>' : '';
+    var cozulen = 0, toplam = 0;
     var bm = R.sira.map(function (id) {
       var d = R.dersler[id];
       if (!d) return '';
@@ -707,12 +751,15 @@
       if (K.kilitli && K.kilitli(d)) return '<div class="oy-ders kilitli"><b>' + esc(d.baslik) + '</b><a class="kilit-rozet" href="#/' + esc(d.id) + '">' + K.KILIT_SVG + 'Kilitli · Mecit kardeş üzerinde çalışıyor</a></div>';
       return '<div class="oy-ders"><b>' + esc(d.baslik) + '</b><div class="bm-sec">' + Array.apply(null, Array(n)).map(function (_, i) {
         var x = bmDurumu(d, i + 1);
+        toplam++; if (x.durum === 'bitti') cozulen++;
         return '<a href="#/' + esc(d.id) + '/bulmaca/' + (i + 1) + '" class="' + x.durum + '">' + (n > 1 ? 'Bulmaca ' + (i + 1) : 'Bulmaca') +
           (x.durum === 'bitti' ? ' ✓ <small>' + sure(x.k.sure) + '</small>' : x.durum === 'devam' ? ' <small>yarım</small>' : '') + '</a>';
       }).join('') + '</div></div>';
     }).join('');
-    K.govde.innerHTML = '<div class="ana"><h1>Oyunlar</h1><p>Derslerin kelimeleriyle oyna, sonucunu gruba gönder.</p>' + gk +
-      '<h2 class="oy-alt-bas">Çengel bulmaca</h2><p class="oy-acik">Her dersin zor kelimelerinden. İpucu kelimenin anlamı.</p>' + bm + '</div>';
+    K.govde.innerHTML = '<div class="ana oy-sayfa"><h1>Oyunlar</h1><p>Derslerin kelimeleriyle oyna. Hangisinden başlayacağını bilmiyorsan yukarıdan aşağı git.</p>' +
+      '<div class="oy-kartlar">' + gk + bmKart + tk + '</div>' +
+      '<details class="oy-hepsi"><summary>Bütün bulmacalar <small>' + cozulen + '/' + toplam + ' çözüldü</small></summary>' +
+      '<p class="oy-acik">Her dersin zor kelimelerinden. İpucu kelimenin anlamı.</p>' + bm + '</details></div>';
   }
 
   function anaKutu() {
