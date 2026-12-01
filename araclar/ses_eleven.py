@@ -119,7 +119,8 @@ def seslendir(ayar, metin, onceki, sonraki):
 def ders_isleri(d):
     """Her iki kipin senaryosu ve seslendirilecek benzersiz paragraflar (bağlamıyla)."""
     kipler = {k: S.senaryo(d, k, sapka=True) for k in ('tam', 'ozet')}
-    sira = [p for _, _, paras in kipler['tam'] for _, p in paras]
+    # bağlam (önceki/sonraki paragraf) şekil anlatımları olmadan kurulur; böylece önceden üretilenler önbellekten gelir
+    sira = [p for _, tur, paras in kipler['tam'] if tur != 'sekil' for _, p in paras]
     isler = {}
     for kip in ('tam', 'ozet'):
         for _, _, paras in kipler[kip]:

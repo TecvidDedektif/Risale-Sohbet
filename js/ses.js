@@ -20,7 +20,7 @@
 
   var HIZLAR = [0.85, 1, 1.15, 1.3, 1.5, 1.75];
   var UYKU = [0, 10, 20, 30];
-  var ETIKET = { baslik: 'Giriş', metin: 'Risale metni', aciklama: 'Açıklama', ornek: 'Günlük hayattan örnek' };
+  var ETIKET = { baslik: 'Giriş', metin: 'Risale metni', aciklama: 'Açıklama', sekil: 'Şekil', ornek: 'Günlük hayattan örnek' };
   // tam: Risale metni + açıklama + örnek;  ozet: sadece açıklama + örnek (metin okunmaz)
   var KIP_AD = { tam: 'Risale + açıklama', ozet: 'Sadece açıklama' };
 
@@ -268,6 +268,7 @@
     var s = document.getElementById('b' + b);
     if (!s) return null;
     if (tur === 'metin') { var m = s.querySelector('.metin'), pr = m && m.children[i]; return pr ? pr.querySelector('p') : null; }
+    if (tur === 'sekil') return s.querySelector('figure.sekil');
     var kap = s.querySelector(tur === 'aciklama' ? '.aciklama' : '.ornek');
     return kap ? (kap.querySelectorAll(':scope > p')[i] || null) : null;
   }
@@ -335,7 +336,8 @@
       var p = parEl(x.b, x.p, x.i);
       if (!p || !x.t.length) return;
       ilk = ilk || p;
-      var D = ekranKelimeleri(p), esl = hizala(D.map(function (d) { return d.k; }), x.k), kel = [];
+      // şekil anlatımında kelime işaretlenmez, şeklin tamamı işaretlenir
+      var D = x.p === 'sekil' ? [] : ekranKelimeleri(p), esl = hizala(D.map(function (d) { return d.k; }), x.k), kel = [];
       for (var d = 0; d < D.length; d++) if (esl[d] >= 0) kel.push({ t: x.t[esl[d]] / 100, n: D[d].n, s: D[d].s, e: D[d].e });
       // seslendirilen kelimelerin en az %40'ı sayfada bulunamadıysa kelime işareti güvenilmez; sadece paragraf işaretlenir
       par.push({ el: p, bas: x.t[0] / 100, bit: x.e / 100, kel: kel.length >= Math.max(1, Math.ceil(x.k.length * 0.4)) ? kel : [] });
@@ -354,7 +356,7 @@
 
   function takipTemizle() {
     if (harita && cur.p >= 0 && harita.par[cur.p]) harita.par[cur.p].el.classList.remove('okunan-par');
-    document.querySelectorAll('p.okunan-par').forEach(function (x) { x.classList.remove('okunan-par'); });
+    document.querySelectorAll('.okunan-par').forEach(function (x) { x.classList.remove('okunan-par'); });
     if (window.CSS && CSS.highlights) CSS.highlights.delete('okunan');
     cur = { p: -1, w: -2 };
   }

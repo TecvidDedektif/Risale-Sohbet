@@ -118,11 +118,17 @@ def norm(w):
 def senaryo(d, kip, sapka=False):
     """[(bolum, tur, [(paragraf sırası, okunacak metin)])] sırasıyla. İlk eleman dersin adıdır (bolum=-1).
     Paragraf sırası, ders dosyasındaki sıradır (sayfadaki paragrafı bulmak için); başlık ve etiket satırlarında None."""
-    turler = ['metin', 'aciklama', 'ornek'] if kip == 'tam' else ['aciklama', 'ornek']
+    turler = ['metin', 'aciklama', 'sekil', 'ornek'] if kip == 'tam' else ['aciklama', 'sekil', 'ornek']
     liste = [(-1, 'baslik', [(None, konus(d['baslik'], sapka))])]
     for bi, b in enumerate(d['bolumler']):
         ilk = True
         for tur in turler:
+            if tur == 'sekil':
+                # şeklin sesli anlatımı (ders dosyasında sekil.anlatim); sayfada şekil işaretlenir
+                a = konus((b.get('sekil') or {}).get('anlatim') or '', sapka)
+                if a:
+                    liste.append((bi, 'sekil', [(0, a)]))
+                continue
             paras = [(i, konus(p, sapka)) for i, p in enumerate(b.get(tur) or [])]
             paras = [x for x in paras if x[1]]
             if not paras:

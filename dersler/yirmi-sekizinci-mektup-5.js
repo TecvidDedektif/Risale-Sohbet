@@ -109,7 +109,7 @@ RISALE.dersEkle({
         'Elinizdeki bir bardak suyun hikâyesini düşünün. Güneş denizi ısıtır, su buhar olup yükselir. Rüzgâr bulutları dağlara taşır. Yağmur düşer, toprağın ve taşların arasından süzülür, yıllarca yer altında dinlenir. Sonra bir pınardan fışkırır ve yol bulup sizin bardağınıza gelir. Bu koca zincirin ucunda siz varsınız: susadınız, içtiniz, ferahladınız. O ferahlığın ağzınızdan çıkan adı “Elhamdülillah”tır. Zincirin meyvesi işte o.',
         'Bir ceviz ağacına bakın. Kökü toprağın derinliklerinden su çeker, gövdesi yılların yükünü taşır, yaprakları güneşi toplar. Bu emeğin hepsi bir avuç ceviz içindir. Kimse ceviz ağacına “gövdesi için” dikmez. Kâinatın gövdesi de dalları da çok büyük, ama hepsinin ucunda asılı duran meyve şükür.',
       ],
-      sekil: { tur: 'akis', baslik: 'Bir bardak suyun zinciri', adimlar: ['Güneş denizi ısıtır', 'Rüzgâr bulutu dağa taşır', 'Yağmur toprağa düşer, süzülür', 'Pınardan fışkırır, sana ulaşır', 'İçersin, ferahlarsın', 'Zincirin meyvesi: “Elhamdülillah”'], alt: 'Her şey bir derece şükre bakıyor.' },
+      sekil: { anlatim: 'Şekle bakalım. Bir bardak suyun yolculuğunu zincir gibi çizdik. Güneş denizi ısıtır. Rüzgâr bulutu dağa taşır. Yağmur toprağa düşer, süzülür. Pınardan fışkırır ve sana ulaşır. Sen içersin, ferahlarsın. Bu uzun zincirin meyvesi tek kelime: Elhamdülillah. Altta yazdığı gibi, her şey bir derece şükre bakıyor.', tur: 'akis', baslik: 'Bir bardak suyun zinciri', adimlar: ['Güneş denizi ısıtır', 'Rüzgâr bulutu dağa taşır', 'Yağmur toprağa düşer, süzülür', 'Pınardan fışkırır, sana ulaşır', 'İçersin, ferahlarsın', 'Zincirin meyvesi: “Elhamdülillah”'], alt: 'Her şey bir derece şükre bakıyor.' },
       pekistir: {
         mesaj: 'Kur’an sözle, kâinat hâliyle aynı şeyi söyler: yaratılışın en mühim neticesi şükürdür. Kâinat ağacının meyvesi, kâinat fabrikasının en iyi ürünü şükür.',
         anahtar: ['iki kitap', 'büyük Kur’an: kâinat', 'ağacın meyvesi', 'fabrikanın ürünü'],
@@ -209,7 +209,7 @@ RISALE.dersEkle({
         'Acıkmış bir çocuğu düşünün. Annesi sofrayı kurunca gözleri parlar, koşarak gelir. “Rabbim, şükürler olsun” demez belki, ama o koşuş, o parlayan göz, “bu nimeti istiyorum, değerini biliyorum” hâlidir. Bahar gelince arıların çiçeğe koşması da, kuşun suya kanat çırpması da bu sessiz şükürdür.',
         'Peki insan bunu nasıl bozar? Sofranın başına oturup “bunu ben kazandım, kendi alın terim” der. Çalışmak elbette güzel; mesele o değil. Çalışacak sağlığı, düşünecek aklı, kapıyı açan fırsatı kim verdi? Nimeti Veren’i aradan çıkarıp her şeyi kendine ya da şansa bağlayınca, fıtrattaki o tertemiz şükür başka yere akar.',
       ],
-      sekil: { tur: 'halka', baslik: 'Daire daire kâinat', halkalar: ['Bütün varlıklar', 'Canlılar', 'İnsan', 'Rızık'], merkez: 'Şükür', alt: 'Her daire bir içtekine hizmet eder; en içte şükür var.' },
+      sekil: { anlatim: 'Şekle bakalım. İç içe daireler var. En dışta bütün varlıklar, onun içinde canlılar, onun içinde insan, onun içinde de rızık. En ortada ise şükür duruyor. Her daire bir içtekine hizmet ediyor; bütün bu düzenin kalbinde şükür var.', tur: 'halka', baslik: 'Daire daire kâinat', halkalar: ['Bütün varlıklar', 'Canlılar', 'İnsan', 'Rızık'], merkez: 'Şükür', alt: 'Her daire bir içtekine hizmet eder; en içte şükür var.' },
       pekistir: {
         mesaj: 'Rızık şükürle ayakta durur: iştah fıtri bir şükür, lezzet farkında olmadan yapılan bir şükürdür. Bu şükrü bozan tek varlık insandır; nimeti kendine ya da sebebe bağlarsa şükürden şirke gider.',
         anahtar: ['iştah: fıtri şükür', 'lezzet: şuursuz şükür', 'hayvanlarda da var', 'şükürden şirke'],
@@ -286,7 +286,7 @@ RISALE.dersEkle({
         'Mutfakta annenizi düşünün: tencerenin kapağını açar, kaşığın ucuyla tadına bakar, gözlerini kapar, “hı, tuzu tam olmuş” der. O an dili bir müfettiştir: tadı tartar, emeği takdir eder, eksikse fark eder. Üstad diyor ki şükür niyetiyle yiyen herkesin dili böyledir; ama denetlediği mutfak Allah’ın rahmet mutfağıdır ve raporu “Elhamdülillah”tır.',
         'Bir de televizyon karşısında ya da telefona bakarak yenen yemeği düşünün. Tabak biter, ne yediğimizi hatırlamayız. Dil o an müfettiş değil, kapıdan geleni içeri alan bir bekçidir: ne geldiğine, nereden geldiğine, kimin gönderdiğine bakmaz. Aynı dil, aynı tat duyusu; değişen tek şey niyet.',
       ],
-      sekil: { tur: 'ikiyan', baslik: 'Aynı dil, iki makam', solBaslik: 'Şükür niyetiyle', sagBaslik: 'Nefis hesabına', satirlar: [['Rahmet mutfaklarının müfettişi', 'Mide ahırının kapıcısı'], ['Tadar, takdir eder, hamd eder', 'İçeri alır, geçer'], ['Rızık yüksek makamda', 'Rızık en aşağıya düşer']], perde: 'Fark nimette değil, niyette' },
+      sekil: { anlatim: 'Şekle bakalım. Aynı dil, iki farklı makamda. Şükür niyetiyle kullanılırsa dil, rahmet mutfaklarının müfettişi olur; nefis hesabına kullanılırsa mide ahırının kapıcısı olur. Müfettiş tadar, takdir eder, hamd eder; kapıcı sadece içeri alır ve geçer. Birinde rızık yüksek bir makama çıkar, ötekinde en aşağıya düşer. Altta yazdığı gibi: fark nimette değil, niyette.', tur: 'ikiyan', baslik: 'Aynı dil, iki makam', solBaslik: 'Şükür niyetiyle', sagBaslik: 'Nefis hesabına', satirlar: [['Rahmet mutfaklarının müfettişi', 'Mide ahırının kapıcısı'], ['Tadar, takdir eder, hamd eder', 'İçeri alır, geçer'], ['Rızık yüksek makamda', 'Rızık en aşağıya düşer']], perde: 'Fark nimette değil, niyette' },
       pekistir: {
         mesaj: 'Şükür niyetiyle yiyen dil, Allah’ın rahmet mutfaklarının hamd eden müfettişidir. Nefis hesabına yiyen dil, mide ahırının kapıcısına düşer; rızık da onunla birlikte değerini kaybeder.',
         anahtar: ['hazine-i câmia', 'şâkir müfettiş', 'mide tavlasının kapıcısı', 'fark niyette'],
@@ -314,7 +314,7 @@ RISALE.dersEkle({
         'Telefonumuz gayet iyi çalışıyor, ama yeni model çıkınca elimizdeki bir anda “eski” görünüyor. Kanaat, elindekine yeniden bakabilmektir. İktisat, tabağa yiyebileceğin kadar koymaktır; yere düşen ekmeği öpüp kenara koyan dedelerimizin hâli de hürmettir.',
         'Komşunun yeni arabasına bakıp “bizde neden yok” demek yerine, kapının önündeki eski ama bizi her gün işe, camiye götüren arabaya “Elhamdülillah” diyebilmek: rıza ve memnuniyet budur. Markette bir ürünün içindekilere bakmak, kazandığı paranın helâl olmasına dikkat etmek de şükrün ölçüsüne girer; çünkü nimeti Veren’in razı olduğu yerde kullanmak da şükürdür.',
       ],
-      sekil: { tur: 'ikiyan', baslik: 'Şükrün terazisi', solBaslik: 'Şükür', sagBaslik: 'Şükürsüzlük', satirlar: [['Kanaat', 'Hırs'], ['İktisat', 'İsraf'], ['Rıza', 'Hürmetsizlik'], ['Memnuniyet', 'Haram-helâl demeden yemek']] },
+      sekil: { anlatim: 'Şekle bakalım. Bir terazinin iki kefesi. Şükür tarafında kanaat, iktisat, rıza ve memnuniyet var. Şükürsüzlük tarafında hırs, israf, hürmetsizlik, bir de haram helâl demeden yemek var. Kendimizi bu teraziye koyup bakabiliriz: hangi kefe ağır basıyor?', tur: 'ikiyan', baslik: 'Şükrün terazisi', solBaslik: 'Şükür', sagBaslik: 'Şükürsüzlük', satirlar: [['Kanaat', 'Hırs'], ['İktisat', 'İsraf'], ['Rıza', 'Hürmetsizlik'], ['Memnuniyet', 'Haram-helâl demeden yemek']] },
       pekistir: {
         mesaj: 'Şükrün ölçüsü kanaat, iktisat, rıza ve memnuniyettir. Şükürsüzlüğün ölçüsü hırs, israf, hürmetsizlik ve haram-helâl demeden yemektir.',
         anahtar: ['kanaat', 'iktisat', 'rıza ve memnuniyet', 'hırs, israf, hürmetsizlik'],
@@ -341,7 +341,7 @@ RISALE.dersEkle({
         'Derler ki bir işçi arı bütün ömründe bir çay kaşığının on ikide biri kadar bal yapar. Kahvaltıda ekmeğe sürdüğümüz o bir kaşık bal, azla yetinen yüzlerce arının ikramıdır. Az ama bereketli; hem kendine yetiyor hem başkasına kalıyor.',
         'Hepimiz böyle birini tanırız: çok kazanır, çok toplar, ama hep yorgun, hep eksik hisseder; çocuklarına ayıracak bir akşamı bile yoktur. Bir de az kazanan ama sofrasına her akşam bir misafir oturtan amcayı tanırız. Biri topladıkça ezilir, öbürü yetindikçe yükselir. Karınca ile arının hikâyesi, aslında bizim hikâyemiz.',
       ],
-      sekil: { tur: 'ikiyan', baslik: 'Hırs ile kanaat', solBaslik: 'Karınca', sagBaslik: 'Arı', satirlar: [['Hırs', 'Kanaat'], ['Binlerce tane toplar', 'Azla yetinir'], ['Ayaklar altında ezilir', 'Başlar üstünde uçar'], ['Kendine bile yetmez sanır', 'İnsanlara bal ikram eder']] },
+      sekil: { anlatim: 'Şekle bakalım. Solda karınca, sağda arı. Karınca hırslıdır; binlerce tane toplar ama kendine bile yetmez sanır, sonunda ayaklar altında ezilir. Arı kanaatkârdır; azla yetinir, başlar üstünde uçar ve insanlara bal ikram eder. Hırs insanı aşağı çeker, kanaat yukarı kaldırır.', tur: 'ikiyan', baslik: 'Hırs ile kanaat', solBaslik: 'Karınca', sagBaslik: 'Arı', satirlar: [['Hırs', 'Kanaat'], ['Binlerce tane toplar', 'Azla yetinir'], ['Ayaklar altında ezilir', 'Başlar üstünde uçar'], ['Kendine bile yetmez sanır', 'İnsanlara bal ikram eder']] },
       pekistir: {
         mesaj: 'Hırs hem mahrumiyet hem zillet sebebidir: karınca birkaç tane yetecekken binlerce toplar, ayaklar altında kalır. Arı kanaat eder, başlar üstünde uçar ve bal ikram eder.',
         anahtar: ['sebeb-i mahrumiyet', 'vâsıta-i zillet', 'karınca: ayaklar altında', 'arı: başlar üstünde'],
@@ -368,7 +368,7 @@ RISALE.dersEkle({
         'Rahmân ismini kitapta okuyup geçeriz. Ama sabah sofrasındaki ekmek, çaydaki şeker, bahçedeki domates, hepsi o ismin bize dokunuşudur. Çocuk annesinin şefkatini sözünden çok, her gün önüne konan tabaktan anlar. Biz de Rahmân’ı en çok sofrada tanırız.',
         'Bir kitabın içindekiler sayfasını düşünün: bütün bölümler tek sayfada sıralanmış. Namazda da öyle: dilimiz “Elhamdülillâhi Rabbil âlemîn” der, bedenimiz kıyamda, rükûda, secdede eğilir, kalbimiz huzura durur. Dille, bedenle, kalple aynı anda şükür. Günde beş kere bu sayfayı açıyoruz.',
       ],
-      sekil: { tur: 'merkez', baslik: 'Şükrün fihristi: namaz', merkez: 'Namaz', dallar: ['Dille şükür: Elhamdülillah', 'Bedenle şükür: kıyam, rükû, secde', 'Kalple şükür: huzur'], alt: 'Şükrün bütün çeşitleri tek ibadette.' },
+      sekil: { anlatim: 'Şekle bakalım. Ortada namaz duruyor. Ondan üç dal çıkıyor: dille şükür, yani Elhamdülillah demek; bedenle şükür, yani kıyam, rükû ve secde; kalple şükür, yani huzur. Şükrün bütün çeşitleri tek bir ibadette toplanmış; onun için namaza şükrün fihristi deniyor.', tur: 'merkez', baslik: 'Şükrün fihristi: namaz', merkez: 'Namaz', dallar: ['Dille şükür: Elhamdülillah', 'Bedenle şükür: kıyam, rükû, secde', 'Kalple şükür: huzur'], alt: 'Şükrün bütün çeşitleri tek ibadette.' },
       pekistir: {
         mesaj: '“Allah” isminden sonra en büyük isim Rahmân rızka bakar; onun en açık yüzü Rezzâk’tır. Rızıktaki şükürle bu isme yetişilir. Şükrün bütün çeşitlerinin fihristi namazdır.',
         anahtar: ['Rahmân rızka bakar', 'Rezzâk', 'şükürle yetişilir', 'fihrist: namaz'],
@@ -423,7 +423,7 @@ RISALE.dersEkle({
         'Elmas ile kömürün ikisi de aynı maddeden, karbondan yapılmıştır. Biri parmakta parlar, öbürü eli kirletir. Fark maddede değil, dizilişte. Nimet de öyle: aynı elma, aynı tabak. Şükürle yenince elmas, şükürsüz yenince kömür.',
         'Çocukluğumuzdan kalan bazı yemekleri hâlâ hatırlarız: bayram sabahı annemizin yaptığı börek, dedemizin bahçesinden koparıp verdiği ilk erik. Tadı hâlâ damağımızdadır, çünkü onları fark ederek, sevinerek yedik. Geçen salı ne yediğimizi ise hatırlamayız. Şükürle yenen nimetin izi kalır; şükürsüz yenen lokma birkaç dakikalık bir tat bırakıp gider.',
       ],
-      sekil: { tur: 'ikiyan', baslik: 'Aynı nimet, iki son', solBaslik: 'Şükürle', sagBaslik: 'Şükürsüz', satirlar: [['Nur, Cennet meyvesi', 'Elem ve teessüf'], ['Özü yüce makama gider', 'Sonu artık olur'], ['Kalıcı lezzet', 'Geçici lezzet'], ['Elmas', 'Kömür']] },
+      sekil: { anlatim: 'Şekle bakalım. Aynı nimet, iki farklı son. Şükürle yenirse nur olur, Cennet meyvesi olur; özü yüce bir makama gider, lezzeti kalıcı olur, elmas gibi değerlenir. Şükürsüz yenirse elem ve teessüf bırakır; sonu artık olur, lezzeti geçicidir, kömür gibi kararır. Nimet aynı; elmas mı kömür mü olacağını şükür belirliyor.', tur: 'ikiyan', baslik: 'Aynı nimet, iki son', solBaslik: 'Şükürle', sagBaslik: 'Şükürsüz', satirlar: [['Nur, Cennet meyvesi', 'Elem ve teessüf'], ['Özü yüce makama gider', 'Sonu artık olur'], ['Kalıcı lezzet', 'Geçici lezzet'], ['Elmas', 'Kömür']] },
       pekistir: {
         mesaj: 'Şükürle yenen nimet nur ve Cennet meyvesi olur, kalıcı lezzet bırakır. Şükürsüz yenen nimet elem bırakır, elmas iken kömüre dönüşür.',
         anahtar: ['küfran-ı nîmet', 'meyve-i Cennet', 'elem ve teessüf', 'elmas → kömür'],
@@ -476,7 +476,7 @@ RISALE.dersEkle({
         'Küçük bir çocuğun babasına hâlini düşünün; elbette bir benzetme, sadece anlamak için. Kavanozun kapağını açamaz: “Ben yapamıyorum” der (acz). “Baba, sen aç” der (fakr). Babası kapıdan girince koşup boynuna atılır (şevk). Kapak açılınca da “sağ ol babacığım” der (şükür). Babayı en çok sevindiren o son cümledir.',
         'Kulun Rabbine hâli de bu dört basamaktan geçer: gücümüzün yetmediğini görmek, her nefeste muhtaç olduğumuzu bilmek, O’na yönelmek ve her nimete “Elhamdülillah” demek.',
       ],
-      sekil: { tur: 'basamak', baslik: 'Kulluk yolunun dört esası', basamaklar: [{ ad: 'Acz', not: 'gücüm yetmez' }, { ad: 'Fakr', not: 'her şeye muhtacım' }, { ad: 'Şevk', not: 'O’na koşarım' }, { ad: 'Şükür', not: 'en büyük esas' }] },
+      sekil: { anlatim: 'Şekle bakalım. Kulluk yolunun dört basamağı. Birincisi acz: gücüm yetmez demek. İkincisi fakr: her şeye muhtacım demek. Üçüncüsü şevk: O’na koşarım demek. Dördüncüsü ve en büyüğü şükür. Acizliğini ve muhtaçlığını bilen, şevkle Rabbine koşar ve şükrün tepesine çıkar.', tur: 'basamak', baslik: 'Kulluk yolunun dört esası', basamaklar: [{ ad: 'Acz', not: 'gücüm yetmez' }, { ad: 'Fakr', not: 'her şeye muhtacım' }, { ad: 'Şevk', not: 'O’na koşarım' }, { ad: 'Şükür', not: 'en büyük esas' }] },
       pekistir: {
         mesaj: 'Kulluk ve sevilme yolunun dört esası: acz, fakr, şevk ve şükür. Bunların en büyüğü şükürdür.',
         anahtar: ['tarîk-ı ubûdiyet', 'acz, fakr, şevk, şükür', 'en büyük esas: şükür'],
