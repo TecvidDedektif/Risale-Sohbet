@@ -363,7 +363,6 @@ body.aciklama-gizli .sekil { display:none }
 .sk-iy::before { content:""; position:absolute; top:0; bottom:0; left:50%; border-left:2px dashed var(--aciklama); opacity:.6 }
 .sk-iy-bas, .sk-iy-satir { display:grid; grid-template-columns:1fr 1fr }
 .sk-iy-bas b { text-align:center; padding:2px 8px 8px; font:700 13px var(--f-ui); color:var(--aciklama) }
-.sk-iy-satir span { padding:10px 10px; text-align:center; font:600 14.5px/1.35 var(--f-ui); border-top:1px solid var(--cizgi) }
 .sk-iy-perde { position:relative; z-index:1; width:fit-content; max-width:100%; margin:10px auto 0; padding:7px 14px; background:var(--kart); border:1.5px dashed var(--aciklama); border-radius:99px; text-align:center; font:600 13.5px/1.35 var(--f-ui); color:var(--aciklama) }
 
 .sk-bas { display:flex; align-items:flex-end; gap:8px; list-style:none; margin:6px 0 0; padding:0 }
@@ -776,3 +775,13 @@ svg .sk-parca.sk-parla { transform:scale(1.14); filter:drop-shadow(0 0 7px color
 .sk-parca.sk-parla:not(g) { background:color-mix(in srgb, var(--varak) 24%, var(--kart)) !important; border-color:var(--varak) !important;
   box-shadow:0 0 0 3px color-mix(in srgb, var(--varak) 35%, transparent), 0 6px 18px -8px color-mix(in srgb, var(--varak) 70%, transparent); transform:scale(1.04); position:relative; z-index:1 }
 @media (prefers-reduced-motion: reduce) { .sk-parca { transition:none } svg .sk-parca.sk-parla, .sk-parca.sk-parla:not(g) { transform:none } }
+
+/* ---------- Şekillerde simgeler (bütün türler) ---------- */
+.sk-akis.simgeli li { display:flex; align-items:center; gap:10px; text-align:left }
+.sk-akis.simgeli li .sk-simge { color:var(--aciklama) }
+.sk-iy-bas b { display:flex; flex-direction:column; align-items:center; gap:3px }
+.sk-iy-bas b .sk-simge { color:var(--metin); width:32px; height:32px }
+.sk-iy-satir > div { padding:10px 10px; text-align:center; font:600 14.5px/1.35 var(--f-ui); border-top:1px solid var(--cizgi); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px }
+.sk-iy-satir > div .sk-simge { width:28px; height:28px }
+.sk-bas li .sk-simge { width:28px; height:28px; color:var(--aciklama); margin-bottom:2px }
+@media (max-width:360px) { .sk-yol-adim { gap:22px } .sk-yol-adim li { min-width:68px; padding:9px 8px } .sk-yol-adim li + li::before { left:-19px; width:12px } .sk-yol-adim li + li::after { left:-9px } }
