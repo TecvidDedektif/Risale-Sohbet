@@ -1,0 +1,21 @@
+Modeller: eleven_v4, eleven_v4_turbo, eleven_v3, eleven_v3_conversational, eleven_multilingual_v2, eleven_flash_v2_5, eleven_turbo_v2_5, eleven_turbo_v2, eleven_flash_v2, eleven_english_sts_v2, eleven_multilingual_sts_v2
+Seçilen model: eleven_v4 (dil zorlama: evet)
+Seslendirilecek harf: 5879
+Kalan kredi: 80640
+== birinci-mektup-1: 60 paragraf
+  20/60 paragraf hazır
+  40/60 paragraf hazır
+  60/60 paragraf hazır
+  tam: 20.2 dk, 6.9 MB
+  ozet: 13.2 dk, 4.5 MB
+  harcanan: 2764 harf
+== birinci-mektup-2: 66 paragraf
+  20/66 paragraf hazır
+  40/66 paragraf hazır
+  60/66 paragraf hazır
+  66/66 paragraf hazır
+  tam: 19.3 dk, 6.6 MB
+  ozet: 13.9 dk, 4.8 MB
+  harcanan: 3115 harf
+Bitti.
+success 2026-12-02T18:24:19Z run=46939096109
