@@ -37,6 +37,7 @@ RISALE.dersEkle({
     },
     {
       baslik: 'Soru ve kısa cevap',
+      sekil: {"anlatim": "Şekle bakalım. Hayatın beş tabakasını alt alta yazdık. Birinci tabaka bizim hayatımız. İkinci tabaka Hızır ve İlyas aleyhimesselâmın hayatı. Üçüncü tabaka İdris ve İsa aleyhimesselâmın hayatı. Dördüncü tabaka şehitlerin hayatı. Beşinci tabaka da kabir ehlinin ruhânî hayatı. Su nasıl buz, su ve buhar hâlinde bulunur da hepsi yine sudur; hayat da öyle, hâlleri farklıdır. Hızır ikinci tabakada yaşıyor.", "tur": "akis", "baslik": "Hayatın beş tabakası", "adimlar": [{"ad": "Birinci: bizim hayatımız", "simge": "insan"}, {"ad": "İkinci: Hızır ve İlyas", "simge": "gunes"}, {"ad": "Üçüncü: İdris ve İsâ", "simge": "lamba"}, {"ad": "Dördüncü: şehitler", "simge": "ev"}, {"ad": "Beşinci: kabir ehli", "simge": "kus"}], "alt": "Hızır ikinci tabakada yaşıyor."},
       metin: [
         'Birinci Suâl: Hazret‑i Hızır Aleyhisselâm hayatta mıdır? Hayatta ise niçin bazı mühim ulemâ ((~önemli âlimler)) hayatını kabûl etmiyorlar?',
         'Elcevap ((~cevap)): Hayattadır; fakat merâtib‑i hayat ((~hayatın mertebeleri, basamakları)) beştir. O, ikinci mertebededir. Bu sebepten bazı ulemâ hayatında şüphe etmişler.',
@@ -50,6 +51,7 @@ RISALE.dersEkle({
     },
     {
       baslik: 'Birinci tabaka: bizim hayatımız',
+      sekil: {"anlatim": "Şekle bakalım. Ortada bizim hayatımız var, etrafında dört bağı. Tek yerde bulunuruz; cumartesi aynı saatte hem derse hem düğüne gidemeyiz, birini seçeriz. Yemeye içmeye muhtacız. Uykuya mecburuz; akşam olunca ne kadar istesek de uykuya yeniliriz. Zamana bağlıyız. Birinci tabaka hayat budur.", "tur": "merkez", "baslik": "Birinci tabakanın bağları", "merkez": {"ad": "Bizim hayatımız", "simge": "insan"}, "dallar": [{"ad": "Tek yerde bulunuruz", "simge": "konum"}, {"ad": "Yemeye içmeye muhtacız", "simge": "ekmek"}, {"ad": "Uykuya mecburuz", "simge": "ay"}, {"ad": "Zamana bağlıyız", "simge": "saat"}], "alt": "Zamana, mekâna ve bedene bağlı bir hayat."},
       metin: [
         'Birinci Tabaka‑i Hayat ((~hayatın birinci katmanı)): Bizim hayatımızdır ki, çok kayıtlarla ((~sınırlarla)) mukayyettir ((bağlıdır)).',
       ],
@@ -62,6 +64,7 @@ RISALE.dersEkle({
     },
     {
       baslik: 'İkinci tabaka: Hızır ve İlyas (as)',
+      sekil: {"anlatim": "Şekle bakalım. Ortada tek bir güneş var. Aynı anda pencerede, aynada ve su damlasında görünüyor. Güneş birdir, ama binlerce yerde görünür. Bu bir benzetme; Hızır ile İlyas aleyhimesselâmın aynı anda birçok yerde bulunabilmesini akla yaklaştırıyor.", "tur": "merkez", "baslik": "Tek güneş, binlerce yerde", "merkez": {"ad": "Güneş", "simge": "gunes"}, "dallar": [{"ad": "Pencerede", "simge": "pencere"}, {"ad": "Aynada", "simge": "ayna"}, {"ad": "Su damlasında", "simge": "su"}], "alt": "Bir benzetme: aynı anda birçok yerde olmak akla yaklaşır."},
       metin: [
         'İkinci Tabaka‑i Hayat: Hazret‑i Hızır ve İlyas Aleyhimesselâm’ın hayatlarıdır ki, bir derece serbesttir. Yani bir vakitte pek çok yerlerde bulunabilirler. Bizim gibi beşeriyet levâzımatıyla ((insan olmanın zorunlu ihtiyaçlarıyla)) dâimî ((~sürekli)) mukayyet ((~bağlı)) değillerdir. Bazen istedikleri vakit bizim gibi yerler, içerler; fakat bizim gibi mecbur değillerdir. Tevâtür ((yalan üzerinde birleşmeleri imkânsız sayıda kişinin bildirmesi)) derecesinde ehl‑i şühûd ve keşif ((~manevî gözü açık ve görülmeyeni görebilen)) olan evliyânın ((~velilerin)), Hazret‑i Hızır ile mâceraları, bu tabaka‑i hayatı tenvir ((~aydınlatır)) ve ispat eder. Hattâ makàmât‑ı velâyette ((~velilik makamları arasında)) bir makam vardır ki, “Makam‑ı Hızır” tâbir edilir ((~denir)). O makama gelen bir velî, Hızır’dan ders alır ve Hızır ile görüşür. Fakat bazen o makam sâhibi yanlış olarak ayn‑ı Hızır ((~Hızır’ın kendisi)) telâkki olunur ((sanılır)).',
       ],
@@ -74,6 +77,7 @@ RISALE.dersEkle({
     },
     {
       baslik: 'Üçüncü tabaka: İdris ve İsâ (as)',
+      sekil: {"anlatim": "Şekle bakalım. Bir lamba düşünelim. Solda cam ve tel var: ağır ve bir yere bağlı. Sağda ışık var: ağırlığı yok, bütün odaya yayılır. İdris ve İsa aleyhimesselâmın bedenleri de ışık gibi incelmiş, nurlanmış. Ortadaki perdede yazdığı gibi: nurânî letâfet. Beden var, ama ağırlık ve ihtiyaç yok gibi.", "tur": "ikiyan", "baslik": "Lamba ve ışığı", "solBaslik": "Cam ve tel", "sagBaslik": "Işık", "satirlar": [["Ağır", "Ağırlığı yok"], ["Bir yere bağlı", "Bütün odaya yayılır"]], "perde": "Nurânî letâfet: beden var, ağırlık yok gibi", "solSimge": "lamba", "sagSimge": "nur"},
       metin: [
         'Üçüncü Tabaka‑i Hayat: Hazret‑i İdris ve İsâ Aleyhimesselâm’ın tabaka‑i hayatlarıdır ki, beşeriyet levâzımatından ((~insanın zorunlu ihtiyaçlarından)) tecerrüt ile ((sıyrılıp)), melek hayatı gibi bir hayata girerek nurânî bir letâfet ((nurlu bir incelik, hafiflik)) kesbeder ((kazanır)). Âdeta beden‑i misâlî ((ışık gibi, madde ağırlığı olmayan beden)) letâfetinde ve cesed‑i necmî ((yıldız gibi parlak beden)) nurâniyetinde olan cism‑i dünyevîleriyle ((~dünyadaki bedenleriyle)) semâvâtta ((~göklerde)) bulunurlar.',
       ],
@@ -87,6 +91,7 @@ RISALE.dersEkle({
     },
     {
       baslik: 'İsâ’nın (as) gelişi hadisinin sırrı',
+      sekil: {"anlatim": "Şekle bakalım. Solda görünen kişi, sağda temsil ettiği. Büyükelçi imza atınca bütün devlet imzaladı deriz. Hazreti İsa da batıl eklerden arınmış Hıristiyanlık topluluğunun temsilcisidir. Deccal ise Allah'ı inkâr fikrini temsil eder. Perdede yazdığı gibi: asıl ölecek olan, inkâr fikridir.", "tur": "ikiyan", "baslik": "Bir kişi, bir topluluk", "solBaslik": "Görünen kişi", "sagBaslik": "Temsil ettiği", "satirlar": [["Büyükelçi", "Bütün devlet"], ["Hz. İsâ", "Arınmış Hıristiyanlık"], ["Deccal", "Allah’ı inkâr fikri"]], "perde": "Asıl ölecek olan, inkâr fikridir", "solSimge": "insan", "sagSimge": "kalabalik"},
       alt: true,
       sayfa: 26,
       metin: [
@@ -101,6 +106,7 @@ RISALE.dersEkle({
     },
     {
       baslik: 'Dördüncü tabaka: şehitlerin hayatı',
+      sekil: {"anlatim": "Şekle bakalım. Bir taşınmayı adım adım çizdik. Eski evinden çıkar. Kamyon yola düşer. Daha güzel bir eve yerleşir. Ve sevinir: yok olmadım, daha iyi bir yere geldim der. Şehit de kendini ölmüş değil, taşınmış bilir. Onun için ayrılık acısı çekmez.", "tur": "akis", "baslik": "Daha güzel bir eve taşınmak", "adimlar": [{"ad": "Eski evinden çıkar", "simge": "ev"}, {"ad": "Kamyon yola düşer", "simge": "kamyon"}, {"ad": "Daha güzel bir eve yerleşir", "simge": "ev"}, {"ad": "“Daha iyi bir yere geldim” der", "simge": "kalp"}], "alt": "Şehit kendini ölmüş değil, taşınmış bilir."},
       metin: [
         'Dördüncü Tabaka‑i Hayat: Şühedâ ((~şehitlerin)) hayatıdır. Nass‑ı Kur’ân’la ((~Kur’an’ın açık hükmüyle)), şühedânın, ehl‑i kubûrun ((kabirdekilerin, ölülerin)) fevkınde ((üstünde)) bir tabaka‑i hayatları vardır. Evet şühedâ, hayat‑ı dünyevîlerini ((~dünya hayatlarını)) tarîk‑ı hakta ((~Hak yolunda)) fedâ ettikleri için, Cenâb‑ı Hak kemâl‑i kereminden ((~cömertliğinin en güzeliyle)) onlara hayat‑ı dünyeviyeye benzer, fakat kedersiz, zahmetsiz bir hayatı âlem‑i Berzahta ((kabir âleminde, dünya ile âhiret arasında)) onlara ihsân eder ((~bağışlar)). Onlar kendilerini ölmüş bilmiyorlar‥ yalnız kendilerinin daha iyi bir âleme gittiklerini biliyorlar‥ kemâl‑i saâdetle ((~tam bir mutlulukla)) mütelezziz oluyorlar ((lezzet alıyorlar))‥ ölümdeki firâk ((ayrılık)) acılığını hissetmiyorlar.',
       ],
@@ -113,6 +119,7 @@ RISALE.dersEkle({
     },
     {
       baslik: 'Rüya misali',
+      sekil: {"anlatim": "Şekle bakalım. İki tatilci. Soldaki gün sayan: her sabah biletine bakar, üç gün kaldı, iki gün kaldı der; tadı yarım kalır. Sağdaki dönüşü aklına getirmez; tadını tam alır. Aynı otel, aynı deniz. Kabirde de böyle: öldüğünü bilen mümin, rüyada olduğunu bilen gibidir. Şehit ise kendini diri bilir; lezzeti tamdır.", "tur": "ikiyan", "baslik": "Aynı otelde iki tatilci", "solBaslik": "Gün sayan", "sagBaslik": "Dönüşü düşünmeyen", "satirlar": [["Biletine bakıp gün sayar", "Dönüşü aklına getirmez"], ["Tadı yarım kalır", "Tadını tam alır"], ["Öldüğünü bilen mümin", "Kendini diri bilen şehit"]], "perde": "Aynı otel, aynı deniz", "solSimge": "saat", "sagSimge": "gunes"},
       alt: true,
       metin: [
         'Ehl‑i kubûrun çendan ((gerçi)) rûhları bâkîdir ((~ölümsüzdür)), fakat kendilerini ölmüş biliyorlar. Berzahta aldıkları lezzet ve saâdet, şühedânın lezzetine yetişmez. Nasıl ki, iki adam bir rüyada Cennet gibi bir güzel saraya girerler. Birisi rüyada olduğunu bilir. Aldığı keyif ve lezzet pek noksandır. “Ben uyansam şu lezzet kaçacak” diye düşünür. Diğeri rüyada olduğunu bilmiyor, hakîki lezzet ile hakîki saâdete mazhar olur ((~kavuşur)).',
@@ -127,6 +134,7 @@ RISALE.dersEkle({
     },
     {
       baslik: 'Hz. Hamza ve Ubeyd',
+      sekil: {"anlatim": "Şekle bakalım. Ortada bir hakikat var: şehitler diridir. Etrafında dört şahit ona işaret ediyor: Kur'an, sayısız olay, Hazreti Hamza'nın yardımları ve Üstad'ın rüyası. Bir haberi tek kişiden duyunca belki deriz; bu kadar şahit bir araya gelince kesin deriz. Rüya tek başına delil değil, diğerlerine eklenen bir şahitliktir.", "tur": "cevre", "baslik": "Dört şahit, bir hakikat", "merkez": {"ad": "Şehitler diridir", "simge": "nur"}, "cevre": [{"ad": "Kur’an", "simge": "kitap"}, {"ad": "Sayısız olay", "simge": "kalabalik"}, {"ad": "Hz. Hamza", "simge": "eller"}, {"ad": "Üstad’ın rüyası", "simge": "ay"}], "alt": "Tek haber “belki” dedirtir; çok şahit “kesin” dedirtir."},
       alt: true,
       sayfa: 27,
       metin: [
@@ -145,6 +153,7 @@ RISALE.dersEkle({
     },
     {
       baslik: 'Beşinci tabaka: kabir ehlinin ruhânî hayatı',
+      sekil: {"anlatim": "Şekle bakalım. Ortada ölüm var; onu bir kapı gibi çizdik, çünkü ölüm yok olmak değildir. Üç anlamı var. Birincisi yer değiştirmek; Türkiye'den Hollanda'ya göçen biri köyünde görünmez, ama yok olmamıştır. İkincisi ruhun bedenden kurtulup serbest kalması; kafesinden çıkan bir kuş gibi. Üçüncüsü terhis; askerliği biten asker üniformasını bırakıp evine döner.", "tur": "merkez", "baslik": "Ölüm yok olmak değil", "merkez": {"ad": "Ölüm", "simge": "kapi"}, "dallar": [{"ad": "Yer değiştirmek", "simge": "ucak"}, {"ad": "Ruhun serbest kalması", "simge": "kus"}, {"ad": "Terhis: görev bitti", "simge": "ev"}], "alt": "Ölüm bir tebdil-i mekândır, yani yer değiştirmektir."},
       metin: [
         'Beşinci Tabaka‑i Hayat: Ehl‑i kubûrun ((~kabirdekilerin)) hayat‑ı rûhânileridir ((~ruh olarak yaşadıkları hayattır)). Evet mevt ((ölüm)); tebdil‑i mekândır ((~yer değiştirmektir)), ıtlâk‑ı rûhtur ((ruhun serbest bırakılmasıdır)), vazifeden terhistir ((~görevden terhis edilmektir)); îdâm ((yok edilme)) ve adem ((yokluk)) ve fenâ ((yok olup gitme)) değildir. Hadsiz vâkıâtla ((~sayısız olayla)) ervâh‑ı evliyânın ((~velilerin ruhlarının)) temessülleri ((bir şekle girip görünmeleri)) ve ehl‑i keşfe ((~manevî gözü açık olanlara)) tezâhürleri ((~görünmeleri)) ve sâir ((~diğer)) ehl‑i kubûrun yakazaten ve menâmen ((uyanıkken ve rüyada)) bizlerle münâsebetleri ((~ilişkileri)) ve vâkıa mutâbık olarak ((~gerçeğe uygun şekilde)) bizlere ihbarâtları ((~haber vermeleri)) gibi çok delâil ((~deliller)), o tabaka‑i hayatı tenvir ve ispat eder. Zâten bekà‑i rûh’a ((~ruhun ölümsüzlüğüne)) dair “Yirmi dokuzuncu Söz” bu tabaka‑i hayatı delâil‑i kat’iyye ile ((~kesin delillerle)) ispat etmiştir.',
       ],
