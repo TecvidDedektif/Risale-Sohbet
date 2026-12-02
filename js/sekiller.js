@@ -26,7 +26,8 @@
    ikiyan'da solSimge/sagSimge; basamakta simge). Simgeler: SIMGE listesi (insan, gunes, bugday, inek, ari,
    yumurta, agac, su, ekmek, dil, saat, nur, kalp, hediye, soru, ruzgar, bulut, yagmur, toprak, fidan, kedi,
    kus, karinca, kiraz, koku, kamyon, dukkan, elma, asagi, yukari, bardak, evren, buyutec, kapi, kirik,
-   seccade, elmas, komur, eller, kase, alev). Yenisi gerekirse 24x24 çizgi çizimi olarak eklenir.
+   seccade, elmas, komur, eller, kase, alev,
+   konum, pencere, ayna, lamba, kalabalik, ev, kitap, ay, ucak, kep, tohum, cicek, bina, yaprak, kar, kirikdal). Yenisi gerekirse 24x24 çizgi çizimi olarak eklenir.
    Anlatımda (sekil.anlatim) bir öğenin adı geçince o öğe parlar.
 
    Her şekilde isteğe bağlı: baslik (üstte küçük başlık), alt (altta kısa not).
@@ -184,7 +185,23 @@
     komur: '<path d="M5 16.5 7 9.5l5-3.5 5.5 2.5 2 6.5-3.5 4.5H8.5z"/><path d="M7 9.5l5 3 5.5-4.5M12 12.5l-3.5 7.5M12 12.5l7.5 2"/>',
     eller: '<path d="M4 13.5V8.8a1.3 1.3 0 0 1 2.6 0v3.4M6.6 12.2V7.5a1.3 1.3 0 0 1 2.6 0v4.7M9.2 12V8.5a1.3 1.3 0 0 1 2.6.1V16c0 2.6-2 4.5-4.4 4.5h-.6A4.3 4.3 0 0 1 4 16.4v-2.9"/><path d="M20 13.5V8.8a1.3 1.3 0 0 0-2.6 0v3.4M17.4 12.2V7.5a1.3 1.3 0 0 0-2.6 0v4.7M14.8 12V8.5a1.3 1.3 0 0 0-2.6.1V16c0 2.6 2 4.5 4.4 4.5h.6a4.3 4.3 0 0 0 2.8-4.1v-2.9"/>',
     kase: '<path d="M3.5 11h17a8.5 8.5 0 0 1-17 0z"/><path d="M8.5 20.5h7"/>',
-    alev: '<path d="M12 21c-3.9 0-6.5-2.6-6.5-6 0-3.8 3.3-5.5 3.8-9.5 2.3 1.4 3.4 3.6 3.2 6 .9-.4 1.6-1.4 1.8-2.8 1.9 1.5 4.2 3.7 4.2 6.5 0 3.3-2.6 5.8-6.5 5.8z"/><path d="M12 21c-1.5 0-2.6-1-2.6-2.5 0-1.6 1.3-2.4 1.8-3.8 1.2.9 3.2 2.1 3.2 3.9 0 1.4-1.1 2.4-2.4 2.4z"/>'
+    alev: '<path d="M12 21c-3.9 0-6.5-2.6-6.5-6 0-3.8 3.3-5.5 3.8-9.5 2.3 1.4 3.4 3.6 3.2 6 .9-.4 1.6-1.4 1.8-2.8 1.9 1.5 4.2 3.7 4.2 6.5 0 3.3-2.6 5.8-6.5 5.8z"/><path d="M12 21c-1.5 0-2.6-1-2.6-2.5 0-1.6 1.3-2.4 1.8-3.8 1.2.9 3.2 2.1 3.2 3.9 0 1.4-1.1 2.4-2.4 2.4z"/>',
+    konum: '<path d="M12 21s-6-5.6-6-10.6a6 6 0 0 1 12 0C18 15.4 12 21 12 21z"/><circle cx="12" cy="10.4" r="2.2"/>',
+    pencere: '<rect x="4.5" y="3.5" width="15" height="17" rx="1.2"/><path d="M12 3.5v17M4.5 12h15"/>',
+    ayna: '<ellipse cx="12" cy="9.5" rx="5.6" ry="6.5"/><path d="M12 16v4.5M9.4 20.5h5.2M9.4 8.4l2.6-2.4M9.8 11.6l4.6-4.2"/>',
+    lamba: '<path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1 2V17h5.2v-1.2c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/><path d="M9.4 20h5.2M10.6 13.4 12 10.8l1.4 2.6"/>',
+    kalabalik: '<circle cx="12" cy="7" r="2.6"/><path d="M7.6 19.5c.5-3.6 2.2-5.6 4.4-5.6s3.9 2 4.4 5.6"/><circle cx="5.4" cy="9.6" r="2"/><path d="M2.4 18.6c.3-2.6 1.4-4.2 3.2-4.4"/><circle cx="18.6" cy="9.6" r="2"/><path d="M21.6 18.6c-.3-2.6-1.4-4.2-3.2-4.4"/>',
+    ev: '<path d="M3.5 11.2 12 4l8.5 7.2"/><path d="M5.6 9.6V20h12.8V9.6"/><path d="M10 20v-5.4h4V20"/>',
+    kitap: '<path d="M12 6.6C10 5.1 7 4.6 3.5 5.1v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5v-13c-3.5-.5-6.5 0-8.5 1.5z"/><path d="M12 6.6v13"/>',
+    ay: '<path d="M19 14.6A7.6 7.6 0 1 1 9.4 5a6.2 6.2 0 0 0 9.6 9.6z"/><path d="M17 3.6v2.6M15.7 4.9h2.6"/>',
+    ucak: '<path d="M21.5 12c0-.8-.7-1.4-1.5-1.4h-5.6L10 3.5H8l2.1 7.1H5.4L3.6 8.2H2.2l.9 3.8-.9 3.8h1.4l1.8-2.4h4.7L8 20.5h2l4.4-7.1H20c.8 0 1.5-.6 1.5-1.4z"/>',
+    kep: '<path d="M2.5 9.6 12 5.2l9.5 4.4L12 14z"/><path d="M6.6 11.7v4.2c1.4 1.5 3.4 2.3 5.4 2.3s4-.8 5.4-2.3v-4.2M21.5 9.6v5.2"/>',
+    tohum: '<path d="M8.6 4.8c3.2-1.2 6.8.6 8 4.2.7 2 .2 3.4 1.1 5.2 1 2.1-.4 4.7-3.2 5.3-3.5.7-7.4-1.6-8.6-5.6C4.7 10.2 5.8 5.8 8.6 4.8z"/><path d="M10.2 7.6c-1.7 2.2-1.5 5.6.7 7.8"/>',
+    cicek: '<path d="M12 21v-8.2"/><path d="M12 12.8c-3.2 0-5.4-2.4-5.4-5.7V4.4l2.8 2L12 3.4l2.6 3 2.8-2v2.7c0 3.3-2.2 5.7-5.4 5.7z"/><path d="M12 18.2c-1.5-2.1-3.4-2.9-5.4-2.7.4 2 2.6 3.2 5.4 2.7zm0 0c1.5-2.1 3.4-2.9 5.4-2.7-.4 2-2.6 3.2-5.4 2.7z"/>',
+    bina: '<path d="M5 21V4.5h9V21M14 9h5v12M3 21h18"/><path d="M8 8h3M8 11.5h3M8 15h3M16.5 12.5h.01M16.5 16h.01"/>',
+    yaprak: '<path d="M5 19C5 10.6 10.6 5 19.5 4.5 19 13.4 13.4 19 5 19z"/><path d="M5 19c3.4-4.4 7-8 11-11"/>',
+    kar: '<path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9"/><path d="M9.8 4.6 12 6.4l2.2-1.8M9.8 19.4 12 17.6l2.2 1.8M4.4 10.2l2.7.6.6-2.7M19.6 13.8l-2.7-.6-.6 2.7M4.4 13.8l2.7-.6.6 2.7M19.6 10.2l-2.7.6-.6-2.7"/>',
+    kirikdal: '<path d="M5 21V3"/><path d="M5 12.6 11 9.4"/><path d="M12.6 8.8l1.4 1.8-1.1 1.1 5.8 5.6"/><path d="M6.8 10.4c.6-1.4 2-2.1 3.4-1.7M15.2 13.4c.6-1.1 1.8-1.5 2.9-1"/><path d="M14.5 4.5h.01M18.5 6.5h.01M9.5 4.6h.01M19.6 3h.01"/>'
   };
   function simgeSvg(ad, x, y, olcek, sinif) {
     var ic = SIMGE[ad];
@@ -207,12 +224,15 @@
       o += '<line class="sk-ok" x1="' + (cx + ca * (R - r - 6)).toFixed(1) + '" y1="' + (cy + sa * (R - r - 6)).toFixed(1) +
         '" x2="' + (cx + ca * (rm + 8)).toFixed(1) + '" y2="' + (cy + sa * (rm + 8)).toFixed(1) + '" marker-end="url(#' + id + ')"/>';
     });
-    o += gParca(m.ad, '<circle class="sk-merkez" cx="' + cx + '" cy="' + cy + '" r="' + rm + '"/>' + simgeSvg(m.simge, cx, cy - 10, 1.6, 'sk-ikon-ic') +
-      yazi([m.ad || ''], cx, cy + 24, 'sk-merkez-yazi', 16));
+    // uzun ad iki satıra bölünür, simge biraz yukarı ve küçük olur
+    var ms = satirla(m.ad || '', 10);
+    o += gParca(m.ad, '<circle class="sk-merkez" cx="' + cx + '" cy="' + cy + '" r="' + rm + '"/>' +
+      (ms.length > 1 ? simgeSvg(m.simge, cx, cy - 17, 1.3, 'sk-ikon-ic') + yazi(ms, cx, cy + 16, 'sk-merkez-yazi', 15)
+                     : simgeSvg(m.simge, cx, cy - 10, 1.6, 'sk-ikon-ic') + yazi(ms, cx, cy + 24, 'sk-merkez-yazi', 16)));
     c.forEach(function (x, i) {
       var a = -Math.PI / 2 + i * 2 * Math.PI / n, px = cx + Math.cos(a) * R, py = cy + Math.sin(a) * R;
       o += gParca(x.ad, '<circle class="sk-dugum" cx="' + px.toFixed(1) + '" cy="' + py.toFixed(1) + '" r="' + r + '"/>' + simgeSvg(x.simge, px, py, 1.45) +
-        yazi([x.ad], px, py + r + 12, 'sk-yazi sk-yazi-kucuk', 15));
+        yazi([x.ad], px, Math.sin(a) < -0.7 ? py - r - 9 : py + r + 12, 'sk-yazi sk-yazi-kucuk', 15));   // üstteki düğümün adı üstte: ok yazının üstünden geçmesin
     });
     return svg(340, 344, o, (s.baslik || '') + ': ' + c.map(function (x) { return x.ad; }).join(', ') + ' → ' + (m.ad || ''));
   }

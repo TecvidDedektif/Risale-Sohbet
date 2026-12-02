@@ -24,6 +24,7 @@ RISALE.dersEkle({
   bolumler: [
     {
       baslik: 'Soru',
+      sekil: {"anlatim": "Şekle bakalım. Bir binanın yıkılışına iki göz bakıyor. Dışarıdan bakan, yazık oldu, yıkıldı der; ona göre her şey dağılıp gidiyor. Planı bilen mühendis ise yerine daha güzelinin yapılacağını bilir; onun gözünde bu planlı bir geçiştir. Soru şu: ölüme hangi gözle bakacağız?", "tur": "ikiyan", "baslik": "Bir yıkıma iki göz", "solBaslik": "Dışarıdan bakan", "sagBaslik": "Planı bilen mühendis", "satirlar": [["“Yazık oldu, yıkıldı”", "“Yerine daha güzeli yapılacak”"], ["Dağılıp gidiyor", "Planlı bir geçiş"]], "perde": "Ölüme hangi gözle bakacağız?", "solSimge": "kirik", "sagSimge": "bina"},
       sayfa: 28,
       metin: [
         'İkinci Suâl',
@@ -38,6 +39,7 @@ RISALE.dersEkle({
     },
     {
       baslik: 'Kısa cevap: ölüm bir terhistir',
+      sekil: {"anlatim": "Şekle bakalım. Bir okul yolu çizdik. Dünya okulunda görev yaparız. Son gün gelir; bu ölümdür. Ama bu bir yok oluş değil, mezuniyettir; yani terhis. Asıl hayat işte o zaman başlar. Altta yazdığı gibi: bu, sonsuz hayata bir davettir.", "tur": "akis", "baslik": "Dünya okulundan mezuniyet", "adimlar": [{"ad": "Dünya okulu: görev", "simge": "kitap"}, {"ad": "Son gün: ölüm", "simge": "saat"}, {"ad": "Mezuniyet: terhis", "simge": "kep"}, {"ad": "Asıl hayat başlar", "simge": "nur"}], "alt": "Ölüm; terhis, mola ve sonsuz hayata davettir."},
       metin: [
         'Elcevap: “Birinci Suâl”in cevabının âhirinde ((~sonunda)) denildiği gibi; mevt, vazife‑i hayattan ((~hayat görevinden)) bir terhistir ((~)), bir paydostur ((~iş bırakmadır, moladır)), bir tebdil‑i mekândır ((~)), bir tahvîl‑i vücûddur ((~vücudun başka bir hâle geçmesidir)), hayat‑ı bâkiyeye ((~sonsuz hayata)) bir dâvettir, bir mebde’dir ((başlangıçtır)), bir hayat‑ı bâkiyenin mukaddimesidir ((~girişidir)). Nasıl ki, hayatın dünyaya gelmesi bir halk ((yaratma)) ve takdir ((ölçüp belirleme)) iledir. Öyle de; dünyadan gitmesi de bir halk ve takdir ile, bir hikmet ve tedbir ((~düzenleme)) iledir.',
       ],
@@ -51,6 +53,7 @@ RISALE.dersEkle({
     },
     {
       baslik: 'Çekirdeğin ölümü, sümbülün hayatı',
+      sekil: {"anlatim": "Şekle bakalım. Saksıya bir fasulye ektik. Tohum toprağa girer. Toprak altında yarılır, şekli bozulur. Burada yol ikiye ayrılır. Erken bakan, bozuldu diye üzülür. Sabreden ise yeşil filizi görür. Bozulma sandığı şey, filizin doğumuydu. Altta yazdığı gibi: çekirdeğin ölümü, sümbülün hayatıdır.", "tur": "yol", "baslik": "Saksıdaki fasulye", "adimlar": [{"ad": "Tohum toprağa girer", "simge": "tohum"}, {"ad": "Toprak altında yarılır", "simge": "toprak"}], "dallar": [{"ad": "Erken bakan", "not": "“Bozuldu” diye üzülür", "simge": "soru", "ton": "soluk"}, {"ad": "Sabreden", "not": "Yeşil filizi görür", "simge": "fidan", "ton": "parlak"}], "alt": "Çekirdeğin ölümü, sümbülün hayatıdır."},
       metin: [
         'Çünkü, en basit tabaka‑i hayat olan hayat‑ı nebâtiyenin ((bitki hayatının)) mevti, hayattan daha muntazam ((~düzenli)) bir eser-i sanat ((~sanat eseri)) olduğunu gösteriyor. Zîra ((~çünkü)) meyvelerin, çekirdeklerin, tohumların mevti, tefessüh ((~çürüme)) ile, çürümek ve dağılmakla göründüğü hâlde, gayet muntazam bir muâmele‑i kimyeviye ((~kimyasal işlem)) ve mîzanlı ((~ölçülü)) bir imtizacât‑ı unsuriye ((elementlerin birbirine karışması)) ve hikmetli bir teşekkülât‑ı zerreviyeden ((zerrelerin düzenlenmesinden)) ibaret olan bir yoğurmaktır ki, bu görünmeyen intizamlı ((~düzenli)) ve hikmetli ölümü, sünbülün ((başağın, filizin)) hayatıyla tezâhür ediyor ((~ortaya çıkıyor)).',
         'Demek çekirdeğin mevti, sünbülün mebde-i hayatıdır ((~hayatının başlangıcıdır)); belki ayn‑ı hayatı ((~hayatının ta kendisi)) hükmünde olduğu için, şu ölüm dahi, hayat kadar mahlûk ve muntazamdır.',
@@ -65,6 +68,7 @@ RISALE.dersEkle({
     },
     {
       baslik: 'Yiyeceklerin ölümü',
+      sekil: {"anlatim": "Şekle bakalım. Elmanın yükselişini basamak basamak çizdik. İlk basamakta bitki hayatı: daldaki elma. Sonra midede ölür; kana ve enerjiye karışır. Ve insan hayatına yükselir: artık senin ayağınla yürür, aklınla düşünür, dilinle dua eder. Bu ölüm bir kayıp değil, bir terfidir.", "tur": "basamak", "baslik": "Elmanın terfisi", "basamaklar": [{"ad": "Bitki", "not": "daldaki elma", "simge": "elma"}, {"ad": "Midede “ölür”", "not": "kana, enerjiye karışır", "simge": "alev"}, {"ad": "İnsan", "not": "yürür, düşünür, dua eder", "simge": "insan"}], "alt": "Bu ölüm kayıp değil, terfidir."},
       alt: true,
       metin: [
         'Hem zîhayat ((canlı)) meyvelerin yâhut hayvanların mide‑i insaniyede ((~insan midesinde)) ölümleri, hayat‑ı insaniyeye ((~insan hayatına)) çıkmalarına menşe ((~kaynak, sebep)) olduğundan; “o mevt, onların hayatından daha muntazam ve mahlûk” denilir.',
@@ -78,6 +82,7 @@ RISALE.dersEkle({
     },
     {
       baslik: 'Sonuç: insan da bir çekirdek gibidir',
+      sekil: {"anlatim": "Şekle bakalım. Solda bahçeye gömülen bir lale soğanı, sağda insan. Soğan toprağa gömülür; insan kabre konur. Soğan kış boyu bekler; insan da bir süre kabir âleminde kalır. Soğan baharda çiçek açar; insan da sonsuz hayatın filizini verir. Ortadaki perdede yazdığı gibi: toprağa girmek, çiçeğin ilk adımıdır.", "tur": "ikiyan", "baslik": "Lale soğanı ve insan", "solBaslik": "Lale soğanı", "sagBaslik": "İnsan", "satirlar": [["Toprağa gömülür", "Kabre konur"], ["Kış boyu bekler", "Kabir âleminde kalır"], ["Baharda çiçek açar", "Sonsuz hayatın filizini verir"]], "perde": "Toprağa girmek, çiçeğin ilk adımıdır", "solSimge": "cicek", "sagSimge": "insan"},
       metin: [
         'İşte en ednâ ((en aşağı, en basit)) tabaka‑i hayat olan hayat‑ı nebâtiyenin mevti, böyle mahlûk, hikmetli ve intizamlı olsa, tabaka‑i hayatın en ulvîsi ((~en yücesi)) olan hayat‑ı insaniyenin ((~insan hayatının)) başına gelen mevt; elbette yer altına girmiş bir çekirdeğin hava âleminde bir ağaç olması gibi, yer altına giren bir insan da, âlem‑i Berzahta (()), elbette bir hayat‑ı bâkiye ((~sonsuz hayat)) sümbülü verecektir.',
         'Amma ((~ama)) mevt, nîmet olduğunun ciheti ((~yönü)) ise, çok vücûhundan ((yönlerinden)) dört vechine ((~yönüne)) işâret ederiz.',
@@ -92,6 +97,7 @@ RISALE.dersEkle({
     },
     {
       baslik: 'Birinci yön: sevdiklerine kavuşmak',
+      sekil: {"anlatim": "Şekle bakalım. Havaalanında bir kesin dönüş. Ortada yıllarca gurbette çalışmış, şimdi gurbetten dönen biri var. Etrafında onu bekleyenler: annesi, kardeşleri, çocukluk arkadaşları. Onun için bu bir ayrılık değil, kavuşma günüdür. Mümin için ölüm de böyle: önden giden anne baba, dedeler ve eski dostlarla kavuşma kapısıdır.", "tur": "cevre", "baslik": "Havaalanında kavuşma", "merkez": {"ad": "Gurbetten dönen", "simge": "ucak"}, "cevre": [{"ad": "Annesi", "simge": "kalp"}, {"ad": "Kardeşleri", "simge": "kalabalik"}, {"ad": "Arkadaşları", "simge": "eller"}], "alt": "Mümin için ölüm de bir kavuşma kapısıdır."},
       sayfa: 29,
       metin: [
         'Birincisi: Ağırlaşmış olan vazife‑i hayattan ve tekâlif‑i hayatiyeden ((hayatın yüklerinden, sorumluluklarından)) âzat edip ((~kurtarıp)), yüzde doksan dokuz ahbabına ((~dostlarına, sevdiklerine)) kavuşmak için, âlem‑i Berzahta bir visâl ((kavuşma)) kapısı olduğundan, en büyük bir nîmettir.',
@@ -105,6 +111,7 @@ RISALE.dersEkle({
     },
     {
       baslik: 'İkinci yön: zindandan ferahlığa',
+      sekil: {"anlatim": "Şekle bakalım. Solda bir bekleme salonu, sağda kapının ardı. Salon kalabalık ve havasız; insan saatlerce ayakta bekler. Kapının ardı ferah ve geniş; orada onu bekleyenler var. Adı okununca sevinir, salonu bıraktığına üzülmez. Mümin için dünya da dar ve sarsıntılıdır; ölüm onu sonsuz ve acısız bir rahmete çıkarır.", "tur": "ikiyan", "baslik": "Bekleme salonu ve kapının ardı", "solBaslik": "Bekleme salonu", "sagBaslik": "Kapının ardı", "satirlar": [["Kalabalık, havasız", "Ferah, geniş"], ["Saatlerce ayakta", "Seni bekleyenler var"], ["Dünya: dar, sarsıntılı", "Rahmet: sonsuz, acısız"]], "perde": "Adın okununca sevinirsin", "solSimge": "saat", "sagSimge": "kapi"},
       alt: true,
       metin: [
         'İkincisi: Dar, sıkıntılı, dağdağalı ((gürültülü, karışık)), zelzeleli ((~sarsıntılı)) dünya zindânından çıkarıp; vüs’atli ((geniş, ferah)), sürûrlu ((~sevinçli)), ızdırapsız ((~acısız)), bâkî ((~sonsuz)) bir hayata mazhariyetle ((~kavuşmakla)) Mahbûb‑u Bâkî’nin ((sonsuz Sevgili’nin, yani Allah’ın)) dâire‑i rahmetine ((~rahmet dairesine)) girmektir.',
@@ -118,6 +125,7 @@ RISALE.dersEkle({
     },
     {
       baslik: 'Üçüncü yön: yaşlılığın ağırlığı',
+      sekil: {"anlatim": "Şekle bakalım. Sonbahar gelir, kış yaklaşır. Burada iki ihtimal var. Yaprak dökülmeseydi, kar üstünde birikir, dallar kırılırdı. Yaprak dökülünce ağaç rahatlar, baharda yenisi çıkar. Altta yazdığı gibi: yaprağın düşmesi ağaca zarar değil, rahmettir. Hiç ölmeden sonsuza kadar yaşlanmak da insanın kendisi için ne kadar ağır olurdu.", "tur": "yol", "baslik": "Ağaç yaprağını neden döker?", "adimlar": [{"ad": "Sonbahar gelir", "simge": "yaprak"}, {"ad": "Kış yaklaşır", "simge": "kar"}], "dallar": [{"ad": "Yaprak dökülmeseydi", "not": "Kar birikir, dallar kırılırdı", "simge": "kirikdal", "ton": "soluk"}, {"ad": "Yaprak dökülünce", "not": "Ağaç rahatlar, baharda yenisi çıkar", "simge": "agac", "ton": "parlak"}], "alt": "Yaprağın düşmesi ağaca zarar değil, rahmettir."},
       alt: true,
       metin: [
         'Üçüncüsü: İhtiyarlık gibi, şerâit‑i hayatiyeyi ((~hayat şartlarını)) ağırlaştıran bir çok esbap ((~sebepler)) vardır ki; mevti, hayatın pek fevkınde (()) nîmet olarak gösterir.',
@@ -135,6 +143,7 @@ RISALE.dersEkle({
     },
     {
       baslik: 'Dördüncü yön: uykunun büyük kardeşi',
+      sekil: {"anlatim": "Şekle bakalım. Solda uyku, sağda ölüm. Uyku küçük kardeştir; ölüm büyük. Uyku her gece uğrar; yorgunu ve hastayı dinlendirir. Ağrıdan kıvranan bir hasta sabaha karşı uyuyunca başındakiler, şükür biraz dinlendi der. Ölüm ise eceliyle, Allah'ın takdir ettiği vakitte gelir; ağır dertler içindeki bir mümine o zaman rahmet olur. Perdede yazdığı gibi: vakti Rabbimiz belirler, hayat bir emanettir.", "tur": "ikiyan", "baslik": "İki kardeş: uyku ve ölüm", "solBaslik": "Uyku", "sagBaslik": "Ölüm", "satirlar": [["Küçük kardeş", "Büyük kardeş"], ["Her gece uğrar", "Eceliyle, vakti gelince"], ["Yorgunu, hastayı dinlendirir", "Dertli mümine rahmet olur"]], "perde": "Vakti Rabbimiz belirler; hayat bir emanettir", "solSimge": "ay", "sagSimge": "nur"},
       alt: true,
       metin: [
         'Dördüncüsü: Nevm ((uyku)), nasıl ki bir rahat, bir rahmet, bir istirahattir; hususan ((~özellikle)) musîbet‑zedeler ((~başına musibet gelmiş olanlar)), yaralılar, hastalar için. Öyle de; nevmin büyük kardeşi olan mevt dahi, musîbet‑zedelere ve intihara sevkeden ((~sürükleyen)) belâlarla müptelâ olanlar ((~yakalanmış olanlar)) için ayn-ı nîmet ((~nimetin ta kendisi)) ve rahmettir.',
@@ -150,6 +159,7 @@ RISALE.dersEkle({
     },
     {
       baslik: 'Bir kayıt: dalâlet ehli için',
+      sekil: {"anlatim": "Şekle bakalım. İki yolcu yola çıkmış. Solda iman gözüyle bakan, sağda imansız bakışla. Soldakinin varacağı yer belli; orada sevdikleri bekliyor. Ölüm onun için kavuşma ve nimettir. Sağdakine göre nereye gittiği meçhul, kimsesi de yok; onun gözünde her şey sıkıntı üstüne sıkıntı. Perdede yazdığı gibi: yol aynı, yolcunun bildiği farklı. Sayılan dört nimet, iman edenler içindir.", "tur": "ikiyan", "baslik": "Aynı yol, iki yolcu", "solBaslik": "İman gözüyle", "sagBaslik": "İmansız bakışla", "satirlar": [["Varacağı yer belli", "Nereye gittiği meçhul"], ["Sevdikleri bekliyor", "Kimsesi yok"], ["Ölüm: kavuşma, nimet", "Sıkıntı üstüne sıkıntı"]], "perde": "Yol aynı, yolcunun bildiği farklı", "solSimge": "nur", "sagSimge": "soru"},
       alt: true,
       metin: [
         'Amma ehl‑i dalâlet ((~doğru yoldan sapmış, imansız olanlar)) için, müteaddit ((birçok)) Söz’lerde kat’î ((~kesin)) ispat edildiği gibi; mevt dahi hayat gibi nıkmet ((~)) içinde nıkmet, azap içinde azaptır‥ o, bahisten ((~konudan)) hariçtir ((~dışındadır)).',
