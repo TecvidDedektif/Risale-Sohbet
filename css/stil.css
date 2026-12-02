@@ -792,21 +792,22 @@ body.oyn-kucuk .oyn { transform:translateY(115%); pointer-events:none }
 body.ses-acik.oyn-kucuk { padding-bottom:92px }
 body.sekil-anlatiliyor .cubuk { transform:translateY(115%) }
 .oyn-kucult { display:grid; place-items:center }
-.oyn-mini { position:fixed; right:14px; bottom:calc(16px + env(safe-area-inset-bottom,0px)); z-index:41; width:64px; height:64px; padding:0; border:0; border-radius:50%;
-  background:var(--pk); color:var(--pk-yazi); box-shadow:0 10px 24px -8px rgba(0,0,0,.5); cursor:pointer; display:grid; place-items:center; animation:buradan-gel .2s ease-out; transition:bottom .3s ease }
+.oyn-mini { position:fixed; right:14px; bottom:calc(16px + env(safe-area-inset-bottom,0px)); z-index:41; display:flex; align-items:center; gap:10px;
+  animation:buradan-gel .2s ease-out; transition:bottom .3s ease }
 .oyn-mini[hidden] { display:none }
-.oyn-mini:focus-visible { outline:3px solid var(--varak); outline-offset:3px }
+.oyn-mini button { padding:0; border-radius:50%; cursor:pointer; display:grid; place-items:center; touch-action:manipulation; -webkit-tap-highlight-color:transparent }
+.oyn-mini button:focus-visible { outline:3px solid var(--varak); outline-offset:3px }
+.oyn-mini-dugme { position:relative; width:64px; height:64px; border:0; background:var(--pk); color:var(--pk-yazi); box-shadow:0 10px 24px -8px rgba(0,0,0,.5) }
+.oyn-mini-dugme:active { transform:scale(.94) }
+.oyn-mini-ac { width:42px; height:42px; border:1px solid var(--cizgi); background:var(--kart); color:var(--metin); box-shadow:0 6px 16px -8px rgba(0,0,0,.45) }
 .oyn-mini-halka { position:absolute; inset:0; width:100%; height:100%; transform:rotate(-90deg) }
 .oyn-mini-halka circle { fill:none; stroke-width:3.5 }
 .oyn-mini-halka .iz { stroke:color-mix(in srgb, var(--pk-yazi) 22%, transparent) }
 .oyn-mini-halka .ilerle { stroke:var(--varak); stroke-linecap:round; transition:stroke-dashoffset .3s linear }
-.oyn-mini-ic { position:relative; display:flex; align-items:center; justify-content:center; gap:3px; height:24px }
-.oyn-mini-ic svg { width:26px; height:26px; margin-left:3px }
-.oyn-mini-ic i { width:4px; height:8px; border-radius:2px; background:currentColor; animation:oyn-dalga 1s ease-in-out infinite }
-.oyn-mini-ic i:nth-child(2) { animation-delay:-.33s }
-.oyn-mini-ic i:nth-child(3) { animation-delay:-.66s }
-@keyframes oyn-dalga { 0%, 100% { height:6px } 50% { height:20px } }
-@media (prefers-reduced-motion: reduce) { .oyn, .cubuk, .oyn-mini { transition:none; animation:none } .oyn-mini-ic i { animation:none; height:14px } }
+.oyn-mini-ic { position:relative; display:grid; place-items:center }
+.oyn-mini-ic svg { width:28px; height:28px }
+.oyn-mini-ic[data-d="d"] svg { margin-left:3px }
+@media (prefers-reduced-motion: reduce) { .oyn, .cubuk, .oyn-mini { transition:none; animation:none } .oyn-mini-dugme:active { transform:none } }
 
 /* ---------- Oyunlar: sade sayfa, bulmaca tarifi ---------- */
 .oy-kartlar { display:flex; flex-direction:column; gap:10px; margin:6px 0 18px }
