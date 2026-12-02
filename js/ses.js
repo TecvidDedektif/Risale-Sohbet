@@ -483,15 +483,17 @@
 
   // ---------- Küçük oynatıcı: kenarda yuvarlak bir düğme ----------
   // Oynatıcı istenince küçülür (seçim hatırlanır); şekil anlatılırken de kendiliğinden küçülür ki şekil tam görünsün.
-  // Yuvarlak düğmede çalıyor/duraklatıldı işareti ve ilerleme halkası var; dokununca oynatıcı açılır.
+  // Yuvarlak düğme oynat/duraklat düğmesidir, çevresinde ilerleme halkası var; yanındaki küçük düğme oynatıcıyı açar.
   var sekilModu = false, sekilBastir = false, mini = null;
   function miniKur() {
     if (mini) return;
-    mini = document.createElement('button');
-    mini.type = 'button'; mini.className = 'oyn-mini'; mini.hidden = true;
-    mini.innerHTML = '<svg class="oyn-mini-halka" viewBox="0 0 64 64" aria-hidden="true"><circle class="iz" cx="32" cy="32" r="29"/><circle class="ilerle" cx="32" cy="32" r="29"/></svg>' +
-      '<span class="oyn-mini-ic" aria-hidden="true"></span>';
-    mini.addEventListener('click', function () { kucukYap(false); });
+    mini = document.createElement('div');
+    mini.className = 'oyn-mini'; mini.hidden = true;
+    mini.innerHTML = '<button type="button" class="oyn-mini-ac" aria-label="Oynatıcıyı aç"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 15l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>' +
+      '<button type="button" class="oyn-mini-dugme"><svg class="oyn-mini-halka" viewBox="0 0 64 64" aria-hidden="true"><circle class="iz" cx="32" cy="32" r="29"/><circle class="ilerle" cx="32" cy="32" r="29"/></svg>' +
+      '<span class="oyn-mini-ic" aria-hidden="true"></span></button>';
+    mini.querySelector('.oyn-mini-ac').addEventListener('click', function () { kucukYap(false); });
+    mini.querySelector('.oyn-mini-dugme').addEventListener('click', function () { if (ses.paused) calis(); else ses.pause(); });
     document.body.appendChild(mini);
   }
   function kucukMu() { return !!(id && el.kok && !el.kok.hidden && (kayit.kucuk || (sekilModu && !sekilBastir))); }
@@ -512,8 +514,8 @@
     if (!mini || mini.hidden) return;
     var calar = !ses.paused, ic = mini.querySelector('.oyn-mini-ic'), yeni = calar ? 'c' : 'd';
     mini.classList.toggle('caliyor', calar);
-    mini.setAttribute('aria-label', calar ? 'Oynatıcıyı aç (çalıyor)' : 'Oynatıcıyı aç (duraklatıldı)');
-    if (ic.getAttribute('data-d') !== yeni) { ic.setAttribute('data-d', yeni); ic.innerHTML = calar ? '<i></i><i></i><i></i>' : IKON.oynat; }
+    mini.querySelector('.oyn-mini-dugme').setAttribute('aria-label', calar ? 'Duraklat' : 'Oynat');
+    if (ic.getAttribute('data-d') !== yeni) { ic.setAttribute('data-d', yeni); ic.innerHTML = calar ? IKON.duraklat : IKON.oynat; }
     var top = sureToplam(), t = ses.currentTime || 0, cevre = 2 * Math.PI * 29, h = mini.querySelector('.ilerle');
     h.style.strokeDasharray = cevre.toFixed(1);
     h.style.strokeDashoffset = (cevre * (1 - (top ? Math.min(1, t / top) : 0))).toFixed(1);
