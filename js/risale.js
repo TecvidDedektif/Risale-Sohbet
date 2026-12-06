@@ -366,10 +366,10 @@ window.RISALE = {
         return '<div class="paragraf"><p>' + metinCiz(p, yer) + '</p>' + notCiz(k) + '</div>';
       }).join('');
       return (b.sayfa ? '<div class="sayfa-cizgi" aria-label="Sayfa ' + esc(b.sayfa) + '">' + esc(b.sayfa) + '</div>' : '') +
-        '<section class="bolum' + (b.alt ? ' alt' : '') + '" id="b' + bi + '">' +
+        '<section class="bolum' + (b.alt ? ' alt' : '') + (b.giris ? ' giris' : '') + '" id="b' + bi + '">' +
         '<h2>' + esc(b.baslik) + '</h2>' +
-        '<div class="metin">' + metin + '</div>' +
-        (b.aciklama ? '<div class="aciklama"><span class="etiket">Açıklama</span>' + b.aciklama.map(function (p) { return '<p>' + arapca(esc(p)) + '</p>'; }).join('') + '</div>' : '') +
+        (metin ? '<div class="metin">' + metin + '</div>' : '') +
+        (b.aciklama ? '<div class="aciklama' + (b.giris ? ' giris-ozet' : '') + '"><span class="etiket">' + (b.giris ? 'Önce kısaca' : 'Açıklama') + '</span>' + b.aciklama.map(function (p) { return '<p>' + arapca(esc(p)) + '</p>'; }).join('') + '</div>' : '') +
         (R.sekil && b.sekil ? R.sekil.ciz(b.sekil) : '') +
         (b.ornek ? '<div class="ornek"><span class="etiket">Günlük hayattan</span>' + b.ornek.map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('') + '</div>' : '') +
         (R.pekistir ? R.pekistir.bolumKutusu(d, b, bi) : '') +

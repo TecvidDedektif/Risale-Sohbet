@@ -835,3 +835,11 @@ body.sekil-anlatiliyor .cubuk { transform:translateY(115%) }
 .bm-liste-acik { color:var(--soluk); font-size:14px; margin:0 0 4px }
 .bm-bas h1 { white-space:nowrap }
 @media (max-width:359px) { .bm-bas h1 { font-size:20px } .bm-bas-sag { gap:6px } }
+
+/* ---------- Dersin başındaki "Bu derste ne var?" özeti ---------- */
+.bolum.giris { background:var(--kart); border:1px solid var(--cizgi); border-radius:18px; padding:18px 18px 16px; margin-top:8px }
+.bolum.giris h2 { margin-top:0 }
+.bolum.giris .aciklama.giris-ozet { border-left:0; padding-left:0; margin-top:4px }
+.bolum.giris .aciklama.giris-ozet p { color:var(--metin); font-size:var(--boyut); line-height:1.7; margin:0 0 .75em }
+.bolum.giris .aciklama.giris-ozet p:first-of-type::first-letter { font-size:2.1em; float:left; line-height:.9; margin:.08em .1em 0 0; color:var(--varak) }
+body.aciklama-gizli .aciklama.giris-ozet { display:block }

@@ -9,6 +9,7 @@ RISALE.liste([
   'yirmi-altinci-mektup-3-6',
   'yirmi-altinci-mektup-3-7',
   'yirmi-altinci-mektup-4-1',
+  'yirmi-altinci-mektup-4-2',
   'birinci-mektup-1',
   'birinci-mektup-2',
   'yirmi-sekizinci-mektup-5',
