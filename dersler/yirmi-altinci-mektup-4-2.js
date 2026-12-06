@@ -12,7 +12,7 @@ RISALE.dersEkle({
   baski: 'sayfalar eRisale’ye göre',
   baslik: 'Dördüncü Mebhas: Allah’ı Tanımak ve İmanı Tazelemek',
   ozet: 'İkinci, Üçüncü ve Dördüncü Mesele: Allah’ı bilmek ile tanımak; insan neden hem şerefli hem “zalûm ve cehûl”; imanı neden her gün tazeleriz?',
-  kilit: { kod: 'bq8p2lyj8k', not: 'Mecit kardeş bu ders üzerinde çalışıyor. Cuma sohbetine hazırlanıyor; sohbetten sonra açılacak inşallah.' },
+  kilit: { kod: '1m2jk88oo82', not: 'Mecit kardeş bu ders üzerinde çalışıyor. Cuma sohbetine hazırlanıyor; sohbetten sonra açılacak inşallah.' },
 
   plan: {
     acilis: 'Hollanda’nın bir kralı olduğunu hepimiz biliyoruz. Peki onu tanıyor muyuz?',
