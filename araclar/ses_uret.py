@@ -137,7 +137,8 @@ def senaryo(d, kip, sapka=False):
             if ilk:
                 on.append((None, konus(b['baslik'], sapka)))
                 ilk = False
-            on.append((None, ETIKET[tur]))
+            if not (b.get('giris') and tur == 'aciklama'):
+                on.append((None, ETIKET[tur]))
             liste.append((bi, tur, on + paras))
     return liste
 
