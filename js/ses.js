@@ -59,7 +59,12 @@
   // Bölüm başlangıçları: her bölümün ilk kısmı
   function bolumler() {
     var gorulen = {}, sonuc = [];
-    kipVeri().kisimlar.forEach(function (k) { if (!gorulen[k.b]) { gorulen[k.b] = 1; sonuc.push({ b: k.b, bas: k.bas }); } });
+    var d = ders();
+    kipVeri().kisimlar.forEach(function (k) {
+      var bo = k.b >= 0 && d.bolumler[k.b];
+      if (bo && bo.parca) return;                 // satır satır parçaları kendi başlığının altında sayılır
+      if (!gorulen[k.b]) { gorulen[k.b] = 1; sonuc.push({ b: k.b, bas: k.bas }); }
+    });
     return sonuc;
   }
   function bolumAdi(b) {

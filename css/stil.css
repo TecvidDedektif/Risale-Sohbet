@@ -843,3 +843,15 @@ body.sekil-anlatiliyor .cubuk { transform:translateY(115%) }
 .bolum.giris .aciklama.giris-ozet p { color:var(--metin); font-size:var(--boyut); line-height:1.7; margin:0 0 .75em }
 .bolum.giris .aciklama.giris-ozet p:first-of-type::first-letter { font-size:2.1em; float:left; line-height:.9; margin:.08em .1em 0 0; color:var(--varak) }
 body.aciklama-gizli .aciklama.giris-ozet { display:block }
+
+/* ---------- Satır satır: kısa metin parçası, hemen altında şerhi ---------- */
+.bolum.parca { padding-top:10px }
+.bolum + .bolum.parca { margin-top:4px; padding-top:10px }
+.bolum + .bolum.parca::after { display:none }
+.bolum.parca .aciklama { margin-top:2px }
+.bolum.parca .aciklama .etiket { display:none }
+.bolum.parca .bolum-araclar { margin-top:6px }
+.bolum.parca .bolum-araclar [data-paylas] { display:none }
+.bolum.parca.dinleniyor::before { top:10px }
+.kaynaklar { margin-top:28px; padding:14px 16px; border:1px solid var(--cizgi); border-radius:14px; font-size:14px; color:var(--soluk) }
+.kaynaklar b { display:block; color:var(--metin); margin-bottom:4px }
