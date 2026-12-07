@@ -135,9 +135,11 @@ def senaryo(d, kip, sapka=False):
                 continue
             on = []
             if ilk:
-                on.append((None, konus(b['baslik'], sapka)))
+                if not b.get('parca'):          # satır satır parçası: başlığı sayfada da yok, okunmaz
+                    on.append((None, konus(b['baslik'], sapka)))
                 ilk = False
-            if not (b.get('giris') and tur == 'aciklama'):
+            satir = b.get('parca') or d.get('satir')   # satır satır derste "Metin./Açıklama." denmez; sohbet gibi akar
+            if not (b.get('giris') and tur == 'aciklama') and not (satir and tur in ('metin', 'aciklama')):
                 on.append((None, ETIKET[tur]))
             liste.append((bi, tur, on + paras))
     return liste

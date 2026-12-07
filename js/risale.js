@@ -356,7 +356,7 @@ window.RISALE = {
     yaz('risale-son', { id: d.id });
 
     var icindekiler = d.bolumler.map(function (b, i) {
-      return b.alt ? '' : '<li><a href="#/' + esc(d.id) + '/' + i + '">' + esc(b.baslik) + '</a></li>';
+      return (b.alt || b.parca) ? '' : '<li><a href="#/' + esc(d.id) + '/' + i + '">' + esc(b.baslik) + '</a></li>';
     }).join('');
 
     var bolumler = d.bolumler.map(function (b, bi) {
@@ -366,8 +366,8 @@ window.RISALE = {
         return '<div class="paragraf"><p>' + metinCiz(p, yer) + '</p>' + notCiz(k) + '</div>';
       }).join('');
       return (b.sayfa ? '<div class="sayfa-cizgi" aria-label="Sayfa ' + esc(b.sayfa) + '">' + esc(b.sayfa) + '</div>' : '') +
-        '<section class="bolum' + (b.alt ? ' alt' : '') + (b.giris ? ' giris' : '') + '" id="b' + bi + '">' +
-        '<h2>' + esc(b.baslik) + '</h2>' +
+        '<section class="bolum' + (b.alt ? ' alt' : '') + (b.giris ? ' giris' : '') + (b.parca ? ' parca' : '') + '" id="b' + bi + '">' +
+        (b.parca ? '' : '<h2>' + esc(b.baslik) + '</h2>') +
         (metin ? '<div class="metin">' + metin + '</div>' : '') +
         (b.aciklama ? '<div class="aciklama' + (b.giris ? ' giris-ozet' : '') + '"><span class="etiket">' + (b.giris ? 'Önce kısaca' : 'Açıklama') + '</span>' + b.aciklama.map(function (p) { return '<p>' + arapca(esc(p)) + '</p>'; }).join('') + '</div>' : '') +
         (R.sekil && b.sekil ? R.sekil.ciz(b.sekil) : '') +
@@ -396,6 +396,10 @@ window.RISALE = {
         '</details>';
     }
 
+    // Faydalanılan sohbetler (hocaların adı, başlık); sesli okunmaz
+    var kaynaklar = d.kaynaklar && d.kaynaklar.length
+      ? '<aside class="kaynaklar"><b>Bu derste faydalanılan sohbetler</b>' + d.kaynaklar.map(function (k) { return '<div>' + esc(k) + '</div>'; }).join('') + '</aside>'
+      : '';
     var sorular = d.sorular && d.sorular.length
       ? '<section class="sorular"><h2>Sohbet için sorular</h2><ol>' + d.sorular.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ol></section>'
       : '';
@@ -406,7 +410,7 @@ window.RISALE = {
       islem + '</div>' +
       '<nav class="icindekiler-kap" aria-label="Bölümler"><ul class="icindekiler">' + icindekiler + '</ul></nav></header>' +
       (kilitVar(d) ? '<div class="kilit-serit">' + KILIT_SVG + '<span>Bu ders arkadaşlara kilitli, bu telefonda açık.</span><button type="button" class="kucuk" id="tekrar-kilitle">Tekrar kilitle</button></div>' : '') +
-      hataKutusu() + plan + bolumler + sorular +
+      hataKutusu() + plan + bolumler + sorular + kaynaklar +
       '<p class="alt-not">Kelime anlamları ve açıklamalar sohbet hazırlığı içindir; asıl metin esastır.</p>';
 
     if (R.pekistir) R.pekistir.bagla(govde, d);
