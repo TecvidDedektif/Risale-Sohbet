@@ -1,0 +1,14 @@
+Modeller: eleven_v4, eleven_v4_turbo, eleven_v3, eleven_v3_conversational, eleven_multilingual_v2, eleven_flash_v2_5, eleven_turbo_v2_5, eleven_turbo_v2, eleven_flash_v2, eleven_english_sts_v2, eleven_multilingual_sts_v2
+Seçilen model: eleven_v4 (dil zorlama: evet)
+Seslendirilecek harf: 14262
+Kalan kredi: 57021
+== yirmi-altinci-mektup-4-2: 77 paragraf
+  20/77 paragraf hazır
+  40/77 paragraf hazır
+  60/77 paragraf hazır
+  77/77 paragraf hazır
+  tam: 25.1 dk, 8.6 MB
+  ozet: 19.7 dk, 6.8 MB
+  harcanan: 14262 harf
+Bitti.
+success 2026-12-07T20:40:32Z run=47913059939
