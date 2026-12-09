@@ -293,7 +293,8 @@
   // Arapçanın hemen ardındaki anlam (âyet meali) okunur; öteki anlamlar okunmaz
   function mealMi(el) {
     var s = el.previousSibling;
-    while (s && s.nodeType === 3 && !/\S/.test(s.nodeValue)) s = s.previousSibling;
+    // boşlukları ve Arapçanın Latin okunuşunu atla; önünde Arapça varsa bu anlam âyet/ibare mealidir (okunur)
+    while (s && ((s.nodeType === 3 && !/\S/.test(s.nodeValue)) || (s.nodeType === 1 && s.classList.contains('ar-okunus')))) s = s.previousSibling;
     return !!(s && s.nodeType === 1 && s.classList.contains('ar'));
   }
 
