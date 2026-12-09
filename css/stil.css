@@ -855,3 +855,6 @@ body.aciklama-gizli .aciklama.giris-ozet { display:block }
 .bolum.parca.dinleniyor::before { top:10px }
 .kaynaklar { margin-top:28px; padding:14px 16px; border:1px solid var(--cizgi); border-radius:14px; font-size:14px; color:var(--soluk) }
 .kaynaklar b { display:block; color:var(--metin); margin-bottom:4px }
+
+/* Arapça ibarenin Latin harfli okunuşu (sohbette rahat okumak için) */
+.ar-okunus { display:inline; font-family:var(--f-ui); font-style:italic; font-size:.82em; color:var(--soluk); margin:0 .35em 0 .25em; letter-spacing:.01em }

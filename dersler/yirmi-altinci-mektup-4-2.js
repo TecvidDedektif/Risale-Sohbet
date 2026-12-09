@@ -13,6 +13,7 @@ RISALE.dersEkle({
  "kitap": "Mektûbât",
  "baski": "sayfalar eRisale’ye göre",
  "satir": true,
+ "okunus": {"لَا مَوْجُودَ اِلَّا هُوَ": "Lâ mevcûde illâ Hû", "لَا مَشْهُودَ اِلَّا هُوَ": "Lâ meşhûde illâ Hû", "دَرْ نَظَرِ هُوشْيَارْ هَرْ وَرَقِى دَفْتَرِيسْتْ اَزْ مَعْرِفَتِ كِرْدِگَارْ": "Der nazar-ı hûşyâr, her varakî defterîst ez ma’rifet-i Kirdigâr", "وَف۪ي كُلِّ شَيْءٍ لَهُ اٰيَةٌ تَدُلُّ عَلٰٓى اَنَّهُ وَاحِدٌ": "Ve fî külli şey’in lehû âyetün, tedüllü alâ ennehû vâhid"},
  "baslik": "Dördüncü Mebhas, İkinci Mesele: Allah’ı Bilmek ve Tanımak",
  "ozet": "Satır satır: “Allah’ı bilmek, varlığını bilmekten başkadır.” Kelâm yolu, tasavvuf yolu ve Kur’an’dan doğrudan alınan marifet; su temsili; imanda kalbin ve ruhun payı.",
  "kilit": {
