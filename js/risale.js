@@ -35,8 +35,13 @@ window.RISALE = {
   function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
 
   // Arapça harfleri ayrı yazı tipiyle göster
+  // Dersin "okunus" haritası: Arapça ibarenin hemen ardından Latin harfli okunuşu (sesli okunmaz, takipte atlanır)
+  var okunusH = {};
   function arapca(html) {
-    return html.replace(/([؀-ۿ][؀-ۿً-ٰٟ\s]*[؀-ۿً-ٰٟ])/g, '<span class="ar" lang="ar">$1</span>');
+    return html.replace(/([؀-ۿ][؀-ۿً-ٰٟ\s]*[؀-ۿً-ٰٟ])/g, function (_, a) {
+      var o = okunusH[a.replace(/\s+/g, '')];
+      return '<span class="ar" lang="ar">' + a + '</span>' + (o ? '<span class="ar-okunus">' + esc(o) + '</span>' : '');
+    });
   }
 
   // Aramada ve lügatte harf farkları önemsiz olsun: "Şühedâ" = "suheda"
@@ -359,6 +364,8 @@ window.RISALE = {
       return (b.alt || b.parca) ? '' : '<li><a href="#/' + esc(d.id) + '/' + i + '">' + esc(b.baslik) + '</a></li>';
     }).join('');
 
+    okunusH = {};
+    Object.keys(d.okunus || {}).forEach(function (k) { okunusH[k.replace(/\s+/g, '')] = d.okunus[k]; });
     var bolumler = d.bolumler.map(function (b, bi) {
       var yer = 'dersler/' + d.id + '.js, "' + b.baslik + '"';
       var metin = (b.metin || []).map(function (p, pi) {
