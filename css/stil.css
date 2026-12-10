@@ -858,3 +858,8 @@ body.aciklama-gizli .aciklama.giris-ozet { display:block }
 
 /* Arapça ibarenin Latin harfli okunuşu (sohbette rahat okumak için) */
 .ar-okunus { display:inline; font-family:var(--f-ui); font-style:italic; font-size:.82em; color:var(--soluk); margin:0 .35em 0 .25em; letter-spacing:.01em }
+
+/* ---------- Sohbet hazırlığı: hadis/olay altındaki kaynak satırı (okunmaz) ---------- */
+.kaynak-satir { display:block; margin-top:6px; font:500 13px/1.4 var(--f-ui); color:var(--varak-yazi); letter-spacing:.01em }
+.kaynak-satir::before { content:''; display:inline-block; width:14px; height:1px; background:currentColor; vertical-align:middle; margin-right:7px; opacity:.7 }
+.dersler.grup { margin-top:30px }
