@@ -406,7 +406,7 @@ window.RISALE = {
     var plan = '';
     if (d.plan) {
       var pl = d.plan;
-      plan = '<details class="plan" open><summary>Sohbet planı</summary>' +
+      plan = '<details class="plan" open><summary>' + esc(pl.baslik || 'Sohbet planı') + '</summary>' +
         (pl.acilis ? '<p class="plan-acilis"><span class="etiket">Açılış sorusu</span>' + esc(pl.acilis) + '</p>' : '') +
         '<ol class="plan-noktalar">' + (pl.noktalar || []).map(function (n) {
           return '<li><b>' + esc(n.mesaj) + '</b>' +
@@ -416,6 +416,29 @@ window.RISALE = {
         }).join('') + '</ol>' +
         (pl.kapanis ? '<p class="plan-kapanis"><span class="etiket">Kapanış</span>' + esc(pl.kapanis) + '</p>' : '') +
         '</details>';
+    }
+
+    // Gençler için kart: Türkçe / Felemenkçe özet, sorular, haftanın görevi (sesli okunmaz)
+    var gencler = '';
+    if (d.gencler) {
+      var gd = ['tr', 'nl'].filter(function (k) { return d.gencler[k]; });
+      var secili = null;
+      try { secili = localStorage.getItem('risale-genc-dil'); } catch (e) {}
+      if (gd.indexOf(secili) < 0) secili = gd[0];
+      var GY = { tr: { ad: 'Türkçe', soru: 'Konuşmak için sorular', gorev: 'Haftanın görevi' },
+                 nl: { ad: 'Nederlands', soru: 'Vragen om over te praten', gorev: 'Opdracht van de week' } };
+      gencler = '<details class="plan gencler" open><summary>Gençler için</summary>' +
+        '<div class="genc-dil" role="group" aria-label="Dil">' + gd.map(function (k) {
+          return '<button type="button" class="kucuk" data-genc-dil="' + k + '" aria-pressed="' + (k === secili) + '">' + GY[k].ad + '</button>';
+        }).join('') + '</div>' +
+        gd.map(function (k) {
+          var g = d.gencler[k];
+          return '<div class="genc-icerik" data-dil="' + k + '" lang="' + k + '"' + (k === secili ? '' : ' hidden') + '>' +
+            (g.ozet || []).map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('') +
+            (g.sorular && g.sorular.length ? '<span class="etiket">' + GY[k].soru + '</span><ol>' + g.sorular.map(function (q) { return '<li>' + esc(q) + '</li>'; }).join('') + '</ol>' : '') +
+            (g.gorev ? '<p class="genc-gorev"><span class="etiket">' + GY[k].gorev + '</span>' + esc(g.gorev) + '</p>' : '') +
+            '</div>';
+        }).join('') + '</details>';
     }
 
     // Faydalanılan sohbetler (hocaların adı, başlık); sesli okunmaz
@@ -432,10 +455,18 @@ window.RISALE = {
       islem + '</div>' +
       '<nav class="icindekiler-kap" aria-label="Bölümler"><ul class="icindekiler">' + icindekiler + '</ul></nav></header>' +
       (kilitVar(d) ? '<div class="kilit-serit">' + KILIT_SVG + '<span>Bu ders arkadaşlara kilitli, bu telefonda açık.</span><button type="button" class="kucuk" id="tekrar-kilitle">Tekrar kilitle</button></div>' : '') +
-      hataKutusu() + plan + bolumler + sorular + kaynaklar +
+      hataKutusu() + plan + gencler + bolumler + sorular + kaynaklar +
       '<p class="alt-not">Kelime anlamları ve açıklamalar sohbet hazırlığı içindir; asıl metin esastır.</p>';
 
     if (R.pekistir) R.pekistir.bagla(govde, d);
+    govde.querySelectorAll('[data-genc-dil]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var k = b.dataset.gencDil;
+        govde.querySelectorAll('[data-genc-dil]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+        govde.querySelectorAll('.genc-icerik').forEach(function (x) { x.hidden = x.dataset.dil !== k; });
+        try { localStorage.setItem('risale-genc-dil', k); } catch (e) {}
+      });
+    });
     document.getElementById('sohbet-ac').addEventListener('click', function () { sohbetModu(true); });
     var tk = document.getElementById('tekrar-kilitle');
     if (tk) tk.addEventListener('click', function () { tekrarKilitle(d); });

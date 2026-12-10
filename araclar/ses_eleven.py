@@ -118,11 +118,13 @@ def seslendir(ayar, metin, onceki, sonraki):
 
 def ders_isleri(d):
     """Her iki kipin senaryosu ve seslendirilecek benzersiz paragraflar (bağlamıyla)."""
-    kipler = {k: S.senaryo(d, k, sapka=True) for k in ('tam', 'ozet')}
+    # ses_kipleri: ['ozet'] olan derste (metni Mecit okur) sadece açıklamalar seslendirilir
+    istenen = d.get('ses_kipleri') or ['tam', 'ozet']
+    kipler = {k: S.senaryo(d, k, sapka=True) for k in istenen}
     # bağlam (önceki/sonraki paragraf) şekil anlatımları olmadan kurulur; böylece önceden üretilenler önbellekten gelir
-    sira = [p for _, tur, paras in kipler['tam'] if tur != 'sekil' for _, p in paras]
+    sira = [p for _, tur, paras in kipler[istenen[0]] if tur != 'sekil' for _, p in paras]
     isler = {}
-    for kip in ('tam', 'ozet'):
+    for kip in istenen:
         for _, _, paras in kipler[kip]:
             for _, p in paras:
                 if p in isler:
@@ -238,7 +240,7 @@ def main():
                 if n % 20 == 0 or n == len(gelecek):
                     print('  %d/%d paragraf hazır' % (n, len(gelecek)), flush=True)
         sonuc = {'ses': 'elevenlabs:' + cfg.get('ses_adi', cfg['ses']), 'kipler': {}}
-        for kip in ('tam', 'ozet'):
+        for kip in kipler:
             if kip == 'ozet' and len(kipler[kip]) <= 1:      # açıklaması olmayan ders (sohbet hazırlığı): özet kipi yok
                 continue
             hedef = os.path.join(KOK, 'ses', '%s-%s.mp3' % (d['id'], kip))

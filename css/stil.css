@@ -863,3 +863,10 @@ body.aciklama-gizli .aciklama.giris-ozet { display:block }
 .kaynak-satir { display:block; margin-top:6px; font:500 13px/1.4 var(--f-ui); color:var(--varak-yazi); letter-spacing:.01em }
 .kaynak-satir::before { content:''; display:inline-block; width:14px; height:1px; background:currentColor; vertical-align:middle; margin-right:7px; opacity:.7 }
 .dersler.grup { margin-top:30px }
+
+/* ---------- Gençler için kart (TR / NL) ---------- */
+.gencler .genc-dil { display:flex; gap:8px; margin:2px 0 10px }
+.gencler .genc-dil button[aria-pressed="true"] { background:var(--vurgu); color:var(--zemin); border-color:var(--vurgu) }
+.gencler ol { margin:4px 0 12px; padding-left:22px }
+.gencler li { margin-bottom:6px }
+.genc-gorev { margin:4px 0 0 }
