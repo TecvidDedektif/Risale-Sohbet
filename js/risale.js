@@ -117,7 +117,12 @@ window.RISALE = {
       if (anlam) cikti += '<span class="anlam">(' + esc(anlam) + ')</span>';
       son = re.lastIndex;
     }
-    return arapca(cikti + esc(s.slice(son)));
+    return kaynakSatiri(arapca(cikti + esc(s.slice(son))));
+  }
+
+  // Paragraf sonundaki (Kaynak: …) küçük bir satır olur; sesli okunmaz, kelime takibine girmez
+  function kaynakSatiri(html) {
+    return html.replace(/\s*\((Kaynak: [^()]*)\)/g, '<span class="kaynak-satir">$1</span>');
   }
 
   // Paylaşım ve arama için düz metin
@@ -296,7 +301,7 @@ window.RISALE = {
       '<p>Her Cuma birlikte okuduğumuz dersler. Metni oku, sesli dinle, kelimeleri pekiştir.</p>' +
       (hedef ? '<a class="kapak-dugme" href="#/' + esc(hedef.id) + '"><b>' + (sonD ? 'Kaldığın dersten devam et' : 'Okumaya başla') + '</b><span>' + esc(hedef.baslik) + '</span></a>' : '') +
       '</div></section>';
-    var kartlar = R.sira.map(function (id) {
+    function kart(id) {
       var d = R.dersler[id];
       if (!d) return '';
       if (kilitli(d)) {
@@ -308,13 +313,23 @@ window.RISALE = {
       return '<a class="ders-kart" href="#/' + esc(d.id) + '"><span class="kart-ust"><small>' + esc(d.kitap) + '</small>' +
         (kilitVar(d) ? '<span class="kilit-rozet acik">Sadece sende açık</span>' : sure ? '<small class="kart-sure">' + sure + '</small>' : '') + '</span>' +
         '<h3>' + esc(d.baslik) + '</h3><p>' + esc(d.ozet) + '</p>' + (R.pekistir ? R.pekistir.kartIlerleme(d) : '') + '</a>';
+    }
+    // Ders dosyasında grup alanı olanlar (sohbet hazırlıkları gibi) ayrı başlık altında durur
+    var anaDersler = R.sira.filter(function (id) { return R.dersler[id] && !R.dersler[id].grup; });
+    var kartlar = anaDersler.map(kart).join('');
+    var gruplar = [];
+    R.sira.forEach(function (id) { var g = R.dersler[id] && R.dersler[id].grup; if (g && gruplar.indexOf(g) === -1) gruplar.push(g); });
+    var grupHtml = gruplar.map(function (g, gi) {
+      var ids = R.sira.filter(function (id) { return R.dersler[id] && R.dersler[id].grup === g; });
+      return '<section class="dersler grup" aria-labelledby="grup-bas-' + gi + '"><h2 id="grup-bas-' + gi + '">' + esc(g) + ' <small>' + ids.length + '</small></h2>' +
+        '<div class="ders-liste">' + ids.map(kart).join('') + '</div></section>';
     }).join('');
     var bugun = (R.pekistir ? R.pekistir.anaKutu() : '') + (R.oyun ? R.oyun.anaKutu() : '');
     var notSayisi = Object.keys(notlar).length;
     govde.innerHTML = '<div class="ana ana-sayfa">' + kapak + hataKutusu() +
       (bugun ? '<div class="bugun">' + bugun + '</div>' : '') +
-      '<section class="dersler" aria-labelledby="dersler-bas"><h2 id="dersler-bas">Dersler <small>' + R.sira.filter(function (id) { return R.dersler[id]; }).length + '</small></h2>' +
-      '<div class="ders-liste">' + kartlar + '</div></section>' +
+      '<section class="dersler" aria-labelledby="dersler-bas"><h2 id="dersler-bas">Dersler <small>' + anaDersler.length + '</small></h2>' +
+      '<div class="ders-liste">' + kartlar + '</div></section>' + grupHtml +
       '<section class="yedek"><h2>Notlarım</h2>' +
       '<p>' + (notSayisi ? notSayisi + ' notun var.' : 'Henüz notun yok.') + ' Notlar sadece bu telefonda durur. Telefon değiştirmeden ya da tarayıcıyı temizlemeden önce yedek al.</p>' +
       '<div class="yedek-dugmeler"><button type="button" class="dugme" id="yedek-al"' + (notSayisi ? '' : ' disabled') + '>Yedek al</button>' +

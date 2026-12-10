@@ -303,7 +303,7 @@
     var w = document.createTreeWalker(p, NodeFilter.SHOW_TEXT, null), n, out = [], derin = 0;
     while ((n = w.nextNode())) {
       var ust = n.parentElement;
-      if (ust && ust.closest('.ar, .ar-okunus')) continue;
+      if (ust && ust.closest('.ar, .ar-okunus, .kaynak-satir')) continue;
       var an = ust && ust.closest('.anlam');
       if (an && !mealMi(an)) continue;
       var t = n.nodeValue, m, son = 0;

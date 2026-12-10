@@ -239,6 +239,8 @@ def main():
                     print('  %d/%d paragraf hazır' % (n, len(gelecek)), flush=True)
         sonuc = {'ses': 'elevenlabs:' + cfg.get('ses_adi', cfg['ses']), 'kipler': {}}
         for kip in ('tam', 'ozet'):
+            if kip == 'ozet' and len(kipler[kip]) <= 1:      # açıklaması olmayan ders (sohbet hazırlığı): özet kipi yok
+                continue
             hedef = os.path.join(KOK, 'ses', '%s-%s.mp3' % (d['id'], kip))
             sonuc['kipler'][kip] = kip_kur(d['id'], kip, kipler[kip], sesler, hedef)
             print('  %s: %.1f dk, %.1f MB' % (kip, sonuc['kipler'][kip]['sure'] / 60, os.path.getsize(hedef) / 1048576))
