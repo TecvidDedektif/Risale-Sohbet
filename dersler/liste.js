@@ -15,4 +15,5 @@ RISALE.liste([
   'yirmi-sekizinci-mektup-5',
   // Sohbet hazırlıkları (ders dosyasında grup alanı olanlar ana sayfada kendi başlıkları altında durur)
   'nasil-dayandin-ya-resulallah',
+  'onuncu-soz-1',
 ]);
